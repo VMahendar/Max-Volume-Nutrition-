@@ -17,6 +17,7 @@ import {validateUpdate,activeUpdates,updateConfig,initializeUpdates,whatsappUpda
 import {initializeOwnerDesk,recordOwnerEntry} from './owner-desk.mjs';
 import {initializeOwnerWork,saveOwnerWork,workContext} from './owner-work.mjs';
 import {initializeLeadInbox,saveLead,listLeads,updateLead,saveTradeOrder,listTradeOrders,trackLeadOrder} from './lead-inbox.mjs';
+import {deliverPrivyrLead} from './privyr-webhook.mjs';
 import {evaluateLaunch} from './deploy/launch-readiness.mjs';
 import {initializeMarketing,marketingReadiness,enqueueMarketing,startMarketingScheduler,verifyUnsubscribe} from './marketing-automation.mjs';
 import {stagingGate} from './staging.mjs';
@@ -372,6 +373,10 @@ if(path==='/api/enquiries'&&req.method==='POST'){
  if(!rate('lead-phone:'+hash(String(b.phone||'')),5))fail(429,'Please contact us on WhatsApp.');
  const lead=saveLead(C,b,user?.id||null);
  enqueueOrderAlert(C,lead);
+ if(!lead.alreadyRecorded){
+  try{await deliverPrivyrLead(b,lead);}
+  catch(error){console.error('Privyr lead delivery failed:',error.status||error.code||error.name||'Error');}
+ }
  return json(res,201,lead);
 }
 if(path.startsWith('/api/admin/')){admin(user);
