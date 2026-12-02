@@ -30,13 +30,13 @@ function notesFor(form,lead){
   if(packs.length)lines.push(`Selected packs: ${packs.join(', ')}`);
   lines.push('Confirm current stock, price and delivery with the customer on WhatsApp.');
  }
- return lines.join('\\n').slice(0,maxNoteLength);
+ return lines.join('\n').slice(0,maxNoteLength);
 }
 
 export async function deliverPrivyrLead(form,lead){
  const endpoint=webhookEndpoint();
  if(!endpoint)return false;
- const phoneDigits=value(form?.phone,25).replace(/\\D/g,'');
+ const phoneDigits=value(form?.phone,25).replace(/\D/g,'');
  const phone=phoneDigits.length>=10?`+91${phoneDigits.slice(-10)}`:'';
  const payload={
   name:value(form?.name,100),
