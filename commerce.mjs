@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS counters(key TEXT PRIMARY KEY,value INTEGER NOT NULL)
 CREATE TABLE IF NOT EXISTS user_wishlist(user_id TEXT NOT NULL REFERENCES users(id),variant_id TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(user_id,variant_id));
 CREATE TABLE IF NOT EXISTS dealer_profiles(
  user_id TEXT PRIMARY KEY REFERENCES users(id),phone TEXT NOT NULL,city TEXT NOT NULL,
- address TEXT NOT NULL,pincode TEXT NOT NULL,notes TEXT NOT NULL DEFAULT '',updated TEXT NOT NULL
+ address TEXT NOT NULL,pincode TEXT NOT NULL,notes TEXT NOT NULL DEFAULT '',updated TEXT NOT NULL,
+ brand_preferences TEXT NOT NULL DEFAULT '[]'
 );
 CREATE TABLE IF NOT EXISTS marketing_preferences(
  user_id TEXT PRIMARY KEY REFERENCES users(id),phone TEXT NOT NULL DEFAULT '',
@@ -44,6 +45,8 @@ CREATE INDEX IF NOT EXISTS product_review_status ON product_reviews(product_id,s
 
 `);
 const columns=new Set(db.prepare('PRAGMA table_info(orders)').all().map(x=>x.name));for(const [name,type] of [['user_id','TEXT'],['request_key','TEXT'],['request_hash','TEXT'],['fulfilment',"TEXT NOT NULL DEFAULT 'unfulfilled'"]])if(!columns.has(name))db.exec(`ALTER TABLE orders ADD COLUMN ${name} ${type}`);
+const dealerProfileColumns=new Set(db.prepare('PRAGMA table_info(dealer_profiles)').all().map(x=>x.name));
+if(!dealerProfileColumns.has('brand_preferences'))db.exec("ALTER TABLE dealer_profiles ADD COLUMN brand_preferences TEXT NOT NULL DEFAULT '[]'");
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS order_request ON orders(request_key); CREATE INDEX IF NOT EXISTS user_orders ON orders(user_id);');
 function tx(fn){db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}
 const setting=key=>{const row=db.prepare('SELECT value FROM settings WHERE key=?').get(key);return row?JSON.parse(row.value):null;};
@@ -73,6 +76,30 @@ tx(()=>{
   for(const v of product.variants)db.prepare('INSERT OR IGNORE INTO inventory(variant_id,on_hand) VALUES(?,?)').run(v.id,v.stock);
   audit('system','product.add',product.id,{brand:product.brand,pricing:'enquiry'});
  }
+});
+
+// Owner-approved Globe-Tech retail prices, MRPs and opening quantities for the
+// five variants shown on the supplier document. Preserve images and descriptions.
+if(!setting('globtech-pricing-stock-dec2026'))tx(()=>{
+ const amounts={
+  'globtech-force-pineapple':{pricePaise:349900,mrpPaise:419900,gym:245000,wholesale:220000},
+  'globtech-force-berry':{pricePaise:349900,mrpPaise:419900,gym:245000,wholesale:220000},
+  'globtech-crea-pump-pineapple':{pricePaise:249900,mrpPaise:299900,gym:210000,wholesale:190000},
+  'globtech-amino-guava':{pricePaise:329900,mrpPaise:399900,gym:225000,wholesale:205000},
+  'globtech-creatine-unflavored':{pricePaise:199900,mrpPaise:249900,gym:180000,wholesale:165000}
+ };
+ for(const [variantId,price] of Object.entries(amounts)){
+  const row=db.prepare('SELECT id,data FROM products WHERE data LIKE ?').get(`%${variantId}%`);
+  if(!row)continue;
+  const product=JSON.parse(row.data),variant=product.variants?.find(v=>v.id===variantId);
+  if(!variant)continue;
+  variant.pricePaise=price.pricePaise;variant.mrpPaise=price.mrpPaise;
+  variant.prices={...(variant.prices||{}),gym:price.gym,wholesale:price.wholesale};
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(product),row.id);
+  db.prepare('INSERT INTO inventory(variant_id,on_hand,version) VALUES(?,NULL,0) ON CONFLICT(variant_id) DO UPDATE SET on_hand=NULL,version=inventory.version+1').run(variantId);
+ }
+ audit('system','globtech.pricing-stock.update','globtech',{variants:Object.keys(amounts),quantityEach:null});
+ set('globtech-pricing-stock-dec2026',true);
 });
 
 // Owner-approved November 2026 Whey retail price change. Modify only the two

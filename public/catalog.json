@@ -178,7 +178,7 @@
       {
         "id": "globtech-creatine-unflavored",
         "label": "400 g · Unflavored",
-        "pricePaise": null,
+        "pricePaise": 199900,
         "stock": null,
         "image": "assets/globtech-creatine-monohydrate-official.webp",
         "images": [
@@ -187,7 +187,8 @@
             "label": "Official front pack",
             "alt": "Globe-Tech 400 g · Unflavored official product pack"
           }
-        ]
+        ],
+        "mrpPaise": 249900
       }
     ],
     "brand": "Globe-Tech Nutrition",
@@ -203,7 +204,7 @@
       {
         "id": "globtech-crea-pump-pineapple",
         "label": "300 g · Pineapple Charge",
-        "pricePaise": null,
+        "pricePaise": 249900,
         "stock": null,
         "image": "assets/globtech-crea-pump-official.webp",
         "images": [
@@ -212,7 +213,8 @@
             "label": "Official front pack",
             "alt": "Globe-Tech 300 g · Pineapple Charge official product pack"
           }
-        ]
+        ],
+        "mrpPaise": 299900
       }
     ],
     "brand": "Globe-Tech Nutrition",
@@ -228,7 +230,7 @@
       {
         "id": "globtech-amino-guava",
         "label": "300 g · Tropical Guava",
-        "pricePaise": null,
+        "pricePaise": 329900,
         "stock": null,
         "image": "assets/globtech-amino-lean-edge-official.webp",
         "images": [
@@ -237,7 +239,8 @@
             "label": "Official front pack",
             "alt": "Globe-Tech 300 g · Tropical Guava official product pack"
           }
-        ]
+        ],
+        "mrpPaise": 399900
       }
     ],
     "brand": "Globe-Tech Nutrition",
@@ -253,7 +256,7 @@
       {
         "id": "globtech-force-pineapple",
         "label": "400 g · Pineapple Voltage",
-        "pricePaise": null,
+        "pricePaise": 349900,
         "stock": null,
         "image": "assets/globtech-f1-2-official.webp",
         "images": [
@@ -262,12 +265,13 @@
             "label": "Official front pack",
             "alt": "Globe-Tech 400 g · Pineapple Voltage official product pack"
           }
-        ]
+        ],
+        "mrpPaise": 419900
       },
       {
         "id": "globtech-force-berry",
         "label": "400 g · Red Fusion Berry",
-        "pricePaise": null,
+        "pricePaise": 349900,
         "stock": null,
         "image": "assets/globtech-force-1-red-official.webp",
         "images": [
@@ -276,7 +280,8 @@
             "label": "Official front pack",
             "alt": "Globe-Tech 400 g · Red Fusion Berry official product pack"
           }
-        ]
+        ],
+        "mrpPaise": 419900
       }
     ],
     "brand": "Globe-Tech Nutrition",

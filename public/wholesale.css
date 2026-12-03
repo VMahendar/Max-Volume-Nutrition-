@@ -19,3 +19,5 @@
 .wholesale-page .wholesale-signed{max-width:900px;margin:0 auto}
 @media(max-width:1000px){.wholesale-page .wholesale-auth-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.wholesale-page .wholesale-form-grid{grid-template-columns:1fr}.wholesale-page .wholesale-intro-note{padding:23px}.wholesale-page .wholesale-intro-note strong{font-size:22px}}
+
+.wholesale-page fieldset.field-span{grid-column:1/-1;border:1px solid #cfd6dd;border-radius:8px;padding:12px 14px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px 18px}.wholesale-page fieldset legend{font-weight:700;padding:0 5px}.wholesale-page fieldset label{display:flex;align-items:center;gap:8px;margin:0}.wholesale-page fieldset input{accent-color:#9b684f}.wholesale-page fieldset small{width:100%;color:#69737c}

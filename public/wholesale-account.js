@@ -15,7 +15,7 @@ async function refresh(){
  $('wholesaleStatus').textContent='Application: '+status.toUpperCase();
  const approved=d?.status==='approved'&&user.tier!=='retail';
  $('wholesaleStatusDetails').textContent=approved
-   ?'Your '+user.tier+' trade access has been approved. View private dealer prices in the business catalogue.'
+   ?'Your '+user.tier+' trade access has been approved. Your selected brand prices are now available in your account.'
    :d?.status==='pending'
      ?'Your '+d.kind+' application is pending administrator verification. Retail prices apply until approval.'
      :'Complete the separate business application below for trade pricing review.';
@@ -27,7 +27,9 @@ async function submit(form,endpoint,success){
  btn.disabled=true;btn.textContent='Please wait…';
  $('wholesaleMessage').hidden=true;
  try{
-   await api(endpoint,formObject(form));
+   const payload=formObject(form);
+   payload.brands=[...form.querySelectorAll('input[name="brands"]:checked')].map(field=>field.value);
+   await api(endpoint,payload);
    form.reset();await refresh();message(success);
  }catch(error){message(error?.message||'Could not complete your request.',true);}
  finally{btn.disabled=false;btn.innerHTML=old;}

@@ -11,7 +11,7 @@
  const viewport=el('div','mvn-campaign-viewport'),slides=[],dots=[];
  config.slides.forEach((item,i)=>{
   if(item.images.some(photo=>photo.src.includes('globtech-'))){
-   item={...item,eyebrow:item.eyebrow.replace(/\\s*·\\s*COMING SOON$/i,'')+' · AVAILABLE NOW',description:'Explore the Globe-Tech range. Message us on WhatsApp for current prices and order details.'};
+   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'')+' · AVAILABLE NOW',description:'Explore the Globe-Tech range. Message us on WhatsApp for current prices and order details.'};
   }
   const slide=el('div','mvn-campaign-slide');slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',`${i+1} of ${config.slides.length}: ${item.name}`);
   const copy=el('div','mvn-campaign-copy');copy.append(el('span','mvn-campaign-eyebrow',item.eyebrow));
@@ -32,9 +32,9 @@
  const next=el('button','mvn-campaign-arrow','→');next.type='button';next.setAttribute('aria-label','Next banner');
  const pages=el('div','mvn-campaign-dots');pages.setAttribute('role','group');pages.setAttribute('aria-label','Choose banner');
  config.slides.forEach((item,i)=>{
-  // Preserve saved owner layouts while making the upcoming brand status explicit.
+  // Preserve saved owner layouts while showing the current Globe-Tech availability.
   if(item.images.some(photo=>photo.src.includes('globtech-'))){
-   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'')+' · COMING SOON',description:item.description.replace(/Ask our team for price and availability\./i,'Coming soon. Prices and order availability will be announced at launch.')};
+   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'').replace(/\s*·\s*AVAILABLE NOW$/i,'')+' · AVAILABLE NOW',description:'Explore the Globe-Tech range. Check the current selling price and order details on the product page.'};
   }const dot=el('button','mvn-campaign-dot');dot.type='button';dot.setAttribute('aria-label',`Show banner ${i+1}: ${item.name}`);dot.addEventListener('click',()=>show(i,true));dots.push(dot);pages.append(dot);});
  const counter=el('span','mvn-campaign-counter'),pause=el('button','mvn-campaign-pause');pause.type='button';
  const status=el('span','mvn-campaign-status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');

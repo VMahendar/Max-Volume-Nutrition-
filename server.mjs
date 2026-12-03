@@ -88,8 +88,11 @@ function businessDetails(b){
  const pincode=clean(b.pincode,6);
  if(!/^[1-9]\d{5}$/.test(pincode))fail(400,'Enter a valid six-digit PIN code.');
  const gstin=typeof b.gstin==='string'?b.gstin.trim().toUpperCase():'';
- if(gstin&&!/^\d{2}[A-Z0-9]{13}$/.test(gstin))fail(400,'Invalid GSTIN format.');
- return {kind,business,phone,city,address,pincode,gstin};
+ if(!/^\d{2}[A-Z0-9]{13}$/.test(gstin))fail(400,'Enter the business GSTIN for trade verification.');
+ const validBrands=['Unicorn Pro Series','Globe-Tech Nutrition'];
+ const brands=Array.isArray(b.brands)?[...new Set(b.brands)]:[];
+ if(!brands.length||brands.some(brand=>!validBrands.includes(brand)))fail(400,'Choose Unicorn Pro Series, Globe-Tech Nutrition, or both.');
+ return {kind,business,phone,city,address,pincode,gstin,brands};
 }
 
 const admin=user=>{if(requireUser(user).role!=='admin')fail(403,'Administrator access required.');return user;};
@@ -229,7 +232,7 @@ if(path==='/api/promotion-quote'&&req.method==='POST'){
 }
 if(path==='/api/homepage-carousel'&&req.method==='GET')return json(res,200,{carousel:C.setting('homepageCarouselPublishedV1')||defaultCarousel});
 if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',paymentReady:!!enabled()});
-if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);if(C.pricingTier(user)==='retail')fail(403,'Dealer approval is required.');return json(res,200,{products:C.catalogue(user),tier:C.pricingTier(user)});}
+if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);if(C.pricingTier(user)==='retail')fail(403,'Dealer approval is required.');const row=db.prepare('SELECT brand_preferences FROM dealer_profiles WHERE user_id=?').get(user.id);let products=C.catalogue(user);if(row){let brands=[];try{brands=JSON.parse(row.brand_preferences||'[]');}catch{}if(brands.length)products=products.filter(p=>brands.includes(p.brand));}return json(res,200,{products,tier:C.pricingTier(user)});}
 if(path==='/api/session'&&req.method==='GET')return json(res,200,{user:C.safeUser(user)});
 if(path==='/api/wishlist'){
  requireUser(user);
@@ -309,8 +312,8 @@ if(path==='/api/dealer/register'&&req.method==='POST'){
    const id=randomUUID(),now=new Date().toISOString();
    db.prepare('INSERT INTO users VALUES(?,?,?,?,?,?)').run(id,mail,name,pass,'customer',now);
    db.prepare("INSERT INTO dealers(user_id,kind,business,gstin,status,reviewed_by,created) VALUES(?,?,?,?, 'pending',NULL,?)").run(id,details.kind,details.business,details.gstin,now);
-   db.prepare('INSERT INTO dealer_profiles(user_id,phone,city,address,pincode,notes,updated) VALUES(?,?,?,?,?,?,?)')
-     .run(id,details.phone,details.city,details.address,details.pincode,'',now);
+   db.prepare('INSERT INTO dealer_profiles(user_id,phone,city,address,pincode,notes,updated,brand_preferences) VALUES(?,?,?,?,?,?,?,?)')
+     .run(id,details.phone,details.city,details.address,details.pincode,'',now,JSON.stringify(details.brands));
    C.audit(id,'dealer.register',id,{kind:details.kind});
    account=db.prepare('SELECT * FROM users WHERE id=?').get(id);
  });
@@ -327,8 +330,8 @@ if(path==='/api/dealer/apply'&&req.method==='POST'){
    const now=new Date().toISOString();
    db.prepare("INSERT INTO dealers(user_id,kind,business,gstin,status,reviewed_by,created) VALUES(?,?,?,?, 'pending',NULL,?) ON CONFLICT(user_id) DO UPDATE SET kind=excluded.kind,business=excluded.business,gstin=excluded.gstin,status='pending',reviewed_by=NULL")
      .run(user.id,details.kind,details.business,details.gstin,now);
-   db.prepare('INSERT INTO dealer_profiles(user_id,phone,city,address,pincode,notes,updated) VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET phone=excluded.phone,city=excluded.city,address=excluded.address,pincode=excluded.pincode,updated=excluded.updated')
-     .run(user.id,details.phone,details.city,details.address,details.pincode,'',now);
+   db.prepare('INSERT INTO dealer_profiles(user_id,phone,city,address,pincode,notes,updated,brand_preferences) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET phone=excluded.phone,city=excluded.city,address=excluded.address,pincode=excluded.pincode,updated=excluded.updated,brand_preferences=excluded.brand_preferences')
+     .run(user.id,details.phone,details.city,details.address,details.pincode,'',now,JSON.stringify(details.brands));
    C.audit(user.id,'dealer.apply',user.id,{kind:details.kind});
  });
  return json(res,200,{user:C.safeUser(user),status:'pending'});
@@ -604,7 +607,7 @@ if(path==='/api/admin/marketing/mark'&&req.method==='POST'){
 if(path==='/api/admin/promotions'&&req.method==='GET')return json(res,200,{campaigns:C.setting('campaigns')||[]});
 if(path==='/api/admin/review-automation'&&req.method==='GET')return json(res,200,reviewAutomationAdmin(C));
 if(path==='/api/admin/customer-reviews'&&req.method==='GET')return json(res,200,reviewAdminData(C));
-if(path==='/api/admin/overview'&&req.method==='GET')return json(res,200,{products:C.catalogue(user,true),dealers:db.prepare('SELECT d.*,u.email,u.name,dp.phone,dp.city,dp.address,dp.pincode FROM dealers d JOIN users u ON u.id=d.user_id LEFT JOIN dealer_profiles dp ON dp.user_id=d.user_id ORDER BY d.created DESC LIMIT 100').all(),orders:db.prepare('SELECT * FROM orders ORDER BY created DESC LIMIT 100').all().map(C.publicOrder),store:C.setting('store'),tax:C.setting('tax'),shippingReady:!!shippingReady(),paymentReady:!!enabled(),reviews:db.prepare('SELECT r.*,u.name FROM product_reviews r JOIN users u ON u.id=r.user_id ORDER BY r.updated DESC LIMIT 100').all(),audit:db.prepare('SELECT * FROM audit ORDER BY id DESC LIMIT 100').all()});
+if(path==='/api/admin/overview'&&req.method==='GET')return json(res,200,{products:C.catalogue(user,true),dealers:db.prepare('SELECT d.*,u.email,u.name,dp.phone,dp.city,dp.address,dp.pincode,dp.brand_preferences FROM dealers d JOIN users u ON u.id=d.user_id LEFT JOIN dealer_profiles dp ON dp.user_id=d.user_id ORDER BY d.created DESC LIMIT 100').all(),orders:db.prepare('SELECT * FROM orders ORDER BY created DESC LIMIT 100').all().map(C.publicOrder),store:C.setting('store'),tax:C.setting('tax'),shippingReady:!!shippingReady(),paymentReady:!!enabled(),reviews:db.prepare('SELECT r.*,u.name FROM product_reviews r JOIN users u ON u.id=r.user_id ORDER BY r.updated DESC LIMIT 100').all(),audit:db.prepare('SELECT * FROM audit ORDER BY id DESC LIMIT 100').all()});
 if(req.method!=='POST')fail(405,'Method not allowed.');const b=JSON.parse(await body(req));
 if(path==='/api/admin/promotions'){
  if(!Array.isArray(b.campaigns)||b.campaigns.length>30)fail(400,'Provide up to 30 campaigns.');
