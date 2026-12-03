@@ -13,8 +13,16 @@ test('Globe-Tech includes four product families and five exact packs without whe
  assert.ok(products.every(p=>!/(whey|gainer)/i.test(p.name)));
  const force=products.find(p=>p.id==='globtech-force-1');
  assert.deepEqual(force.variants.map(v=>v.label),['400 g · Pineapple Voltage','400 g · Red Fusion Berry']);
+ const approved={
+  'globtech-force-pineapple':[349900,419900],
+  'globtech-force-berry':[349900,419900],
+  'globtech-crea-pump-pineapple':[249900,299900],
+  'globtech-amino-guava':[329900,399900],
+  'globtech-creatine-unflavored':[199900,249900]
+ };
  for(const v of products.flatMap(p=>p.variants)){
-  assert.equal(v.pricePaise,null,'unconfirmed INR prices must remain unset');
+  assert.deepEqual([v.pricePaise,v.mrpPaise],approved[v.id],'owner-approved retail price and MRP');
+  assert.equal(v.stock,null,'dummy bill quantities must not be treated as confirmed stock');
   assert.ok(existsSync('public/'+v.image),'official pack image is available');
  }
 });
