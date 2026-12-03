@@ -25,7 +25,7 @@ async function refresh(){
   }
   document.dispatchEvent(new Event('mvn:account-ready'));
   $('welcome').textContent='Welcome, '+user.name;
-  const tier={retail:'Retail customer',gym:'Approved gym account',wholesale:'Approved wholesale account'};
+  const tier={retail:'Retail customer',gym:'Approved gym account',trainer:'Approved trainer account',wholesale:'Approved wholesale account'};
   $('tier').textContent=tier[user.tier]||'Customer account';
   $('dealerStatus').textContent=user.dealer
     ?'Your '+user.dealer.kind+' application: '+user.dealer.status+'.'
