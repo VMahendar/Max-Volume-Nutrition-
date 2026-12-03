@@ -45,14 +45,14 @@ try{
   assert.ok(measures.best.width>=Math.min(measures.width,1440)*.94,'Best Sellers uses the approved centered shop width');
   assert.equal(measures.header.bg,'rgb(8, 8, 8)');assert.equal(measures.footer.bg,'rgb(8, 8, 8)');
   assert.ok(measures.header.height>60&&measures.header.height<170,'compact responsive header');
-  assert.ok(measures.copy.y>=measures.globe.y-2&&measures.copy.bottom<=measures.globe.bottom+2,'Coming Soon copy stays inside its banner');
+  assert.ok(measures.copy.y>=measures.globe.y-2&&measures.copy.bottom<=measures.globe.bottom+2,'Available Now copy stays inside its banner');
   assert.ok(measures.globe.height>100&&measures.globe.height<1000,'brand banner has no giant blank area');
   assert.ok(measures.catalogHidden,'homepage must not repeat the full shop catalogue');
   assert.equal(measures.cards.length,4);assert.ok(measures.cards.every(c=>c.height>=170&&c.height<600));
   for(const card of measures.cards){const row=measures.cards.filter(c=>Math.abs(c.top-card.top)<4);assert.ok(Math.max(...row.map(c=>c.height))-Math.min(...row.map(c=>c.height))<8,'card heights align within each responsive row');}
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=measures.cards[i],b=measures.cards[j];assert.ok(!(Math.min(a.right,b.right)-Math.max(a.left,b.left)>5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>5),'cards must not overlap');}
   assert.equal(await page.locator('.mvn-campaign-slide').count(),5);
-  assert.match(await page.locator('.gt-kicker').first().innerText(),/COMING SOON/i);
+  assert.match(await page.locator('.gt-kicker').first().innerText(),/AVAILABLE NOW/i);
   assert.ok(await page.locator('.mvn-home-contact a:visible').count()>=10,'footer support/shop links visible');
   await page.locator('#mvnOpenCollection').click();
   const popup=page.locator('#mvnCollectionDialog');assert.equal(await popup.evaluate(el=>el.open),true);

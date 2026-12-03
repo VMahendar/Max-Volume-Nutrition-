@@ -21,7 +21,7 @@ function installOpeningCountdown() {
         <p class="mvn-clock-description">Retail · Gym Supply · Wholesale Distribution<br>Serving Tamil Nadu &amp; Puducherry</p>
         <div class="mvn-clock-brands" aria-label="Brand availability">
           <div class="mvn-clock-brand"><small>AVAILABLE NOW</small><strong>UNICORN PRO SERIES</strong></div>
-          <div class="mvn-clock-brand"><small>AVAILABLE NOW</small><strong>GLOBE-TECH</strong></div>
+          <div class="mvn-clock-brand"><small>AVAILABLE NOW</small><strong>GLOB TECH</strong></div>
         </div>
         <span class="mvn-clock-date">${LAUNCH_DATE_LABEL}</span>
       </div>

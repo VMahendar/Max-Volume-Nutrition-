@@ -21,14 +21,14 @@ test('restored launch screen uses the earlier headline and keeps owner access',(
 });
 
 
-test('approved prelaunch identity uses original logo and correctly labeled brand availability',()=>{
+test('store opening identity uses original logo and current brand availability',()=>{
  const js=readFileSync('public/launch-countdown.js','utf8');
  const css=readFileSync('public/launch-countdown.css','utf8');
  assert.match(js,/src="\/max-volume-logo-wide\.png"/,'original gold logo must be used');
  assert.match(js,/UNICORN PRO SERIES/,'existing stocked brand must be visible');
  assert.match(js,/AVAILABLE NOW/);
- assert.match(js,/GLOB TECH/,'upcoming brand must be visible');
- assert.match(js,/COMING SOON/);
+ assert.match(js,/GLOB TECH/,'Glob Tech must be visible');
+ assert.match(js,/AVAILABLE NOW/,'Glob Tech availability must be current');
  assert.match(js,/Serving Tamil Nadu &amp; Puducherry/);
  assert.match(css,/html\.mvn-prelaunch-pending #mvn-opening-countdown\s*\{[^}]*background:radial-gradient/s,'solid background hides prelaunch product grids');
  assert.match(css,/mix-blend-mode:screen/,'original logo needs the dark-background visual blend');

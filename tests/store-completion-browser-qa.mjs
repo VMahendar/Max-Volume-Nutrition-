@@ -50,13 +50,13 @@ try{
   assert.match(await page.locator('#items').innerText(),/Cranberry/);
   await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('#count').innerText(),'2','cart persists on reload');
   await page.goto(origin+'/shop.html?brand=globtech',{waitUntil:'networkidle'});
-  assert.match(await page.locator('#grid').innerText(),/Coming soon/i);
+  assert.match(await page.locator('#grid').innerText(),/Price on WhatsApp/i);
   assert.equal(await page.locator('#grid .card .add:visible').count(),0,'upcoming packs cannot enter cart');
   await page.locator('#grid .card .photo img').last().scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>[...document.querySelectorAll('#grid .card .photo img')].every(x=>x.complete&&x.naturalWidth>0));
   const packPhotos=await page.locator('#grid .card .photo img').evaluateAll(images=>images.map(x=>({src:x.getAttribute('src'),ok:x.complete&&x.naturalWidth>0})));
   assert.ok(packPhotos.length>=4&&packPhotos.every(x=>x.ok),'Globe-Tech official photos load');
-  assert.deepEqual(errors,[],'browser JS errors');observations.push({width,products:4,cart:'persisted',globtech:'coming soon'});await page.close();
+  assert.deepEqual(errors,[],'browser JS errors');observations.push({width,products:4,cart:'persisted',globtech:'available now; price on WhatsApp'});await page.close();
  }
  // Authenticated workflows use only the isolated local database.
  const buyer=await browser.newPage();await buyer.goto(origin+'/account.html');
@@ -87,5 +87,5 @@ try{
  await owner.goto(origin+'/admin.html#banner-slides');await owner.locator('#bannerSlideCards .banner-slide-card').first().waitFor();
  const anonymous=await browser.newContext();assert.equal((await anonymous.request.get(origin+'/api/admin/customers')).status(),401);assert.equal((await anonymous.request.get(origin+'/api/admin/store-health')).status(),401);await anonymous.close();
  writeFileSync('reports/visual-qa/store-completion.json',JSON.stringify({observations,accounts:'registration, login tracking, admin directory, enquiry isolation and history passed',wholesale:'pending blocked; admin approval unlocks private catalogue',providers:'disabled'},null,2));
- console.log('PASS: mobile/desktop product photos, best sellers, carousel, cart persistence, Coming Soon catalogue, customer directory/history, wholesale approval and owner editor.');
+ console.log('PASS: mobile/desktop product photos, best sellers, carousel, cart persistence, available Globe-Tech catalogue, customer directory/history, wholesale approval and owner editor.');
 }finally{await browser?.close();if(app.exitCode===null){const ended=new Promise(ok=>app.once('exit',ok));app.kill();await ended;}C.db.close();rmSync(folder,{recursive:true,force:true});}
