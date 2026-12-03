@@ -5,9 +5,58 @@
   "intervalMs": 6000,
   "slides": [
     {
+      "id": "force-one",
+      "name": "Globe-Tech Force 1",
+      "eyebrow": "GLOBE-TECH NUTRITION · AVAILABLE NOW",
+      "title": "GLOBE-TECH",
+      "highlight": "AVAILABLE NOW.",
+      "description": "Explore the Globe-Tech range. Message us on WhatsApp for current prices and order details.",
+      "button": "VIEW PRODUCTS",
+      "href": "/shop.html?brand=globtech&cat=pre",
+      "images": [
+        {
+          "src": "assets/globtech-f1-2-official.webp",
+          "alt": "Globe-Tech Force 1 Pineapple Voltage 400 g",
+          "format": "official"
+        },
+        {
+          "src": "assets/globtech-force-1-red-official.webp",
+          "alt": "Globe-Tech Force 1 Red Fusion Berry 400 g",
+          "format": "official"
+        }
+      ]
+    },
+    {
+      "id": "globtech-essentials",
+      "name": "Globe-Tech Essentials",
+      "eyebrow": "GLOBE-TECH NUTRITION · AVAILABLE NOW",
+      "title": "MORE FOR",
+      "highlight": "YOUR ROUTINE.",
+      "description": "Explore the Globe-Tech range. Message us on WhatsApp for current prices and order details.",
+      "button": "VIEW PRODUCTS",
+      "href": "/shop.html?brand=globtech",
+      "images": [
+        {
+          "src": "assets/globtech-amino-lean-edge-official.webp",
+          "alt": "Globe-Tech Amino Lean Edge Tropical Guava 300 g",
+          "format": "official"
+        },
+        {
+          "src": "assets/globtech-crea-pump-official.webp",
+          "alt": "Globe-Tech Crea Pump Pineapple Charge 300 g",
+          "format": "official"
+        },
+        {
+          "src": "assets/globtech-creatine-monohydrate-official.webp",
+          "alt": "Globe-Tech Creatine Monohydrate Unflavored 400 g",
+          "format": "official"
+        }
+      ]
+    },
+    {
       "id": "potency-whey",
       "name": "Potency Whey",
-      "eyebrow": "UNICORN PRO SERIES \u00b7 POTENCY WHEY",
+      "eyebrow": "UNICORN PRO SERIES · POTENCY WHEY",
       "title": "YOUR DAILY",
       "highlight": "PROTEIN.",
       "description": "Explore Potency Whey and your training essentials. Choose your exact pack and flavour.",
@@ -34,7 +83,7 @@
     {
       "id": "nitro-mass",
       "name": "Nitro Mass",
-      "eyebrow": "UNICORN PRO SERIES \u00b7 NITRO MASS",
+      "eyebrow": "UNICORN PRO SERIES · NITRO MASS",
       "title": "MAKE ROOM",
       "highlight": "FOR MORE.",
       "description": "Nitro Mass in a 3 kg jar or 5 kg bucket. Double Rich Chocolate, your choice of pack.",
@@ -56,7 +105,7 @@
     {
       "id": "sturdy-pre",
       "name": "Sturdy Pre-Workout",
-      "eyebrow": "UNICORN PRO SERIES \u00b7 STURDY",
+      "eyebrow": "UNICORN PRO SERIES · STURDY",
       "title": "SET FOR",
       "highlight": "YOUR SESSION.",
       "description": "Meet Sturdy Pre-Workout Watermelon. Explore the pack, ingredients and serving information.",
@@ -67,55 +116,6 @@
           "src": "assets/sturdy-watermelon-front-card.webp",
           "alt": "Unicorn Pro Series Sturdy Pre-Workout Watermelon 250 g",
           "format": "cutout"
-        }
-      ]
-    },
-    {
-      "id": "force-one",
-      "name": "Globe-Tech Force 1",
-      "eyebrow": "GLOBE-TECH NUTRITION \u00b7 COMING SOON",
-      "title": "FIND YOUR",
-      "highlight": "FIRST STRIKE.",
-      "description": "Coming soon. Explore the original packs and flavour options. Prices and order availability will be announced at launch.",
-      "button": "EXPLORE THE RANGE",
-      "href": "/shop.html?brand=globtech&cat=pre",
-      "images": [
-        {
-          "src": "assets/globtech-f1-2-official.webp",
-          "alt": "Globe-Tech Force 1 Pineapple Voltage 400 g",
-          "format": "official"
-        },
-        {
-          "src": "assets/globtech-force-1-red-official.webp",
-          "alt": "Globe-Tech Force 1 Red Fusion Berry 400 g",
-          "format": "official"
-        }
-      ]
-    },
-    {
-      "id": "globtech-essentials",
-      "name": "Globe-Tech Essentials",
-      "eyebrow": "GLOBE-TECH NUTRITION \u00b7 COMING SOON",
-      "title": "MORE FOR",
-      "highlight": "YOUR ROUTINE.",
-      "description": "Coming soon. Explore the original packs and flavour options. Prices and order availability will be announced at launch.",
-      "button": "EXPLORE THE RANGE",
-      "href": "/shop.html?brand=globtech",
-      "images": [
-        {
-          "src": "assets/globtech-amino-lean-edge-official.webp",
-          "alt": "Globe-Tech Amino Lean Edge Tropical Guava 300 g",
-          "format": "official"
-        },
-        {
-          "src": "assets/globtech-crea-pump-official.webp",
-          "alt": "Globe-Tech Crea Pump Pineapple Charge 300 g",
-          "format": "official"
-        },
-        {
-          "src": "assets/globtech-creatine-monohydrate-official.webp",
-          "alt": "Globe-Tech Creatine Monohydrate Unflavored 400 g",
-          "format": "official"
         }
       ]
     }

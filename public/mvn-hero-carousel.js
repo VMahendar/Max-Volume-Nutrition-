@@ -10,9 +10,8 @@
  const root=el('div','mvn-campaign-carousel');root.setAttribute('role','region');root.setAttribute('aria-roledescription','carousel');root.setAttribute('aria-label','Featured supplement collections');root.tabIndex=0;
  const viewport=el('div','mvn-campaign-viewport'),slides=[],dots=[];
  config.slides.forEach((item,i)=>{
-  // Preserve saved owner layouts while making the upcoming brand status explicit.
   if(item.images.some(photo=>photo.src.includes('globtech-'))){
-   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'')+' · COMING SOON',description:item.description.replace(/Ask our team for price and availability\./i,'Coming soon. Prices and order availability will be announced at launch.')};
+   item={...item,eyebrow:item.eyebrow.replace(/\\s*·\\s*COMING SOON$/i,'')+' · AVAILABLE NOW',description:'Explore the Globe-Tech range. Message us on WhatsApp for current prices and order details.'};
   }
   const slide=el('div','mvn-campaign-slide');slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',`${i+1} of ${config.slides.length}: ${item.name}`);
   const copy=el('div','mvn-campaign-copy');copy.append(el('span','mvn-campaign-eyebrow',item.eyebrow));
