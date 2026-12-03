@@ -102,6 +102,24 @@ if(!setting('globtech-pricing-stock-dec2026'))tx(()=>{
  set('globtech-pricing-stock-dec2026',true);
 });
 
+// Globe-Tech is available now; replace only launch copy inherited from the original enquiry-only catalogue.
+if(!setting('globtech-copy-available-dec2026'))tx(()=>{
+ const copy={
+  'globtech-creatine':{subtitle:'Creatine Monohydrate 400 g – Unflavored | Globe-Tech Nutrition',description:'Explore Globe-Tech Nutrition Creatine Monohydrate in the 400 g Unflavored pack at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.'},
+  'globtech-crea-pump':{subtitle:'Crea Pump 300 g – Pineapple Charge | Globe-Tech Nutrition',description:'Explore Globe-Tech Nutrition Crea Pump in the 300 g Pineapple Charge pack at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.'},
+  'globtech-amino':{subtitle:'Amino Lean Edge 300 g – Tropical Guava | Globe-Tech Nutrition',description:'Explore Globe-Tech Nutrition Amino Lean Edge in the 300 g Tropical Guava pack at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.'},
+  'globtech-force-1':{subtitle:'Force 1 Pre-Workout 400 g – Pineapple Voltage & Red Fusion Berry | Globe-Tech Nutrition',description:'Explore Globe-Tech Nutrition Force 1 Pre-Workout in 400 g Pineapple Voltage and Red Fusion Berry packs at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.'}
+ };
+ for(const [id,fields] of Object.entries(copy)){
+  const row=db.prepare('SELECT data FROM products WHERE id=?').get(id);if(!row)continue;
+  const product=JSON.parse(row.data);if(!/coming soon|announced after launch/i.test(product.description||''))continue;
+  product.subtitle=fields.subtitle;product.description=fields.description;
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(product),id);
+ }
+ audit('system','globtech.copy.available','globtech',{products:Object.keys(copy)});
+ set('globtech-copy-available-dec2026',true);
+});
+
 // Owner-approved November 2026 Whey retail price change. Modify only the two
 // unchanged legacy ₹4,999 prices; preserve owner custom prices, trade tiers and stock.
 if(!setting('retail-whey-5500-nov2026'))tx(()=>{
