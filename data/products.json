@@ -211,7 +211,7 @@
         "id": "globtech-creatine-unflavored",
         "label": "400 g · Unflavored",
         "pricePaise": 199900,
-        "stock": null,
+        "stock": 24,
         "image": "assets/globtech-creatine-monohydrate-official.webp",
         "images": [
           {
@@ -242,7 +242,7 @@
         "id": "globtech-crea-pump-pineapple",
         "label": "300 g · Pineapple Charge",
         "pricePaise": 249900,
-        "stock": null,
+        "stock": 24,
         "image": "assets/globtech-crea-pump-official.webp",
         "images": [
           {
@@ -273,7 +273,7 @@
         "id": "globtech-amino-guava",
         "label": "300 g · Tropical Guava",
         "pricePaise": 329900,
-        "stock": null,
+        "stock": 24,
         "image": "assets/globtech-amino-lean-edge-official.webp",
         "images": [
           {
@@ -304,7 +304,7 @@
         "id": "globtech-force-pineapple",
         "label": "400 g · Pineapple Voltage",
         "pricePaise": 349900,
-        "stock": null,
+        "stock": 24,
         "image": "assets/globtech-f1-2-official.webp",
         "images": [
           {
@@ -324,7 +324,7 @@
         "id": "globtech-force-berry",
         "label": "400 g · Red Fusion Berry",
         "pricePaise": 349900,
-        "stock": null,
+        "stock": 24,
         "image": "assets/globtech-force-1-red-official.webp",
         "images": [
           {

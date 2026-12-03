@@ -102,6 +102,22 @@ if(!setting('globtech-pricing-stock-dec2026'))tx(()=>{
  set('globtech-pricing-stock-dec2026',true);
 });
 
+// Owner-confirmed Globe-Tech opening stock: 24 units per variant.
+if(!setting('globtech-stock-confirmed-dec2026'))tx(()=>{
+ const variantIds=[
+  'globtech-force-pineapple',
+  'globtech-force-berry',
+  'globtech-crea-pump-pineapple',
+  'globtech-amino-guava',
+  'globtech-creatine-unflavored'
+ ];
+ for(const variantId of variantIds){
+  db.prepare('INSERT INTO inventory(variant_id,on_hand,version) VALUES(?,24,0) ON CONFLICT(variant_id) DO UPDATE SET on_hand=24,version=inventory.version+1').run(variantId);
+ }
+ audit('system','globtech.stock.confirmed','globtech',{variants:variantIds,quantityEach:24,source:'owner-confirmed'});
+ set('globtech-stock-confirmed-dec2026',true);
+});
+
 // Owner-approved Globe-Tech trainer tier; keep it private to approved trainer accounts.
 if(!setting('globtech-trainer-pricing-dec2026'))tx(()=>{
  const prices={'globtech-force-pineapple':235000,'globtech-force-berry':235000,'globtech-crea-pump-pineapple':200000,'globtech-amino-guava':215000,'globtech-creatine-unflavored':175000};
