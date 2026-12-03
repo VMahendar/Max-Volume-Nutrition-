@@ -22,7 +22,7 @@ test('Globe-Tech includes four product families and five exact packs without whe
  };
  for(const v of products.flatMap(p=>p.variants)){
   assert.deepEqual([v.pricePaise,v.mrpPaise],approved[v.id],'owner-approved retail price and MRP');
-  assert.equal(v.stock,null,'dummy bill quantities must not be treated as confirmed stock');
+  assert.equal(v.stock,24,'owner-confirmed opening stock is 24 units per variant');
   assert.ok(existsSync('public/'+v.image),'official pack image is available');
  }
 });
