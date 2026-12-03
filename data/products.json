@@ -223,7 +223,8 @@
         "mrpPaise": 249900,
         "prices": {
           "gym": 180000,
-          "wholesale": 165000
+          "wholesale": 165000,
+          "trainer": 175000
         }
       }
     ],
@@ -253,7 +254,8 @@
         "mrpPaise": 299900,
         "prices": {
           "gym": 210000,
-          "wholesale": 190000
+          "wholesale": 190000,
+          "trainer": 200000
         }
       }
     ],
@@ -283,7 +285,8 @@
         "mrpPaise": 399900,
         "prices": {
           "gym": 225000,
-          "wholesale": 205000
+          "wholesale": 205000,
+          "trainer": 215000
         }
       }
     ],
@@ -313,7 +316,8 @@
         "mrpPaise": 419900,
         "prices": {
           "gym": 245000,
-          "wholesale": 220000
+          "wholesale": 220000,
+          "trainer": 235000
         }
       },
       {
@@ -332,7 +336,8 @@
         "mrpPaise": 419900,
         "prices": {
           "gym": 245000,
-          "wholesale": 220000
+          "wholesale": 220000,
+          "trainer": 235000
         }
       }
     ],

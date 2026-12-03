@@ -102,6 +102,19 @@ if(!setting('globtech-pricing-stock-dec2026'))tx(()=>{
  set('globtech-pricing-stock-dec2026',true);
 });
 
+// Owner-approved Globe-Tech trainer tier; keep it private to approved trainer accounts.
+if(!setting('globtech-trainer-pricing-dec2026'))tx(()=>{
+ const prices={'globtech-force-pineapple':235000,'globtech-force-berry':235000,'globtech-crea-pump-pineapple':200000,'globtech-amino-guava':215000,'globtech-creatine-unflavored':175000};
+ for(const [variantId,trainer] of Object.entries(prices)){
+  const row=db.prepare('SELECT id,data FROM products WHERE data LIKE ?').get(`%${variantId}%`);if(!row)continue;
+  const product=JSON.parse(row.data),variant=product.variants?.find(v=>v.id===variantId);if(!variant)continue;
+  variant.prices={...(variant.prices||{}),trainer};
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(product),row.id);
+ }
+ audit('system','globtech.trainer-pricing.update','globtech',{variants:Object.keys(prices)});
+ set('globtech-trainer-pricing-dec2026',true);
+});
+
 // Globe-Tech is available now; replace only launch copy inherited from the original enquiry-only catalogue.
 if(!setting('globtech-copy-available-dec2026'))tx(()=>{
  const copy={

@@ -188,7 +188,10 @@
             "alt": "Globe-Tech 400 g · Unflavored official product pack"
           }
         ],
-        "mrpPaise": 249900
+        "mrpPaise": 249900,
+        "prices": {
+          "trainer": 175000
+        }
       }
     ],
     "brand": "Globe-Tech Nutrition",
@@ -214,7 +217,10 @@
             "alt": "Globe-Tech 300 g · Pineapple Charge official product pack"
           }
         ],
-        "mrpPaise": 299900
+        "mrpPaise": 299900,
+        "prices": {
+          "trainer": 200000
+        }
       }
     ],
     "brand": "Globe-Tech Nutrition",
@@ -240,7 +246,10 @@
             "alt": "Globe-Tech 300 g · Tropical Guava official product pack"
           }
         ],
-        "mrpPaise": 399900
+        "mrpPaise": 399900,
+        "prices": {
+          "trainer": 215000
+        }
       }
     ],
     "brand": "Globe-Tech Nutrition",
@@ -266,7 +275,10 @@
             "alt": "Globe-Tech 400 g · Pineapple Voltage official product pack"
           }
         ],
-        "mrpPaise": 419900
+        "mrpPaise": 419900,
+        "prices": {
+          "trainer": 235000
+        }
       },
       {
         "id": "globtech-force-berry",
@@ -281,7 +293,10 @@
             "alt": "Globe-Tech 400 g · Red Fusion Berry official product pack"
           }
         ],
-        "mrpPaise": 419900
+        "mrpPaise": 419900,
+        "prices": {
+          "trainer": 235000
+        }
       }
     ],
     "brand": "Globe-Tech Nutrition",
