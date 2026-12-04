@@ -10,9 +10,6 @@
  const root=el('div','mvn-campaign-carousel');root.setAttribute('role','region');root.setAttribute('aria-roledescription','carousel');root.setAttribute('aria-label','Featured supplement collections');root.tabIndex=0;
  const viewport=el('div','mvn-campaign-viewport'),slides=[],dots=[];
  config.slides.forEach((item,i)=>{
-  if(item.images.some(photo=>photo.src.includes('globtech-'))){
-   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'')+' · AVAILABLE NOW',description:'Explore the Globe-Tech range. Message us on WhatsApp for current prices and order details.'};
-  }
   const slide=el('div','mvn-campaign-slide');slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',`${i+1} of ${config.slides.length}: ${item.name}`);
   const copy=el('div','mvn-campaign-copy');copy.append(el('span','mvn-campaign-eyebrow',item.eyebrow));
   const title=el('h1','mvn-campaign-title');const potencyHeadline=/^your daily$/i.test(item.title.trim())&&/^protein\.$/i.test(item.highlight.trim());title.append(el('span','mvn-campaign-title-first',potencyHeadline?'Your daily':item.title.trim()),document.createTextNode(' '),el('em','',potencyHeadline?'protein.':item.highlight));copy.append(title,el('p','mvn-campaign-description',item.description));
@@ -32,10 +29,7 @@
  const next=el('button','mvn-campaign-arrow','→');next.type='button';next.setAttribute('aria-label','Next banner');
  const pages=el('div','mvn-campaign-dots');pages.setAttribute('role','group');pages.setAttribute('aria-label','Choose banner');
  config.slides.forEach((item,i)=>{
-  // Preserve saved owner layouts while showing the current Globe-Tech availability.
-  if(item.images.some(photo=>photo.src.includes('globtech-'))){
-   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'').replace(/\s*·\s*AVAILABLE NOW$/i,'')+' · AVAILABLE NOW',description:'See current retail prices in the Globe-Tech catalogue. Message us to confirm stock and delivery.'};
-  }const dot=el('button','mvn-campaign-dot');dot.type='button';dot.setAttribute('aria-label',`Show banner ${i+1}: ${item.name}`);dot.addEventListener('click',()=>show(i,true));dots.push(dot);pages.append(dot);});
+const dot=el('button','mvn-campaign-dot');dot.type='button';dot.setAttribute('aria-label',`Show banner ${i+1}: ${item.name}`);dot.addEventListener('click',()=>show(i,true));dots.push(dot);pages.append(dot);});
  const counter=el('span','mvn-campaign-counter'),pause=el('button','mvn-campaign-pause');pause.type='button';
  const status=el('span','mvn-campaign-status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
  controls.append(previous,pages,next,counter,pause,status);root.append(viewport,controls);const initial=hero.querySelector('[data-server-rendered]');if(initial)initial.replaceWith(root);else hero.append(root);hero.dataset.carouselReady='true';hero.removeAttribute('aria-labelledby');
