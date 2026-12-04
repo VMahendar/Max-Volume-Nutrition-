@@ -38,35 +38,38 @@ function parseUnitPrice(line){
  return m?moneyNumber(m[1]):'';
 }
 function findRows(text,products){
- const lines=text.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
- const candidates=[];
+ const lines=text.split(/\\r?\\n/).map(x=>x.replace(/\\s+/g,' ').trim()).filter(Boolean);
+ const hits=new Map();
  for(const product of products){
   const nameTokens=tokens(product.name);
   if(!nameTokens.length)continue;
-  let best=null;
   for(let i=0;i<lines.length;i++){
    const line=lines.slice(i,Math.min(lines.length,i+2)).join(' ');
    const n=norm(line),nameHits=nameTokens.filter(t=>n.includes(t)).length;
    if(nameHits<Math.min(2,nameTokens.length))continue;
-   const variants=product.variants||[];
-   const variantScores=variants.map(v=>({v,score:tokens(v.label).filter(t=>n.includes(t)).length}));
-   variantScores.sort((a,b)=>b.score-a.score);
-   const bestVariant=variantScores[0];
+   const variants=(product.variants||[]).map(v=>({v,score:tokens(v.label).filter(t=>n.includes(t)).length})).sort((a,b)=>b.score-a.score);
+   const bestVariant=variants[0];
+   const selected=bestVariant?.score>0?bestVariant.v:null;
    const score=nameHits*4+(bestVariant?.score||0);
-   if(!best||score>best.score)best={product,line,score,lineIndex:i,variant:bestVariant?.score>0?bestVariant.v:null};
+   const key=selected?.id||product.id||product.name;
+   const prior=hits.get(key);
+   if(!prior||score>prior.score)hits.set(key,{product,line,score,variant:selected});
   }
-  if(best)candidates.push(best);
  }
- const unique=new Map();
- for(const hit of candidates){
-  const key=hit.variant?.id||hit.product.id||hit.product.name;
-  if(!unique.has(key))unique.set(key,hit);
- }
- return [...unique.values()].map(hit=>{
+ return [...hits.values()].map(hit=>{
   const options=(hit.product.variants||[]).map(v=>({id:v.id,label:v.label,onHand:v.onHand,version:v.version}));
-  const selected=hit.variant|| (options.length===1?options[0]:null);
-  return {product:hit.product.name,options,variantId:selected?.id||'',quantity:parseQty(hit.line),unitPrice:parseUnitPrice(hit.line),sourceLine:hit.line};
+  return {product:hit.product.name,options,variantId:hit.variant?.id||'',quantity:parseQty(hit.line),unitPrice:parseUnitPrice(hit.line),sourceLine:hit.line};
  });
+}
+function pdfTextLines(items){
+ const rows=new Map();
+ for(const item of items){
+  const y=Array.isArray(item.transform)?Number(item.transform[5]):0;
+  const key=Math.round(y/3)*3;
+  if(!rows.has(key))rows.set(key,[]);
+  rows.get(key).push({x:Number(item.transform?.[4])||0,text:item.str||''});
+ }
+ return [...rows.entries()].sort((a,b)=>b[0]-a[0]).map(([,parts])=>parts.sort((a,b)=>a.x-b.x).map(x=>x.text).join(' ').trim()).filter(Boolean);
 }
 function addCell(row,child){const td=document.createElement('td');td.append(child);row.append(td);return td;}
 function renderRows(){
@@ -126,7 +129,7 @@ async function readPDF(file,worker){
   say('Reading bill page '+n+' of '+doc.numPages+'…');
   const page=await doc.getPage(n);
   const content=await page.getTextContent();
-  const text=content.items.map(x=>x.str).join(' ').trim();
+  const text=pdfTextLines(content.items).join('\\n').trim();
   if(text.length>40){parts.push(text);continue;}
   const viewport=page.getViewport({scale:Math.min(2,1800/Math.max(page.getViewport({scale:1}).width,page.getViewport({scale:1}).height))});
   const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
@@ -167,7 +170,7 @@ document.getElementById('applyBillStock').addEventListener('click',async()=>{
  if(!supplier||!reference){say('Enter the supplier name and bill number shown on the supplier bill.');return;}
  if(!receivedInput.checked){say('Confirm the goods from this bill are physically received before adding them to stock.');return;}
  for(const item of parsedRows){
-  if(!item.variantId||!Number.isInteger(Number(item.quantity))||Number(item.quantity)<1||!Number.isFinite(Number(item.unitPrice))||Number(item.unitPrice)<0){say('Complete the exact pack, quantity and unit purchase cost for every bill line.');return;}
+  if(!item.variantId||!Number.isInteger(Number(item.quantity))||Number(item.quantity)<1||item.unitPrice===''||!Number.isFinite(Number(item.unitPrice))||Number(item.unitPrice)<0){say('Complete the exact pack, quantity and unit purchase cost for every bill line.');return;}
  }
  busy=true;const button=document.getElementById('applyBillStock');button.disabled=true;
  try{
