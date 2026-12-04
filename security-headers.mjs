@@ -10,9 +10,9 @@ export function responseSecurity(res,{production=false}={}){
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https://revakanya.com https://unicornproseries.com https://www.unicornproseries.com data: https://static.wixstatic.com",
-  "connect-src 'self' https://*.razorpay.com",
+  "connect-src 'self' https://*.razorpay.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com",
   "frame-src https://*.razorpay.com",
-  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"
+  "worker-src 'self' blob:',\n  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"
  ].join('; '));
  // Observe legacy DOM sinks before enforcing Trusted Types; cart/admin use them.
  res.setHeader('Content-Security-Policy-Report-Only',"require-trusted-types-for 'script'");
