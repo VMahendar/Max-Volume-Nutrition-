@@ -34,7 +34,7 @@
  config.slides.forEach((item,i)=>{
   // Preserve saved owner layouts while showing the current Globe-Tech availability.
   if(item.images.some(photo=>photo.src.includes('globtech-'))){
-   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'').replace(/\s*·\s*AVAILABLE NOW$/i,'')+' · AVAILABLE NOW',description:'Explore the Globe-Tech range. Check the current selling price and order details on the product page.'};
+   item={...item,eyebrow:item.eyebrow.replace(/\s*·\s*COMING SOON$/i,'').replace(/\s*·\s*AVAILABLE NOW$/i,'')+' · AVAILABLE NOW',description:'See current retail prices in the Globe-Tech catalogue. Message us to confirm stock and delivery.'};
   }const dot=el('button','mvn-campaign-dot');dot.type='button';dot.setAttribute('aria-label',`Show banner ${i+1}: ${item.name}`);dot.addEventListener('click',()=>show(i,true));dots.push(dot);pages.append(dot);});
  const counter=el('span','mvn-campaign-counter'),pause=el('button','mvn-campaign-pause');pause.type='button';
  const status=el('span','mvn-campaign-status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
