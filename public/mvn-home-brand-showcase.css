@@ -1,0 +1,270 @@
+/* Homepage brand panels use existing, authentic product photos. No dated offers or fabricated discounts. */
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase {
+  width:100%;
+  max-width:1440px;
+  margin:32px auto 38px;
+  padding:0 clamp(20px,4vw,60px);
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-heading {
+  margin:0 0 18px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-heading>span {
+  display:block;
+  margin-bottom:6px;
+  color:#68645f;
+  font:700 10px/1.4 Arial,sans-serif;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-heading h2 {
+  margin:0;
+  color:#171717;
+  font:700 clamp(23px,2.2vw,31px)/1.08 Arial,sans-serif;
+  letter-spacing:-.035em;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo {
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  align-items:center;
+  gap:clamp(12px,1.8vw,24px);
+  min-width:0;
+  min-height:276px;
+  padding:clamp(18px,2vw,28px);
+  overflow:hidden;
+  border:1px solid #dedbd5;
+  border-radius:18px;
+  background:linear-gradient(125deg,#f1efeb 0%,#e4e2de 100%);
+  color:#181818;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech {
+  border-color:#272a2d;
+  background:linear-gradient(128deg,#191c1f 0%,#303438 100%);
+  color:#f6f6f4;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-copy {
+  min-width:0;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-kicker {
+  display:block;
+  margin:0 0 11px;
+  color:#745341;
+  font:700 10px/1.4 Arial,sans-serif;
+  letter-spacing:.1em;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-kicker {
+  color:#d6c7b9;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo h3 {
+  max-width:12ch;
+  margin:0 0 10px;
+  color:inherit;
+  font:800 clamp(22px,2.4vw,34px)/.98 Arial,sans-serif;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo p {
+  max-width:30ch;
+  margin:0 0 17px;
+  color:#514f4b;
+  font:400 13px/1.5 Arial,sans-serif;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech p {
+  color:#d0d1d2;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-copy>a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:40px;
+  padding:0 15px;
+  border:1px solid #252525;
+  border-radius:7px;
+  background:#171717;
+  color:#fff;
+  font:700 10px/1 Arial,sans-serif;
+  letter-spacing:.035em;
+  text-decoration:none;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-copy>a {
+  border-color:#f4f4f2;
+  background:#f4f4f2;
+  color:#171717;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-copy>a:hover {
+  transform:translateY(-1px);
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products figure {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,.07);
+  border-radius:10px;
+  background:#fff;
+  aspect-ratio:4/5;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products img {
+  display:block;
+  width:100%;
+  height:100%;
+  padding:5px;
+  object-fit:contain;
+  background:#fff;
+}
+
+/* A quieter dark footer with clear Information, Account, and Contact groups. */
+body.retail-home.mvn-orange-home[data-mvn-page="index"] footer.mvn-home-contact {
+  margin-top:42px;
+  padding:38px clamp(20px,5vw,72px) 16px;
+  background:#151515;
+  color:#f4f4f2;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));
+  gap:clamp(22px,4vw,58px);
+  width:100%;
+  max-width:1440px;
+  margin:0 auto;
+  padding:0 0 30px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-brand {
+  max-width:410px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-orange-footer-logo {
+  display:block;
+  width:min(100%,178px);
+  height:auto;
+  max-height:92px;
+  margin:0 0 15px;
+  object-fit:contain;
+  object-position:left center;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-brand p {
+  max-width:40ch;
+  margin:0 0 9px;
+  color:#d2d1cf;
+  font:400 14px/1.55 Arial,sans-serif;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-brand .mvn-footer-location {
+  color:#aaa9a6;
+  font-size:13px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner nav {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner nav h3 {
+  margin:3px 0 7px;
+  color:#f5f4f2;
+  font:700 16px/1.2 Arial,sans-serif;
+  letter-spacing:-.02em;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner nav a {
+  color:#d3d2d0;
+  font:500 14px/1.35 Arial,sans-serif;
+  text-decoration:none;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner nav a:hover {
+  color:#fff;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-legal {
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  max-width:1440px;
+  margin:0 auto;
+  padding-top:15px;
+  border-top:1px solid #3a3a39;
+  color:#aaa9a6;
+  font:400 12px/1.5 Arial,sans-serif;
+}
+@media (max-width:900px) {
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-grid {
+    grid-template-columns:1fr;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo {
+    min-height:250px;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner {
+    grid-template-columns:1.3fr 1fr 1fr;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-brand {
+    grid-column:1/-1;
+  }
+}
+@media (max-width:560px) {
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase {
+    margin:24px auto 30px;
+    padding-inline:16px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-grid {
+    gap:12px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo {
+    min-height:0;
+    gap:12px;
+    padding:15px 12px;
+    border-radius:13px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-kicker {
+    margin-bottom:8px;
+    font-size:9px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo h3 {
+    font-size:clamp(18px,5vw,24px);
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo p {
+    margin-bottom:12px;
+    font-size:11px;
+    line-height:1.4;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-copy>a {
+    min-height:35px;
+    padding:0 9px;
+    font-size:9px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products {
+    gap:5px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products figure {
+    border-radius:7px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] footer.mvn-home-contact {
+    margin-top:30px;
+    padding:29px 19px 14px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-home-contact-inner {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:27px 18px;
+    padding-bottom:25px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-brand {
+    grid-column:1/-1;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-legal {
+    flex-direction:column;
+    gap:5px;
+    font-size:11px;
+  }
+}
