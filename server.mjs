@@ -651,10 +651,15 @@ if(extname(path)==='.html')file=Buffer.from(nonceTemplateScripts(file.toString('
 if(['/', '/index.html'].includes(u.pathname)){
  const design=C.setting('homepagePublishedV2');
  const serialized=JSON.stringify(design).replace(/</g,'\\u003c');
- const carousel=u.searchParams.get('carousel_preview')==='1'?(C.setting('homepageCarouselDraftV1')||C.setting('homepageCarouselPublishedV1')||defaultCarousel):(C.setting('homepageCarouselPublishedV1')||defaultCarousel);
+ const publishedCarousel=C.setting('homepageCarouselPublishedV1');
+ const carousel=u.searchParams.get('carousel_preview')==='1'?(C.setting('homepageCarouselDraftV1')||publishedCarousel||defaultCarousel):(publishedCarousel||defaultCarousel);
  const mediaCarousel=carouselMedia(carousel);
- const carouselJSON=JSON.stringify(mediaCarousel).replace(/</g,'\\u003c');
  const editing=u.searchParams.get('homepage_editor')==='1';
+ if(!editing&&u.searchParams.get('carousel_preview')!=='1'&&publishedCarousel&&Array.isArray(mediaCarousel.slides)){
+  const globtechIndex=mediaCarousel.slides.findIndex(slide=>slide.id==='globtech-essentials'||/glob.?tech/i.test([slide.name,slide.eyebrow,slide.href].filter(Boolean).join(' ')));
+  if(globtechIndex>0)mediaCarousel.slides.unshift(mediaCarousel.slides.splice(globtechIndex,1)[0]);
+ }
+ const carouselJSON=JSON.stringify(mediaCarousel).replace(/</g,'\\u003c');
  let html=file.toString('utf8').replace('</body>',`<script nonce="${scriptNonce}" type="application/json" id="mvnCarouselState">${carouselJSON}</script><script nonce="${scriptNonce}" type="application/json" id="mvnHomepageDesign">${serialized}</script><script nonce="${scriptNonce}" src="/homepage-design.js?v=20261118-editor-1" defer></script></body>`);
  if(editing)html=html.replace('<body ','<body data-homepage-editor="true" ');
  if(!editing)html=optimizeHomeAssets(renderInitialCarousel(html,mediaCarousel));
