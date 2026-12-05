@@ -10,12 +10,12 @@
  const root=el('div','mvn-campaign-carousel');root.setAttribute('role','region');root.setAttribute('aria-roledescription','carousel');root.setAttribute('aria-label','Featured supplement collections');root.tabIndex=0;
  const viewport=el('div','mvn-campaign-viewport'),slides=[],dots=[];
  config.slides.forEach((item,i)=>{
-  const slide=el('div','mvn-campaign-slide');slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',`${i+1} of ${config.slides.length}: ${item.name}`);
-  const copy=el('div','mvn-campaign-copy');copy.append(el('span','mvn-campaign-eyebrow',item.eyebrow));
+  const slide=el('div','mvn-campaign-slide');if(item.id?.startsWith('globtech')||/glob(?:e)?[- ]?tech/i.test([item.name,item.eyebrow,item.href].filter(Boolean).join(' ')))slide.classList.add('mvn-campaign-slide-globtech');slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');slide.setAttribute('aria-label',`${i+1} of ${config.slides.length}: ${item.name}`);
+  const copy=el('div','mvn-campaign-copy');const isGlobtech=item.id?.startsWith('globtech')||/glob(?:e)?[- ]?tech/i.test([item.name,item.eyebrow,item.href].filter(Boolean).join(' '));if(isGlobtech)copy.append(el('span','mvn-campaign-origin','🇨🇦 CANADIAN BRAND · IMPORTED RANGE'));copy.append(el('span','mvn-campaign-eyebrow',item.eyebrow));
   const title=el('h1','mvn-campaign-title');const potencyHeadline=/^your daily$/i.test(item.title.trim())&&/^protein\.$/i.test(item.highlight.trim());title.append(el('span','mvn-campaign-title-first',potencyHeadline?'Your daily':item.title.trim()),document.createTextNode(' '),el('em','',potencyHeadline?'protein.':item.highlight));copy.append(title,el('p','mvn-campaign-description',item.description));
   const cta=el('a','mvn-campaign-cta',item.button+' →');cta.href=item.href;copy.append(cta);
   const stage=el('a','mvn-campaign-stage');stage.href=item.href;stage.setAttribute('aria-label','Explore '+item.name);
-  const products=el('div','mvn-campaign-products');products.dataset.count=item.images.length;
+  if(isGlobtech)stage.append(el('span','mvn-campaign-country-badge','🇨🇦 CANADIAN BRAND'));const products=el('div','mvn-campaign-products');products.dataset.count=item.images.length;
   item.images.forEach((photo,index)=>{
    const pack=el('div','mvn-campaign-pack'+(photo.format==='official'?' mvn-campaign-official':''));
    const img=el('img');if(photo.width){img.width=photo.width;img.height=photo.height;}if(photo.srcset){img.srcset=photo.srcset.replaceAll('assets/','/assets/');img.sizes='(max-width:760px) 44vw, 28vw';}img.src='/'+photo.src;img.alt=photo.alt;img.loading=i===0?'eager':'lazy';img.decoding='async';if(i===0&&index===0)img.fetchPriority='high';
