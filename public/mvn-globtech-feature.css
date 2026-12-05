@@ -98,8 +98,8 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   grid-area:4/1!important;
   display:flex!important;
   width:100%!important;
-  height:170px!important;
-  min-height:170px!important;
+  height:195px!important;
+  min-height:195px!important;
   max-width:none!important;
   padding:5px!important;
   border-radius:14px!important;
@@ -116,7 +116,7 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   justify-items:center!important;
   width:100%!important;
   max-width:none!important;
-  height:154px!important;
+  height:180px!important;
   padding:0!important;
   gap:1px!important;
  }
@@ -126,8 +126,8 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   grid-row:auto!important;
   width:100%!important;
   max-width:none!important;
-  height:116px!important;
-  max-height:116px!important;
+  height:150px!important;
+  max-height:150px!important;
   min-height:0!important;
   aspect-ratio:.62!important;
   margin:0!important;
@@ -143,7 +143,7 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   max-height:none!important;
   object-fit:contain!important;
   object-position:center!important;
-  transform:scale(1.28)!important;
+  transform:scale(1.9)!important;
   background:#fff!important;
   filter:none!important;
  }
