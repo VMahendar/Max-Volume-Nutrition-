@@ -39,3 +39,15 @@ html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .m
  html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
  html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{height:170px!important}
 }
+
+/* Match the live published theme selector so the full imported lineup is not collapsed. */
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:2px!important;width:100%!important;max-width:none!important;height:220px!important;padding:0!important;place-items:center!important}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack:first-child{grid-area:auto!important;grid-row:auto!important;width:100%!important;max-width:none!important;height:100%!important;max-height:180px!important;min-height:0!important;aspect-ratio:.72!important;margin:0!important;overflow:hidden!important}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack>img{display:block!important;position:static!important;width:100%!important;height:100%!important;left:auto!important;top:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:#fff!important;filter:none!important}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack.mvn-campaign-official>img{position:static!important;width:100%!important;height:100%!important;left:auto!important;top:auto!important;object-fit:contain!important}
+@media(max-width:760px){
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{height:150px!important}
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack{max-height:125px!important}
+}
