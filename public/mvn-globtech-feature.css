@@ -51,3 +51,121 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{height:150px!important}
  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack{max-height:125px!important}
 }
+
+/* Mobile: compact imported-product hero, no duplicate country labels. */
+@media(max-width:760px){
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide:not([hidden]){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(6,auto)!important;
+  align-content:start!important;
+  gap:10px!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:18px 16px 10px!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-copy{display:contents!important}
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-origin{
+  grid-area:1/1!important;
+  display:inline-flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:7px 10px!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-eyebrow{
+  grid-area:2/1!important;
+  display:block!important;
+  margin:0!important;
+  font-size:9px!important;
+  line-height:1.4!important;
+  letter-spacing:.12em!important;
+  color:#454545!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-title{
+  grid-area:3/1!important;
+  min-height:0!important;
+  margin:0!important;
+  font-size:clamp(40px,11vw,54px)!important;
+  line-height:.96!important;
+  letter-spacing:-.045em!important;
+  text-align:left!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-title em{margin:0!important;max-width:none!important;font-size:1em!important}
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-stage{
+  grid-area:4/1!important;
+  display:flex!important;
+  width:100%!important;
+  height:170px!important;
+  min-height:170px!important;
+  max-width:none!important;
+  padding:5px!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-sizing:border-box!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-country-badge,
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-photo-note{display:none!important}
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-items:center!important;
+  width:100%!important;
+  max-width:none!important;
+  height:154px!important;
+  padding:0!important;
+  gap:1px!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack,
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack:first-child{
+  grid-area:auto!important;
+  grid-row:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:116px!important;
+  max-height:116px!important;
+  min-height:0!important;
+  aspect-ratio:.62!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border-radius:7px!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack>img{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:scale(1.28)!important;
+  background:#fff!important;
+  filter:none!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-description{
+  grid-area:5/1!important;
+  width:100%!important;
+  max-width:52ch!important;
+  min-height:0!important;
+  margin:0!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+  color:#484640!important;
+ }
+ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-cta{
+  grid-area:6/1!important;
+  justify-self:start!important;
+  align-self:start!important;
+  width:max-content!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:12px 18px!important;
+  border-radius:8px!important;
+  font-size:10px!important;
+ }
+}
