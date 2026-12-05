@@ -224,7 +224,7 @@ function shopCardPrice(p,index){
  const hasMrp=Number.isFinite(v.mrp)&&v.mrp>v.price;
  const off=hasMrp?Math.floor((v.mrp-v.price)*100/v.mrp):0;
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
- const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+' per serving</span>':'';
+ const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return '<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
  (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
  (off>0?'<span class="discount-value shop-discount-pill">'+off+'% off</span>':'')+'</div>'+retailOfferMarkup(v);
@@ -656,7 +656,7 @@ function enhanceDesktopCampaignPurchase(){
    if(Number.isFinite(v.mrp)&&v.mrp>v.price){row.append(make('del','',money(v.mrp)));const off=Math.floor((v.mrp-v.price)*100/v.mrp);if(off>0)row.append(make('span','mvn-hero-buy-discount',off+'% off'));}
    price.append(row);
    const fact=packFacts(p,i);const servings=fact.match(/(\d+) servings per pack/i);
-   if(servings&&Number(servings[1])>0)price.append(make('small','',''+money(Math.round(v.price/Number(servings[1])))+' per serving'));
+   if(servings&&Number(servings[1])>0)price.append(make('small','',''+money(Math.round(v.price/Number(servings[1])))+'/serving'));
    facts.textContent=fact.replace(/^Pack label: /,'');
   };
   sel.addEventListener('change',()=>{status.textContent='';update();});
@@ -718,7 +718,7 @@ function enhanceHomeBestSellers(){
     prices.append(row);
     const verifiedServings=packFacts(p,i).match(/(\d+) servings per pack/i);
     if(verifiedServings&&Number(verifiedServings[1])>0){
-     prices.append(create('span','mvn-home-per-serving',''+money(Math.round(v.price/Number(verifiedServings[1])))+' per serving'));
+     prices.append(create('span','mvn-home-per-serving',''+money(Math.round(v.price/Number(verifiedServings[1])))+'/serving'));
     }
    }else prices.append(create('span','','Price confirmation required'));
    pack.textContent=v?.catalogLabel||v?.label||'';
