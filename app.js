@@ -232,7 +232,7 @@ function shopCardPrice(p,index){
 function shopCardFacts(p,index){
  const facts=packFacts(p,index);
  if(!isFullShop||document.body.classList.contains('app-store'))return safe(facts);
- return facts.replace(/^Pack label: /,'').split(' · ').filter(Boolean).map(fact=>'<span class="shop-fact-pill">'+safe(fact.replace(/ per pack$/,''))+'</span>').join('');
+ return facts.replace(/^Pack label: /,'').split(' · ').filter(Boolean).map(fact=>'<span class="shop-fact-pill">'+safe(fact)+'</span>').join('');
 }
 
 function card(p){
@@ -656,7 +656,7 @@ function enhanceDesktopCampaignPurchase(){
    if(Number.isFinite(v.mrp)&&v.mrp>v.price){row.append(make('del','',money(v.mrp)));const off=Math.floor((v.mrp-v.price)*100/v.mrp);if(off>0)row.append(make('span','mvn-hero-buy-discount',off+'% off'));}
    price.append(row);
    const fact=packFacts(p,i);const servings=fact.match(/(\d+) servings per pack/i);
-   if(servings&&Number(servings[1])>0)price.append(make('small','','≈'+money(Math.round(v.price/Number(servings[1])))+'/serving'));
+   if(servings&&Number(servings[1])>0)price.append(make('small','',''+money(Math.round(v.price/Number(servings[1])))+' per serving'));
    facts.textContent=fact.replace(/^Pack label: /,'');
   };
   sel.addEventListener('change',()=>{status.textContent='';update();});
@@ -718,12 +718,12 @@ function enhanceHomeBestSellers(){
     prices.append(row);
     const verifiedServings=packFacts(p,i).match(/(\d+) servings per pack/i);
     if(verifiedServings&&Number(verifiedServings[1])>0){
-     prices.append(create('span','mvn-home-per-serving','≈'+money(Math.round(v.price/Number(verifiedServings[1])))+' per serving'));
+     prices.append(create('span','mvn-home-per-serving',''+money(Math.round(v.price/Number(verifiedServings[1])))+' per serving'));
     }
    }else prices.append(create('span','','Price confirmation required'));
    pack.textContent=v?.catalogLabel||v?.label||'';
    const verifiedFacts=packFacts(p,i).replace(/^Pack label: /,'').split(' · ').filter(Boolean);
-   facts.textContent=verifiedFacts.filter(fact=>!/BCAAs/i.test(fact)).map(fact=>fact.replace(/ per pack$/,'')).join(' · ');
+   facts.textContent=verifiedFacts.filter(fact=>!/BCAAs/i.test(fact)).map(fact=>fact).join(' · ');
    facts.hidden=!verifiedFacts.length;
    const src=i===originalIndex?originalSrc:(coverImage(p,i)||'');
    img.hidden=!src;placeholder.hidden=!!src;
