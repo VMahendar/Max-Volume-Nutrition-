@@ -26,3 +26,16 @@ body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtec
  #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack:first-child{aspect-ratio:.62}
  #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack.mvn-campaign-official>img{width:155%;left:-27.5%;top:-27%}
 }
+
+/* Published homepage overrides use important grid rules; give the five-pack hero its own full-width row. */
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;align-content:center;gap:7px!important}
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products figure{aspect-ratio:1/1.02!important;min-height:0}
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:2px!important;width:100%!important;max-width:none!important;height:260px!important;padding:0!important}
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack,
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack:first-child{grid-area:auto!important;grid-row:auto!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;overflow:hidden!important}
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack>img{display:block!important;position:static!important;width:100%!important;height:100%!important;left:auto!important;top:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:#fff!important;filter:none!important}
+html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"] .mvn-campaign-pack.mvn-campaign-official>img{position:static!important;width:100%!important;height:100%!important;left:auto!important;top:auto!important;object-fit:contain!important}
+@media(max-width:760px){
+ html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ html body.mvn-site-theme.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-products[data-count="5"]{height:170px!important}
+}
