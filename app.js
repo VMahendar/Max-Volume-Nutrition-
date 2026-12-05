@@ -224,7 +224,7 @@ function shopCardPrice(p,index){
  const hasMrp=Number.isFinite(v.mrp)&&v.mrp>v.price;
  const off=hasMrp?Math.floor((v.mrp-v.price)*100/v.mrp):0;
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
- const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">≈'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
+ const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+' per serving</span>':'';
  return '<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
  (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
  (off>0?'<span class="discount-value shop-discount-pill">'+off+'% off</span>':'')+'</div>'+retailOfferMarkup(v);
