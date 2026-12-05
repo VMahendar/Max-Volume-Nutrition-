@@ -655,7 +655,7 @@ if(['/', '/index.html'].includes(u.pathname)){
  const carousel=u.searchParams.get('carousel_preview')==='1'?(C.setting('homepageCarouselDraftV1')||publishedCarousel||defaultCarousel):(publishedCarousel||defaultCarousel);
  const mediaCarousel=carouselMedia(carousel);
  const editing=u.searchParams.get('homepage_editor')==='1';
- if(!editing&&u.searchParams.get('carousel_preview')!=='1'&&publishedCarousel&&Array.isArray(mediaCarousel.slides)){
+ if(!editing&&u.searchParams.get('visual_builder')!=='1'&&u.searchParams.get('carousel_preview')!=='1'&&Array.isArray(mediaCarousel.slides)){
   const globtechIndex=mediaCarousel.slides.findIndex(slide=>slide.id==='globtech-essentials'||/glob.?tech/i.test([slide.name,slide.eyebrow,slide.href].filter(Boolean).join(' ')));
   if(globtechIndex>0)mediaCarousel.slides.unshift(mediaCarousel.slides.splice(globtechIndex,1)[0]);
  }
