@@ -6,7 +6,10 @@ const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<'
 
 // Media attributes come from our committed originals, never owner-supplied markup.
 export function carouselMedia(config){
- return {...config,slides:config.slides.map(slide=>({...slide,images:slide.images.map(photo=>({...photo,...responsiveMedia[photo.src]}))}))};
+ const slides=config.slides.map(slide=>({...slide,images:slide.images.map(photo=>({...photo,...responsiveMedia[photo.src]}))}));
+ const globtechIndex=slides.findIndex(slide=>slide.id==='globtech-essentials'||/glob.?tech/i.test([slide.name,slide.eyebrow,slide.href].filter(Boolean).join(' ')));
+ if(globtechIndex>0)slides.unshift(slides.splice(globtechIndex,1)[0]);
+ return {...config,slides};
 }
 
 export function firstCarouselHTML(config){
