@@ -268,3 +268,124 @@ body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-footer-legal {
     font-size:11px;
   }
 }
+
+/* Product-forward brand showcase: authentic packs stay large and clearly named. */
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-grid {
+  grid-template-columns:1fr;
+  gap:20px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-showcase-heading>p {
+  margin:9px 0 0;
+  color:#5c5955;
+  font:400 14px/1.5 Arial,sans-serif;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo {
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+  gap:clamp(20px,3vw,42px);
+  min-height:0;
+  padding:clamp(24px,3vw,42px);
+  border-radius:20px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo h3 {
+  max-width:16ch;
+  font-size:clamp(28px,3vw,42px);
+  line-height:1.02;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo p {
+  max-width:42ch;
+  font-size:14px;
+  line-height:1.6;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-copy>a+a {
+  margin-left:8px;
+  border-color:#6d6d6b;
+  background:transparent;
+  color:inherit;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-kicker {
+  width:max-content;
+  max-width:100%;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#b5293b;
+  color:#fff;
+  letter-spacing:.09em;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products {
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:stretch;
+  gap:10px;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-unicorn .mvn-brand-promo-products {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products figure {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:190px;
+  aspect-ratio:auto;
+  padding:9px 7px 11px;
+  border:1px solid #e2e0dc;
+  border-radius:12px;
+  background:#fff;
+  box-sizing:border-box;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products img {
+  width:100%;
+  height:clamp(140px,15vw,205px);
+  padding:0;
+  object-fit:contain;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products figcaption {
+  min-height:2.5em;
+  margin-top:8px;
+  color:#242424;
+  font:700 11px/1.25 Arial,sans-serif;
+  text-align:center;
+}
+body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products figcaption {
+  color:#191a1b;
+}
+@media (max-width:760px) {
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo {
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:22px 18px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo h3 {
+    max-width:20ch;
+    font-size:clamp(28px,7vw,38px);
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo p {
+    max-width:55ch;
+    font-size:14px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-unicorn .mvn-brand-promo-products {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products figure {
+    min-height:180px;
+    padding:10px 8px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products img {
+    height:clamp(145px,42vw,215px);
+  }
+}
+@media (max-width:420px) {
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-copy>a {
+    min-height:42px;
+    padding-inline:12px;
+    font-size:10px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products {
+    gap:8px;
+  }
+  body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-products figcaption {
+    font-size:10px;
+  }
+}
