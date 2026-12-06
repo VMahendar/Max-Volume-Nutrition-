@@ -634,3 +634,117 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn
     margin:0 0 8px!important;
   }
 }
+
+
+/* MVN launch visual: bold black typography on a light field, with muted copper ribbons. */
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid #ded8d0!important;
+  border-left:7px solid #a97857!important;
+  border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 94% 8%,rgba(169,120,87,.16),transparent 36%),
+    linear-gradient(112deg,#f2efe9 0%,#fbfaf8 68%,#f4f1eb 100%)!important;
+  box-shadow:none!important;
+  color:#171717!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech::before,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:-95px;
+  top:-200px;
+  width:250px;
+  height:520px;
+  border:44px solid rgba(169,120,87,.22);
+  border-radius:50%;
+  transform:rotate(34deg);
+  pointer-events:none;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech::after {
+  right:-148px;
+  top:-185px;
+  width:230px;
+  border-width:20px;
+  border-color:rgba(23,23,23,.10);
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-copy,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products {
+  position:relative;
+  z-index:1;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-kicker {
+  border-radius:2px!important;
+  background:#a97857!important;
+  color:#fff!important;
+  letter-spacing:.075em!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech h3 {
+  max-width:10ch!important;
+  color:#111!important;
+  font-family:MVNDisplay,"Arial Narrow",Arial,sans-serif!important;
+  font-size:clamp(52px,6vw,82px)!important;
+  font-weight:800!important;
+  line-height:.82!important;
+  letter-spacing:-.02em!important;
+  text-transform:uppercase!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech p {
+  color:#3e3b38!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-copy>a {
+  border:1px solid #171717!important;
+  border-radius:2px!important;
+  background:#171717!important;
+  color:#fff!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-copy>a+a {
+  border-color:#a97857!important;
+  background:transparent!important;
+  color:#171717!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-copy>a[href="/globtech-certificate.html"] {
+  min-height:0!important;
+  padding:5px 0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#49443f!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products figure {
+  border-radius:2px!important;
+  background:#f7f5f1!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products img {
+  background:#f7f5f1!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products figcaption {
+  background:#f7f5f1!important;
+}
+@media(max-width:760px) {
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech {
+    border-left-width:5px!important;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech::before {
+    right:-158px;
+    top:-60px;
+    width:170px;
+    height:340px;
+    border-width:26px;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech::after {
+    right:-186px;
+    top:-55px;
+    width:170px;
+    height:340px;
+    border-width:12px;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech h3 {
+    max-width:12ch!important;
+    font-size:clamp(48px,13vw,66px)!important;
+  }
+}
