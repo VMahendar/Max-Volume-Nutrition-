@@ -1082,3 +1082,13 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
     transform:scale(1.5)!important;
   }
 }
+
+
+/* Add visual weight to the two primary launch headlines. */
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorialTitle,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorialTitle em,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech h3 {
+  -webkit-text-stroke:.9px currentColor!important;
+  paint-order:stroke fill!important;
+  text-shadow:0 0 .35px currentColor!important;
+}
