@@ -531,3 +531,34 @@ body.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtec
     margin:0 0 8px;
   }
 }
+
+/* Final grid override: earlier Globtech feature CSS declared !important rows/columns. */
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products {
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:auto!important;
+  gap:8px!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products figure {
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  overflow:visible;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products img {
+  height:clamp(132px,13vw,174px)!important;
+}
+@media (max-width:760px) {
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:auto!important;
+    gap:9px!important;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products figure:last-child {
+    grid-column:1/-1;
+    width:calc(50% - 5px);
+    justify-self:center;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-brand-promo-globtech .mvn-brand-promo-products img {
+    height:clamp(145px,40vw,190px)!important;
+  }
+}
