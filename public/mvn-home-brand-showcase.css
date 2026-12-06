@@ -1095,9 +1095,9 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn
 
 
 /* Heavier homepage campaign headlines, preserving their existing font and layout. */
-html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-campaign-title {
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title {
   font-weight:900!important;
-  -webkit-text-stroke:1.1px currentColor!important;
+  -webkit-text-stroke:1.25px currentColor!important;
   paint-order:stroke fill!important;
   text-shadow:0 0 .35px currentColor!important;
 }
