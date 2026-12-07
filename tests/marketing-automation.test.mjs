@@ -12,3 +12,48 @@ test('uncertain delivery is held for reconciliation and never automatically retr
 test('signed unsubscribe links resist tampering, expire and are scoped to consent',()=>{const t=unsubscribeToken('customer',consent,env.MARKETING_LINK_SECRET,now+1000);assert.equal(verifyUnsubscribe(t,env.MARKETING_LINK_SECRET,now).c,consent);assert.throws(()=>verifyUnsubscribe(t+'a',env.MARKETING_LINK_SECRET,now));assert.throws(()=>verifyUnsubscribe(t,env.MARKETING_LINK_SECRET,now+1001));});
 
 test('queued reminders are rechecked after new purchases and multiple preview periods cannot shorten cadence',async()=>{const f=fixture();try{enqueueMarketing(f.C,now);f.C.db.prepare('INSERT INTO orders(id,token,status,payload,created,user_id) VALUES(?,?,?,?,?,?)').run('fresh-order','secret','paid','{}',new Date(now-1000).toISOString(),'customer');await deliverMarketing(f.C,{env,now,fetchImpl:()=>assert.fail('a new paid order cancels an old reminder')});assert.equal(f.C.db.prepare('SELECT status FROM marketing_outbox').get().status,'cancelled');f.C.db.prepare('DELETE FROM orders').run();enqueueMarketing(f.C,now+15*86400000);enqueueMarketing(f.C,now+30*86400000);let sends=0;const fake=async()=>{sends++;return {ok:true,json:async()=>({messages:[{id:'wamid.fixture'}]})}};await deliverMarketing(f.C,{env,now:now+30*86400000,fetchImpl:fake});await deliverMarketing(f.C,{env,now:now+31*86400000,fetchImpl:fake});assert.equal(sends,1);}finally{f.close()}});
+
+test('quiz follow-up requires a delivered retail order, offers another pack, and sends once',async()=>{
+ const {initializeLeadInbox}=await import('../lead-inbox.mjs');
+ const {initializeReviews}=await import('../customer-reviews.mjs');
+ const {saveShoppingProfile,shoppingFollowUp,clearShoppingProfile}=await import('../shopping-journey.mjs');
+ const {C,close}=fixture();
+ try{
+  initializeLeadInbox(C);initializeReviews(C);
+  const delivered=new Date(now-4*86400000).toISOString();
+  const pack=C.catalogue(null).find(p=>p.id==='nitro-mass');
+  assert.ok(pack.variants.length>=2);
+  C.db.prepare('UPDATE inventory SET on_hand=12 WHERE variant_id IN (?,?)').run(...pack.variants.slice(0,2).map(v=>v.id));
+  const [original,alternative]=pack.variants;
+  saveShoppingProfile(C,'customer',{goal:'mass gainer',brand:'any',variantId:original.id},consent);
+  assert.equal(enqueueMarketing(C,now),0,'a quiz match alone is not a purchase');
+  C.db.prepare(`INSERT INTO lead_inbox(id,request_key,fingerprint,kind,name,phone,detail,user_id,
+    order_status,created,updated) VALUES('delivered-lead','request','fingerprint','retail','Customer',
+    '919876543210',?,'customer','confirmed',?,?)`)
+   .run(JSON.stringify({lines:[{variantId:original.id}]}),delivered,delivered);
+  assert.equal(enqueueMarketing(C,now),0,'confirmation alone does not trigger marketing');
+  C.db.prepare("UPDATE lead_inbox SET order_status='delivered'").run();
+  C.db.prepare("INSERT INTO audit(actor,action,target,detail,created) VALUES('admin','lead.review','delivered-lead',?,?)")
+   .run(JSON.stringify({orderStatus:'delivered'}),delivered);
+  const followUp=shoppingFollowUp(C,'customer');
+  assert.equal(followUp.bought.pack,original.label);
+  assert.equal(followUp.next.pack,alternative.label);
+  assert.equal(enqueueMarketing(C,now),1);
+  assert.equal(enqueueMarketing(C,now),0);
+  let sends=0;
+  await deliverMarketing(C,{env,now,fetchImpl:async(_url,request)=>{
+   sends++;
+   const parameters=JSON.parse(request.body).template.components[0].parameters;
+   assert.match(parameters[1].text,/Nitro Mass/);
+   assert.match(parameters[1].text,/weight gain/);
+   assert.match(parameters[2].text,/\/account.html#shoppingFollowUp$/);
+   return {ok:true,json:async()=>({messages:[{id:'wamid.journey-fixture'}]})};
+  }});
+  assert.equal(sends,1);
+  assert.equal(enqueueMarketing(C,now+86400000),0);
+  assert.equal(enqueueMarketing(C,now+15*86400000),1);
+  assert.equal(C.db.prepare("SELECT kind FROM marketing_outbox WHERE status='queued'").get().kind,'reorder');
+  clearShoppingProfile(C,'customer');
+  assert.equal(C.db.prepare("SELECT status FROM marketing_outbox WHERE kind='reorder'").get().status,'cancelled');
+ }finally{close();}
+});

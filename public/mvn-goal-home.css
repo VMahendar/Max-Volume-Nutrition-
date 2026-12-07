@@ -393,3 +393,36 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] sect
     padding-inline: 0 !important;
   }
 }
+
+.mvn-goal-section {
+  padding-bottom: clamp(16px, 2vw, 27px);
+}
+.mvn-goal-heading h1 {
+  margin: 0;
+  color: #231e1b;
+  font: 850 clamp(27px, 4.3vw, 54px)/1.04 Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+.mvn-goal-heading p {
+  margin: 7px 0 0;
+  color: #534943;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.mvn-goal-start {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 16px 0 8px;
+}
+.mvn-goal-start a { color: #784831; font-size: 13px; text-decoration: underline; }
+.mvn-finder-match { margin: 10px 0 12px; color: #534943; font-size: 14px; }
+.mvn-finder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.mvn-finder-actions .mvn-finder-category { margin: 0; }
+@media (max-width: 760px) {
+  .mvn-goal-heading { align-items: flex-start; }
+  .mvn-goal-heading .mvn-goal-cta { margin-top: 2px; }
+  .mvn-goal-start { margin-top: 11px; }
+}

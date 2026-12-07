@@ -1,6 +1,32 @@
 import {api,formObject,orderRows,esc} from './commerce-api.js';
 
 const $=id=>document.getElementById(id);
+function pendingShopMatch(){
+  try{return JSON.parse(sessionStorage.getItem('mvn-finder-match')||'null');}catch{return null;}
+}
+
+function renderShoppingFollowUp(data){
+  const items=$('shoppingFollowUpItems');
+  items.replaceChildren();
+  $('shoppingFollowUp').hidden=!data;
+  if(!data)return;
+  const past=document.createElement('p');
+  past.textContent='Your last delivery included '+data.bought.name+(data.bought.pack?' · '+data.bought.pack:'')+'.';
+  const refill=document.createElement('a');
+  refill.href=data.bought.href;
+  refill.textContent='Check your refill pack';
+  items.append(past,refill);
+  if(data.next){
+    const suggestion=document.createElement('p');
+    const details=document.createElement('a');
+    details.href=data.next.href;
+    details.textContent=data.next.name+' · '+data.next.pack;
+    const price=(data.next.pricePaise/100).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2});
+    suggestion.append('Also available for '+data.goal+': ',details,' · '+price);
+    items.append(suggestion);
+  }
+}
+
 function notice(message,state='success'){
   const box=$('message');
   box.textContent=message;
@@ -39,6 +65,15 @@ async function refresh(){
   form.elements.phone.value=preferences.phone?.replace(/^91(?=[6-9]\d{9}$)/,'')||'';
   form.elements.festivalUpdates.checked=preferences.festivalUpdates;
   form.elements.explicitConsent.checked=false;
+  const draft=pendingShopMatch();
+  $('shoppingProfileOption').hidden=!(draft||response.personalizationConfigured);
+  const matchLabel=draft?.label||'Your selected match is saved.';
+  $('shoppingProfileMatch').textContent=matchLabel+(response.automatedWhatsApp?'':' Automated WhatsApp delivery is currently unavailable.');
+  form.elements.personalizeShopping.checked=response.personalizationConfigured&&!draft;
+  renderShoppingFollowUp(response.shoppingFollowUp);
+  if(location.hash==='#marketingTitle'||location.hash==='#shoppingFollowUp'){
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
+  }
 
   let saved;
   try{saved=JSON.parse(localStorage.getItem('mvn-order')||'null');}catch{}
@@ -94,11 +129,15 @@ $('marketing').addEventListener('submit',event=>{
  const button=event.submitter||form.querySelector('button[type="submit"]');
  void perform(button,async()=>{
    const data=formObject(form);
+   const draft=pendingShopMatch();
+   const personalizeShopping=form.elements.personalizeShopping.checked;
    await api('/api/me/marketing',{
+     ...(form.elements.personalizeShopping.closest('[hidden]')?{}:{personalizeShopping,shopProfile:personalizeShopping?draft:undefined}),
      cadenceDays:Number(data.cadenceDays),festivalUpdates:form.elements.festivalUpdates.checked,
      emailOptIn:form.elements.emailOptIn.checked,whatsappOptIn:form.elements.whatsappOptIn.checked,
      phone:data.phone||'',explicitConsent:form.elements.explicitConsent.checked
    });
+   if(personalizeShopping)try{sessionStorage.removeItem('mvn-finder-match');}catch{}
  },'Your communication preferences have been saved. No marketing messages have been sent.');
 });
 $('marketingStop').addEventListener('click',event=>void perform(event.currentTarget,async()=>{

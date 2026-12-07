@@ -25,7 +25,7 @@ test('supplement store screenshot reference drives the actual homepage structure
  assert.ok(html.indexOf('<section id="mvnEditorial"')<html.indexOf('class="mvn-home-collection-entry"'),'hero before collection');
  const goals=html.indexOf('class="mvn-goal-section"');
  const bestSellers=html.indexOf('class="mvn-preview-best mvn-home-featured"');
- assert.ok(html.indexOf('<section id="mvnEditorial"')<goals&&goals<bestSellers,'hero, Shop by Goal and Best Sellers appear in that order');
+ assert.ok(goals<html.indexOf('<section id="mvnEditorial"')&&goals<bestSellers,'the goal quiz is the first homepage shopping entry');
  assert.ok(bestSellers<html.indexOf('class="mvn-home-collection-entry"'),'full catalogue follows Best Sellers');
  assert.match(html,/<dialog[^>]+id="mvnFinderDialog"/,'goal quiz has a homepage dialog');
  const collection=html.match(/<section class="mvn-home-collection-entry"[\s\S]*?<\/section>/)?.[0]||'';

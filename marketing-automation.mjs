@@ -1,7 +1,9 @@
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {activeCampaigns} from './promotions.mjs';
+import {initializeShoppingJourney,getShoppingProfile,shoppingFollowUp} from './shopping-journey.mjs';
 const DAY=86400000;
 export function initializeMarketing(C){
+ initializeShoppingJourney(C);
  C.db.exec("CREATE TABLE IF NOT EXISTS marketing_outbox(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,event_id TEXT NOT NULL,consent TEXT NOT NULL,payload TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'queued',created TEXT NOT NULL,attempted TEXT,accepted TEXT,provider_id TEXT,error TEXT); CREATE INDEX IF NOT EXISTS marketing_outbox_status ON marketing_outbox(status,created);");
  if(C.setting('marketingAutomation')===null)C.set('marketingAutomation',{enabled:false,announcements:[]});
 }
@@ -15,6 +17,16 @@ export function marketingReadiness(env=process.env){
  if(!(env.WHATSAPP_ACCESS_TOKEN&&/^\d+$/.test(env.WHATSAPP_PHONE_NUMBER_ID||'')&&/^v\d+\.\d+$/.test(env.WHATSAPP_GRAPH_VERSION||'')&&env.WHATSAPP_MARKETING_TEMPLATE&&env.WHATSAPP_TEMPLATE_LANGUAGE))reasons.push('Connect WhatsApp Cloud API with an approved marketing template.');
  return {ready:reasons.length===0,channel:'whatsapp',reasons};
 }
+const journeyDeadline = followUp => Date.parse(followUp.delivered)+14*DAY;
+const preferenceLabel = choice => choice.name+(choice.pack?' ('+choice.pack+')':'');
+function journeyMessage(kind,followUp){
+ const buyerPack=preferenceLabel(followUp.bought);
+ const next=followUp.next?' If you want another option for '+followUp.goal+', explore '+preferenceLabel(followUp.next)+'.':'';
+ return kind==='journey'
+  ? {title:'How is your '+followUp.bought.name+' pack working for you?',text:'Reply if you have questions about '+buyerPack+'.'+next}
+  : {title:'Time to check your supply',text:'If you’re running low on '+buyerPack+', you can check the current price and availability.'+next};
+}
+
 export function enqueueMarketing(C,now=Date.now()){
  const {db}=C,config=C.setting('marketingAutomation')||{};
  const campaigns=[...activeCampaigns(C.setting('campaigns'),'web',now),...activeCampaigns(C.setting('campaigns'),'app',now)];
@@ -26,14 +38,28 @@ export function enqueueMarketing(C,now=Date.now()){
   const trade=!!db.prepare("SELECT 1 FROM dealers WHERE user_id=? AND status='approved'").get(p.user_id);
   const jobs=p.festival_opt_in?events.filter(e=>!trade||e.kind!=='campaign'):[];
   if(p.cadence_days>0){
-   const paid=db.prepare("SELECT MAX(created) AS last FROM orders WHERE user_id=? AND status='paid'").get(p.user_id)?.last;
-   const anchor=Math.max(...[p.consented_at,p.last_reorder_contact_at,paid].filter(Boolean).map(Date.parse));
-   const period=Math.floor((now-anchor)/(p.cadence_days*DAY));
-   const last=db.prepare("SELECT MAX(COALESCE(accepted,attempted)) AS last FROM marketing_outbox WHERE user_id=? AND kind='reorder' AND status IN ('accepted','sending','unknown')").get(p.user_id)?.last;
-   if(period>=1&&(!last||now-Date.parse(last)>=p.cadence_days*DAY))jobs.push({id:'reorder:'+anchor+':'+period,kind:'reorder',title:'Your supplement routine',text:'Your '+p.cadence_days+'-day reminder from Max Volume Nutrition. Check your current supplies and browse our latest retail collection.',endsAt:new Date(now+DAY).toISOString()});
+   const profile=getShoppingProfile(C,p.user_id);
+   const followUp=profile?shoppingFollowUp(C,p.user_id,profile):null;
+   if(followUp){
+    const delivered=Date.parse(followUp.delivered),ends=journeyDeadline(followUp);
+    if(now>=delivered+3*DAY&&now<ends&&!db.prepare("SELECT 1 FROM marketing_outbox WHERE user_id=? AND event_id=? AND status<>'cancelled'").get(p.user_id,'journey:'+followUp.key)){
+     jobs.push({id:'journey:'+followUp.key,kind:'journey',purchaseKey:followUp.key,journeyVersion:profile.updated,endsAt:new Date(ends).toISOString(),...journeyMessage('journey',followUp)});
+    }
+   }
+   if(!profile||followUp){
+    const paid=db.prepare("SELECT MAX(created) AS last FROM orders WHERE user_id=? AND status='paid'").get(p.user_id)?.last;
+    const anchor=Math.max(...[p.consented_at,p.last_reorder_contact_at,paid,followUp?.delivered].filter(Boolean).map(Date.parse));
+    const period=Math.floor((now-anchor)/(p.cadence_days*DAY));
+    const last=db.prepare("SELECT MAX(COALESCE(accepted,attempted)) AS last FROM marketing_outbox WHERE user_id=? AND kind='reorder' AND status IN ('accepted','sending','unknown')").get(p.user_id)?.last;
+    if(period>=1&&(!last||now-Date.parse(last)>=p.cadence_days*DAY)){
+     const content=followUp?{purchaseKey:followUp.key,journeyVersion:profile.updated,...journeyMessage('reorder',followUp)}
+      :{title:'Your supplement routine',text:'Your '+p.cadence_days+'-day reminder from Max Volume Nutrition. Check your current supplies and browse our latest retail collection.'};
+     jobs.push({id:'reorder:'+anchor+':'+period+(followUp?':'+followUp.key+':'+profile.updated:''),kind:'reorder',...content,endsAt:new Date(now+DAY).toISOString()});
+    }
+   }
   }
   for(const event of jobs){
-   const id=createHash('sha256').update([p.user_id,p.consented_at,event.id].join('|')).digest('hex');
+   const id=createHash('sha256').update([p.user_id,p.consented_at,event.id,...(event.journeyVersion?[event.journeyVersion]:[])].join('|')).digest('hex');
    added+=db.prepare('INSERT OR IGNORE INTO marketing_outbox(id,user_id,kind,event_id,consent,payload,created) VALUES(?,?,?,?,?,?,?)').run(id,p.user_id,event.kind,event.id,p.consented_at,JSON.stringify(event),new Date(now).toISOString()).changes;
   }
  }
@@ -68,18 +94,30 @@ export async function deliverMarketing(C,{env=process.env,now=Date.now(),fetchIm
    const current=(C.setting('marketingAutomation')?.announcements||[]).find(a=>a.enabled&&a.id+':'+a.startsAt===job.event_id&&Date.parse(a.startsAt)<=now&&now<Date.parse(a.endsAt));
    active=!!current;if(current)Object.assign(event,{title:current.title,text:current.text,endsAt:current.endsAt});
   }
-  if(job.kind==='reorder'&&p?.cadence_days>0){
-   const paid=db.prepare("SELECT MAX(created) AS last FROM orders WHERE user_id=? AND status='paid'").get(job.user_id)?.last;
-   const previous=db.prepare("SELECT MAX(COALESCE(accepted,attempted)) AS last FROM marketing_outbox WHERE user_id=? AND kind='reorder' AND status IN ('accepted','sending','unknown')").get(job.user_id)?.last;
-   const anchor=Math.max(...[p.consented_at,p.last_reorder_contact_at,paid,previous].filter(Boolean).map(Date.parse));
-   active=now>=anchor+p.cadence_days*DAY;
+  const purchaseMessage=job.kind==='journey'||job.kind==='reorder';
+  const profile=purchaseMessage&&p?.cadence_days>0?getShoppingProfile(C,job.user_id):null;
+  let followUp=null;
+  if(purchaseMessage){
+   if(profile&&event.journeyVersion===profile.updated)followUp=shoppingFollowUp(C,job.user_id,profile);
+   active=profile?!!followUp&&event.purchaseKey===followUp.key:!event.journeyVersion&&job.kind==='reorder';
+   if(active&&followUp)Object.assign(event,journeyMessage(job.kind,followUp));
+   if(active&&job.kind==='journey'){
+    active=now>=Date.parse(followUp.delivered)+3*DAY&&now<journeyDeadline(followUp)&&
+     !db.prepare("SELECT 1 FROM marketing_outbox WHERE user_id=? AND event_id=? AND status IN ('accepted','sending','unknown')").get(p.user_id,job.event_id);
+   }
+   if(active&&job.kind==='reorder'&&p?.cadence_days>0){
+    const paid=db.prepare("SELECT MAX(created) AS last FROM orders WHERE user_id=? AND status='paid'").get(p.user_id)?.last;
+    const previous=db.prepare("SELECT MAX(COALESCE(accepted,attempted)) AS last FROM marketing_outbox WHERE user_id=? AND kind='reorder' AND status IN ('accepted','sending','unknown')").get(p.user_id)?.last;
+    const anchor=Math.max(...[p.consented_at,p.last_reorder_contact_at,paid,previous,followUp?.delivered].filter(Boolean).map(Date.parse));
+    active=now>=anchor+p.cadence_days*DAY;
+   }
   }
-  const consent=p?.consented_at===job.consent&&p.whatsapp_opt_in&&/^\d{10,15}$/.test(p.phone)&&(job.kind==='reorder'?p.cadence_days>0:p.festival_opt_in);
+  const consent=p?.consented_at===job.consent&&p.whatsapp_opt_in&&/^\d{10,15}$/.test(p.phone)&&(purchaseMessage?p.cadence_days>0:p.festival_opt_in);
   if(!consent||!active||Date.parse(event.endsAt)<=now){db.prepare("UPDATE marketing_outbox SET status='cancelled',error='Consent or event no longer valid' WHERE id=?").run(job.id);continue;}
   const last=db.prepare("SELECT MAX(COALESCE(accepted,attempted)) AS last FROM marketing_outbox WHERE user_id=? AND status IN ('accepted','sending','unknown')").get(job.user_id)?.last;
   if(last&&now-Date.parse(last)<DAY)continue;
   if(db.prepare("UPDATE marketing_outbox SET status='sending',attempted=? WHERE id=? AND status='queued'").run(new Date(now).toISOString(),job.id).changes!==1)continue;
-  const base=env.MARKETING_PUBLIC_ORIGIN.replace(/\/$/,''),unsubscribe=base+'/unsubscribe.html?token='+unsubscribeToken(p.user_id,p.consented_at,env.MARKETING_LINK_SECRET),link=base+'/mobile-app.html'+(job.kind==='campaign'?'#offers':job.kind==='announcement'?'#brands':'');
+  const base=env.MARKETING_PUBLIC_ORIGIN.replace(/\/$/,''),unsubscribe=base+'/unsubscribe.html?token='+unsubscribeToken(p.user_id,p.consented_at,env.MARKETING_LINK_SECRET),link=followUp?base+(job.kind==='journey'?'/account.html#shoppingFollowUp':followUp.bought.href):base+'/mobile-app.html'+(job.kind==='campaign'?'#offers':job.kind==='announcement'?'#brands':'');
   try{
    const response=await fetchImpl('https://graph.facebook.com/'+env.WHATSAPP_GRAPH_VERSION+'/'+env.WHATSAPP_PHONE_NUMBER_ID+'/messages',{method:'POST',headers:{Authorization:'Bearer '+env.WHATSAPP_ACCESS_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({messaging_product:'whatsapp',to:p.phone,type:'template',template:{name:env.WHATSAPP_MARKETING_TEMPLATE,language:{code:env.WHATSAPP_TEMPLATE_LANGUAGE},components:[{type:'body',parameters:[p.name,event.title+'. '+event.text,link,unsubscribe].map(text=>({type:'text',text}))}]}}),signal:AbortSignal.timeout(15000)});
    const data=await response.json(),id=data.messages?.[0]?.id;

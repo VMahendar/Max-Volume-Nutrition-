@@ -619,6 +619,24 @@ document.addEventListener("keydown",e=>{
 /* Homepage cards use the same verified retail catalogue and cart as the shop.
    Keep crawlable detail links as the fallback if live prices are unavailable. */
 /* Desktop campaign purchase panel: uses exact public catalogue variants and the existing cart. */
+if(isShowcaseHome)document.addEventListener('mvn:finder-add',async ({detail})=>{
+ const {variantId,pricePaise,complete}=detail;
+ try{
+  await refreshRetailPrices();
+  const pack=purchasedPack(variantId);
+  if(!pack||!(pack.v.stock>0))throw Error('This pack is unavailable now. Rerun the quiz for current stock.');
+  if(Math.round(pack.v.price*100)!==pricePaise)throw Error('The price changed. Rerun the quiz for the current price.');
+  const key=pack.p.id+'|'+pack.i;
+  const otherQuantity=Object.entries(cart).reduce((total,[item,quantity])=>{
+   const [product,index]=item.split('|');
+   return total+(retailVariantIds[product]?.[Number(index)]===variantId?quantity:0);
+  },0);
+  if(otherQuantity>=Math.min(999,pack.v.stock))throw Error('You already have the available quantity in your cart.');
+  cart[key]=(cart[key]||0)+1;
+  persist();complete();openBag();
+ }catch(error){complete(error.message);}
+});
+
 function enhanceHomeBestSellers(){
  if(!isShowcaseHome)return;
  const allLink=document.querySelector('.mvn-preview-best-head>a[href="/shop.html"]');

@@ -19,6 +19,7 @@ import {initializeOwnerWork,saveOwnerWork,workContext} from './owner-work.mjs';
 import {initializeLeadInbox,saveLead,listLeads,updateLead,saveTradeOrder,listTradeOrders,trackLeadOrder} from './lead-inbox.mjs';
 import {deliverPrivyrLead} from './privyr-webhook.mjs';
 import {evaluateLaunch} from './deploy/launch-readiness.mjs';
+import {getShoppingProfile,saveShoppingProfile,clearShoppingProfile,shoppingFollowUp} from './shopping-journey.mjs';
 import {initializeMarketing,marketingReadiness,enqueueMarketing,startMarketingScheduler,verifyUnsubscribe} from './marketing-automation.mjs';
 import {stagingGate} from './staging.mjs';
 import {PRODUCT_PAGE_IDS,buildProductFragments} from './product-seo.mjs';
@@ -223,7 +224,7 @@ if(path==='/api/marketing/unsubscribe'&&req.method==='GET'){res.writeHead(302,{L
 if(path==='/api/marketing/unsubscribe'&&req.method==='POST'){
  let token;try{token=verifyUnsubscribe(u.searchParams.get('token'),process.env.MARKETING_LINK_SECRET);}catch(error){fail(400,error.message);}
  await body(req);
- C.tx(()=>{const now=new Date().toISOString();db.prepare("UPDATE marketing_preferences SET cadence_days=0,festival_opt_in=0,email_opt_in=0,whatsapp_opt_in=0,phone='',consented_at=NULL,updated_at=? WHERE user_id=? AND consented_at=?").run(now,token.u,token.c);db.prepare("UPDATE marketing_outbox SET status='cancelled' WHERE user_id=? AND consent=? AND status='queued'").run(token.u,token.c);});return json(res,200,{ok:true});
+ C.tx(()=>{const now=new Date().toISOString();db.prepare("UPDATE marketing_preferences SET cadence_days=0,festival_opt_in=0,email_opt_in=0,whatsapp_opt_in=0,phone='',consented_at=NULL,updated_at=? WHERE user_id=? AND consented_at=?").run(now,token.u,token.c);db.prepare("UPDATE marketing_outbox SET status='cancelled' WHERE user_id=? AND consent=? AND status='queued'").run(token.u,token.c);if(!db.prepare('SELECT consented_at FROM marketing_preferences WHERE user_id=?').get(token.u)?.consented_at)clearShoppingProfile(C,token.u);});return json(res,200,{ok:true});
 }
 if(path==='/api/promotions'&&req.method==='GET')return json(res,200,{campaigns:activeCampaigns(C.setting('campaigns'),u.searchParams.get('surface')||'web')});
 if(path==='/api/promotion-quote'&&req.method==='POST'){
@@ -265,7 +266,8 @@ if(path==='/api/reviews'){
 if(path==='/api/me/marketing'&&req.method==='GET'){
  requireUser(user);
  const row=db.prepare('SELECT * FROM marketing_preferences WHERE user_id=?').get(user.id);
- return json(res,200,{preferences:row?{cadenceDays:row.cadence_days,festivalUpdates:!!row.festival_opt_in,
+ const profile=getShoppingProfile(C,user.id);
+ return json(res,200,{personalizationConfigured:!!profile,shoppingFollowUp:profile?shoppingFollowUp(C,user.id,profile):null,automatedWhatsApp:marketingReadiness().ready&&C.setting('marketingAutomation')?.enabled===true,preferences:row?{cadenceDays:row.cadence_days,festivalUpdates:!!row.festival_opt_in,
   emailOptIn:!!row.email_opt_in,whatsappOptIn:!!row.whatsapp_opt_in,phone:row.phone,updatedAt:row.updated_at}
   :{cadenceDays:0,festivalUpdates:false,emailOptIn:false,whatsappOptIn:false,phone:'',updatedAt:null}});
 }
@@ -278,6 +280,7 @@ if(path==='/api/me/marketing'&&req.method==='POST'){
  const subscribed=(cadenceDays>0||festivalUpdates)&&(emailOptIn||whatsappOptIn);
  if((cadenceDays>0||festivalUpdates)&&!subscribed)fail(400,'Choose at least one channel for updates.');
  if(subscribed&&b.explicitConsent!==true)fail(400,'Please agree to receive the selected updates.');
+ if(b.personalizeShopping===true&&(!whatsappOptIn||cadenceDays===0||b.explicitConsent!==true))fail(400,'Choose WhatsApp and a reminder frequency to save your match for follow-up.');
  const phone=whatsappOptIn?businessPhone(b.phone):'';
  const now=new Date().toISOString();
  C.tx(()=>{
@@ -292,6 +295,11 @@ if(path==='/api/me/marketing'&&req.method==='POST'){
      'last_festival_contact_at=CASE WHEN ? THEN marketing_preferences.last_festival_contact_at ELSE NULL END')
     .run(user.id,phone,Number(emailOptIn&&subscribed),Number(whatsappOptIn&&subscribed),
       subscribed?cadenceDays:0,Number(festivalUpdates&&subscribed),consentedAt,now,Number(same),Number(same));
+   if(!subscribed||!whatsappOptIn||cadenceDays===0||b.personalizeShopping===false)clearShoppingProfile(C,user.id);
+   else if(b.personalizeShopping===true){
+     if(b.shopProfile)saveShoppingProfile(C,user.id,b.shopProfile,now);
+     else if(!getShoppingProfile(C,user.id))fail(400,'Save a match from the supplement quiz first.');
+   }
    C.audit(user.id,subscribed?'marketing.optin':'marketing.optout',user.id,{cadenceDays,festivalUpdates});
  });
  return json(res,200,{ok:true,subscribed});

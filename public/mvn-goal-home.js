@@ -15,7 +15,7 @@
   const questions = [
     { title: 'What’s your training goal?', choices: Object.entries(goals).map(([key, goal]) => [key, goal.title]) },
     { title: 'What matters most for this order?', choices: [['1500', 'Up to ₹1,500 per pack'], ['3000', 'Up to ₹3,000 per pack'], ['4500', 'Up to ₹4,500 per pack'], ['size', 'A smaller pack'], ['any', 'No preference']] },
-    { title: 'Do you avoid stimulant pre-workouts?', choices: [['avoid', 'Yes, skip stimulant pre-workouts'], ['any', 'No preference']] },
+    { title: 'For your usual training time, do you prefer to skip stimulant pre-workout?', choices: [['avoid', 'Yes, skip stimulant pre-workouts'], ['any', 'No preference']] },
     { title: 'How often do you train?', choices: [['occasional', '1–2 days a week'], ['regular', '3 or more days a week'], ['any', 'Skip this question']] },
     { title: 'Have you tried a brand you want to stick with?', choices: [['unicorn', 'Unicorn Pro Series'], ['globe-tech', 'Globe-Tech Nutrition'], ['any', 'I’m open to either brand']] }
   ];
@@ -93,6 +93,39 @@
     return candidates[0];
   }
 
+  function matchReason(variant) {
+    const [goal, priority, , frequency, brand] = answers;
+    const reasons = [`Matches your selection: ${goals[goal].title.toLowerCase()}.`];
+    if (Number.isFinite(Number(priority))) reasons.push(`Within your ${money.format(Number(priority))} budget.`);
+    if ((priority === 'size' || (priority === 'any' && frequency === 'occasional')) && packWeight(variant.label)) {
+      reasons.push('Smaller available packs were prioritised.');
+    }
+    if (brand !== 'any') reasons.push('From the brand you chose.');
+    return reasons.join(' ');
+  }
+
+  function cartAction(variant) {
+    const button = element('button', 'Add to cart', 'mvn-goal-cta');
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      status.textContent = 'Checking this pack…';
+      const timeout = setTimeout(() => complete('The cart is unavailable. You can ask us on WhatsApp.'), 9500);
+      function complete(error) {
+        clearTimeout(timeout);
+        button.disabled = false;
+        status.textContent = error || '';
+        if (!error) dialog.close();
+      }
+      document.dispatchEvent(new CustomEvent('mvn:finder-add', {
+        detail: { variantId: variant.id, pricePaise: variant.pricePaise, complete }
+      }));
+    });
+    return [button, status];
+  }
+
   async function showResult() {
     const pending = ++request;
     const goal = goals[answers[0]];
@@ -134,12 +167,24 @@
           price.append(element('del', 'MRP ' + money.format(variant.mrpPaise / 100)));
           if (discount > 0) price.append(element('span', discount + '% off'));
         }
-        details.append(price, element('p', 'In stock · Order confirmed on WhatsApp'));
-        const message = `Hi Max Volume Nutrition, the Supplement Finder matched me with ${product.name} (${variant.label}). Can you confirm this pack at ${money.format(variant.pricePaise / 100)}?`;
-        const whatsApp = link('Confirm on WhatsApp ↗', 'https://wa.me/917708830513?text=' + encodeURIComponent(message), 'mvn-goal-cta');
+        details.append(price, element('p', 'In stock · Order confirmed on WhatsApp'),
+          element('p', matchReason(variant), 'mvn-finder-match'));
+        const message = `Hi Max Volume Nutrition, my goal is to ${goal.title.toLowerCase()}. Your quiz matched me with ${product.name} (${variant.label}). Can you confirm this pack at ${money.format(variant.pricePaise / 100)}?`;
+        const whatsApp = link('Ask on WhatsApp ↗', 'https://wa.me/917708830513?text=' + encodeURIComponent(message), 'mvn-finder-category');
         whatsApp.target = '_blank';
         whatsApp.rel = 'noopener';
-        details.append(whatsApp, link('Refill reminder preferences', '/account.html#marketingTitle', 'mvn-finder-category'));
+        const actions = element('div', '', 'mvn-finder-actions');
+        const [add, cartStatus] = cartAction(variant);
+        actions.append(add, whatsApp);
+        const save = link('Save this match and set reminders', '/account.html#marketingTitle', 'mvn-finder-category');
+        save.addEventListener('click', () => {
+          try {
+            sessionStorage.setItem('mvn-finder-match', JSON.stringify({
+              goal: answers[0], brand: answers[4], variantId: variant.id, label: product.name + ' · ' + variant.label
+            }));
+          } catch {}
+        });
+        details.append(actions, cartStatus, save);
         result.append(details);
         content.append(result);
       }
@@ -149,6 +194,14 @@
       content.append(element('p', 'Browse your category or go back and try again.'));
     }
     content.append(link('Browse this category ↗', '/shop.html?cat=' + goal.category, 'mvn-finder-category'));
+    const restart = element('button', 'Start over', 'mvn-finder-back');
+    restart.type = 'button';
+    restart.addEventListener('click', () => {
+      ++request;
+      answers.length = 0;
+      renderQuestion();
+    });
+    content.append(restart);
     heading.focus();
   }
 
@@ -183,6 +236,6 @@
   });
   dialog.addEventListener('close', () => {
     ++request;
-    opener?.focus();
+    if (document.getElementById('drawer')?.hidden !== false) opener?.focus();
   });
 })();

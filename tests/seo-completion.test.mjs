@@ -17,7 +17,7 @@ test('one homepage H1 and root shop and app mirrors remain identical',()=>{
  assert.equal(shop,readFileSync('shop.html','utf8'));
  assert.equal(read('app.js'),readFileSync('app.js','utf8'));
  assert.equal(home.split('<h1 ').length-1,1);
- assert.ok(home.includes('<h1 id="mvnEditorialTitle"'));
+ assert.ok(home.includes('<h1 id="mvnGoalTitle"'));
 });
 test('product names link to detail pages in static and dynamic cards while cart remains',()=>{
  const script=read('app.js');
