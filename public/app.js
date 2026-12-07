@@ -619,59 +619,6 @@ document.addEventListener("keydown",e=>{
 /* Homepage cards use the same verified retail catalogue and cart as the shop.
    Keep crawlable detail links as the fallback if live prices are unavailable. */
 /* Desktop campaign purchase panel: uses exact public catalogue variants and the existing cart. */
-function enhanceDesktopCampaignPurchase(){
- if(!isShowcaseHome)return;
- const root=document.querySelector('#mvnEditorial .mvn-campaign-carousel');
- if(!root)return;
- const map={'/potency-whey.html':'whey','/nitro-mass.html':'mass','/sturdy-pre-workout.html':'pre','/pro-creatine.html':'creatine'};
- const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
- for(const slide of root.querySelectorAll('.mvn-campaign-slide')){
-  if(slide.querySelector('.mvn-hero-buy'))continue;
-  const stage=slide.querySelector('.mvn-campaign-stage'),p=P.find(x=>x.id===map[stage?.getAttribute('href')]);
-  if(!stage||!p)continue;
-  const options=p.variants.map((v,i)=>({v,i,id:retailVariantIds[p.id]?.[i]})).filter(({v,id})=>id&&Number.isFinite(v.price)&&v.price>0);
-  if(!options.length)continue;
-  const card=make('section','mvn-hero-buy'),name=make('strong','mvn-hero-buy-name',p.name);
-  const label=make('label','mvn-hero-buy-label','Flavour / pack size'),sel=make('select','mvn-hero-buy-select');
-  sel.id='hero-buy-'+p.id+'-'+Array.from(root.querySelectorAll('.mvn-campaign-slide')).indexOf(slide);label.htmlFor=sel.id;
-  for(const {v,id} of options){const o=make('option','',v.catalogLabel||v.label);o.value=id;sel.append(o);}
-  sel.value=options.find(x=>x.i===(p.featuredIndex||0))?.id||options[0].id;
-  const price=make('div','mvn-hero-buy-price'),facts=make('p','mvn-hero-buy-facts');
-  const add=make('button','mvn-hero-buy-add','Add to cart');add.type='button';
-  const status=make('p','mvn-hero-buy-status');status.setAttribute('role','status');
-  const selected=()=>retailVariantIds[p.id]?.indexOf(sel.value)??-1;
-  // Original selected pack photo, desktop only. Keep the owner campaign photos as fallback.
-  const featured=make('img','mvn-desktop-selected-pack');featured.decoding='async';featured.loading='lazy';featured.hidden=true;
-  stage.append(featured);
-  featured.addEventListener('load',()=>{featured.hidden=false;stage.classList.add('mvn-selected-pack-ready');});
-  featured.addEventListener('error',()=>{featured.hidden=true;stage.classList.remove('mvn-selected-pack-ready');});
-  const update=()=>{
-   const i=selected(),v=p.variants[i];price.replaceChildren();facts.textContent='';
-   const src=coverImage(p,i);
-   if(src){featured.alt=p.name+' — '+(v.catalogLabel||v.label);if(featured.getAttribute('src')!==src){featured.hidden=true;stage.classList.remove('mvn-selected-pack-ready');featured.src=src;}}
-   else{featured.removeAttribute('src');featured.hidden=true;stage.classList.remove('mvn-selected-pack-ready');}
-   const ok=Number.isFinite(v?.price)&&v.price>0;add.disabled=!ok;
-   if(!ok){price.textContent='Confirm price with our team';return;}
-   const row=make('div','mvn-hero-buy-row');row.append(make('b','',money(v.price)));
-   if(Number.isFinite(v.mrp)&&v.mrp>v.price){row.append(make('del','',money(v.mrp)));const off=Math.floor((v.mrp-v.price)*100/v.mrp);if(off>0)row.append(make('span','mvn-hero-buy-discount',off+'% off'));}
-   price.append(row);
-   const fact=packFacts(p,i);const servings=fact.match(/(\d+) servings per pack/i);
-   if(servings&&Number(servings[1])>0)price.append(make('small','',''+money(Math.round(v.price/Number(servings[1])))+'/serving'));
-   facts.textContent=fact.replace(/^Pack label: /,'');
-  };
-  sel.addEventListener('change',()=>{status.textContent='';update();});
-  add.addEventListener('click',async()=>{
-   const id=sel.value,i=selected(),old=p.variants[i]?.price;add.disabled=true;sel.disabled=true;
-   try{await refreshRetailPrices();const index=retailVariantIds[p.id]?.indexOf(id)??-1,v=p.variants[index];
-    if(!Number.isFinite(v?.price)||v.price<=0){status.textContent='Confirm availability with our team.';return;}
-    if(v.price!==old){status.textContent='Price updated. Please review and add again.';return;}
-    const key=p.id+'|'+index;cart[key]=Math.min(999,(cart[key]||0)+1);persist();status.textContent='Added to cart.';openBag();
-   }catch(e){status.textContent=e.message||'Could not verify price.';}finally{sel.disabled=false;update();}
-  });
-  card.append(name,label,sel,price,facts,add,status);slide.append(card);slide.classList.add('mvn-campaign-with-buy');update();
- }
-}
-
 function enhanceHomeBestSellers(){
  if(!isShowcaseHome)return;
  const allLink=document.querySelector('.mvn-preview-best-head>a[href="/shop.html"]');
@@ -754,9 +701,6 @@ function enhanceHomeBestSellers(){
 installCategoryShortcuts();compactShopFilters();render();drawCart();renderRecent();
 refreshRetailPrices().then(changed=>{
  enhanceHomeBestSellers();
- enhanceDesktopCampaignPurchase();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhanceDesktopCampaignPurchase,{once:true});
- else if(!document.querySelector('#mvnEditorial .mvn-campaign-carousel')&&isShowcaseHome){const target=document.getElementById('mvnEditorial');if(target){const observer=new MutationObserver(()=>{if(target.querySelector('.mvn-campaign-carousel')){observer.disconnect();enhanceDesktopCampaignPurchase();}});observer.observe(target,{childList:true});}}
  if(finder){
   finderLive=true;
   finderBudget.disabled=false;

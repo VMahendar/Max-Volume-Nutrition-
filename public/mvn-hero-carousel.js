@@ -20,7 +20,10 @@
   actions.append(cta,finder);copy.append(actions);
   const stage=el('a','mvn-campaign-stage');stage.href=item.href;stage.setAttribute('aria-label','Explore '+item.name);
   if(isGlobtech)stage.append(el('span','mvn-campaign-country-badge','🇨🇦 CANADIAN BRAND'));const products=el('div','mvn-campaign-products');products.dataset.count=item.images.length;
-  item.images.forEach((photo,index)=>{
+  item.images.forEach((entry,index)=>{
+   const photo=entry.src==='assets/mvn-orange-whey-20261117.webp'
+    ? {src:'assets/mvn-hero-whey-cutout.png',alt:entry.alt,format:'cutout',width:1254,height:1254}
+    : entry;
    const pack=el('div','mvn-campaign-pack'+(photo.format==='official'?' mvn-campaign-official':''));
    const img=el('img');if(photo.width){img.width=photo.width;img.height=photo.height;}if(photo.srcset){img.srcset=photo.srcset.replaceAll('assets/','/assets/');img.sizes='(max-width:760px) 44vw, 28vw';}img.src='/'+photo.src;img.alt=photo.alt;img.loading=i===0?'eager':'lazy';img.decoding='async';if(i===0&&index===0)img.fetchPriority='high';
    pack.append(img);products.append(pack);
