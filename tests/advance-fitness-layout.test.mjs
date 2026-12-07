@@ -23,7 +23,11 @@ test('supplement store screenshot reference drives the actual homepage structure
  assert.ok(readFileSync('public/assets/mvn-orange-lineup-20261117.webp').length>100000);
  assert.ok(html.indexOf('<section id="mvnEditorial"')<html.indexOf('class="mvn-preview-best mvn-home-featured"'),'hero before featured cards');
  assert.ok(html.indexOf('<section id="mvnEditorial"')<html.indexOf('class="mvn-home-collection-entry"'),'hero before collection');
- assert.ok(html.indexOf('class="mvn-home-collection-entry"')<html.indexOf('class="mvn-preview-best mvn-home-featured"'),'approved editorial layout places collection before best sellers');
+ const goals=html.indexOf('class="mvn-goal-section"');
+ const bestSellers=html.indexOf('class="mvn-preview-best mvn-home-featured"');
+ assert.ok(html.indexOf('<section id="mvnEditorial"')<goals&&goals<bestSellers,'hero, Shop by Goal and Best Sellers appear in that order');
+ assert.ok(bestSellers<html.indexOf('class="mvn-home-collection-entry"'),'full catalogue follows Best Sellers');
+ assert.match(html,/<dialog[^>]+id="mvnFinderDialog"/,'goal quiz has a homepage dialog');
  const collection=html.match(/<section class="mvn-home-collection-entry"[\s\S]*?<\/section>/)?.[0]||'';
  assert.match(collection,/class="mvn-approved-tiles"/);
  for(const cat of ['whey','mass','creatine','pre']) assert.ok(collection.includes('/shop.html?cat='+cat+'"'),'category tile links to '+cat);
