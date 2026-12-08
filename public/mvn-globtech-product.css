@@ -12,6 +12,7 @@ html body.mvn-globtech-product-page .gt-product-image-wrap img { position:relati
 html body.mvn-globtech-product-page .gt-gallery-thumbnails { display:flex; justify-content:center; gap:10px; margin:10px 0 2px; }
 html body.mvn-globtech-product-page .gt-gallery-thumb { display:flex; align-items:center; gap:9px; min-width:0; min-height:62px; padding:6px 10px; border:1px solid #e3d8d0; border-radius:8px; background:#fff; color:#49382e; font:700 11px/1.25 Arial,sans-serif; cursor:pointer; }
 html body.mvn-globtech-product-page .gt-gallery-thumb img { width:42px; height:48px; object-fit:contain; }
+html body.mvn-globtech-product-page .gt-product-visual .gt-gallery-thumbnails .gt-gallery-thumb img { display:block !important; flex:0 0 42px !important; width:42px !important; height:48px !important; max-width:42px !important; max-height:48px !important; padding:0 !important; object-fit:contain !important; }
 html body.mvn-globtech-product-page .gt-gallery-thumb:hover, html body.mvn-globtech-product-page .gt-gallery-thumb.is-active { border-color:#a66f54; box-shadow:0 0 0 1px #a66f54; }
 html body.mvn-globtech-product-page .gt-gallery-thumb:focus-visible { outline:3px solid #a66f54; outline-offset:3px; }
 html body.mvn-globtech-product-page .gt-image-flavour { position:absolute; left:16px; bottom:15px; z-index:2; padding:7px 10px; border-radius:4px; background:#211a18; color:#f3c8b1; font-size:9px; font-weight:800; letter-spacing:.11em; }
@@ -69,6 +70,7 @@ html body.mvn-globtech-product-page .gt-product-footer p { margin:8px; }
  html body.mvn-globtech-product-page .gt-gallery-thumbnails { gap:6px; }
  html body.mvn-globtech-product-page .gt-gallery-thumb { flex:1; justify-content:center; padding:5px; font-size:9px; }
  html body.mvn-globtech-product-page .gt-gallery-thumb img { width:30px; height:40px; }
+ html body.mvn-globtech-product-page .gt-product-visual .gt-gallery-thumbnails .gt-gallery-thumb img { flex-basis:30px !important; width:30px !important; height:40px !important; max-width:30px !important; max-height:40px !important; }
  html body.mvn-globtech-product-page .gt-image-flavour { left:10px; bottom:10px; font-size:8px; }
  html body.mvn-globtech-product-page .gt-product-details { padding:20px 16px; border-radius:13px; }
  html body.mvn-globtech-product-page #gtProductTitle { font-size:clamp(37px,10vw,50px) !important; }
