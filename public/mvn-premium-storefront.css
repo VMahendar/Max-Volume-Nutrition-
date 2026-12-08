@@ -51,6 +51,10 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   font-style: normal !important;
 }
 
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title em {
+  color: #d9a18a !important;
+}
+
 html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-description {
   color: #e8dfd8 !important;
   font: 400 15px/1.75 Arial, Helvetica, sans-serif !important;
@@ -224,10 +228,24 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn
     line-height: 1.02 !important;
     letter-spacing: -.045em !important;
   }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title {
+    font-size: clamp(30px, 8vw, 40px) !important;
+    line-height: 1.02 !important;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title em {
+    color: #d9a18a !important;
+  }
   html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-description {
     min-height: 0 !important;
     max-width: 42ch !important;
     margin: 0 0 11px !important;
+    color: #e8dfd8 !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-description {
+    min-height: 0 !important;
+    max-width: 42ch !important;
     color: #e8dfd8 !important;
     font-size: 12px !important;
     line-height: 1.55 !important;
