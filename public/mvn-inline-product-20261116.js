@@ -6,6 +6,20 @@
   const primaryPhoto = image?.getAttribute('src');
   const photoCaption = document.querySelector('main .grid .media > small');
   const primaryCaption = photoCaption?.textContent;
+  const media = image?.closest('.media');
+  const galleryStage = document.createElement('div');
+  galleryStage.className = 'mvn-gallery-stage';
+  const galleryNav = document.createElement('div');
+  galleryNav.className = 'mvn-gallery-thumbnails';
+  galleryNav.setAttribute('role','group');
+  galleryNav.setAttribute('aria-label','Product photos');
+  let galleryItems = [];
+  let activeGallerySrc = '';
+  if (media && image) {
+    image.before(galleryStage);
+    galleryStage.append(image);
+    media.insertBefore(galleryNav, photoCaption || null);
+  }
   const productHeading = document.querySelector('main h1');
   const pendingPhoto = image ? document.createElement('p') : null;
   if (pendingPhoto) {
@@ -52,21 +66,59 @@
     fields.total.textContent = money(selected.pricePaise * quantity);
     const photo = selected.image || (selected.id === root.dataset.primaryVariant ? primaryPhoto : '');
     if (image) {
-      image.hidden = !photo;
-      if (photo) {
-        image.src = photo;
-        image.alt = `${productName} · ${selected.label}`;
+      galleryItems = (selected.images || []).filter(item => item && item.src).map(item => ({
+        src: item.src.startsWith('/') ? item.src : `/${item.src}`,
+        label: item.label || selected.label,
+        alt: item.alt || `${productName} · ${selected.label}`
+      }));
+      if (!galleryItems.length && photo) galleryItems = [{src: photo.startsWith('/') ? photo : `/${photo}`, label: selected.label, alt: `${productName} · ${selected.label}`}];
+      if (photo && !galleryItems.some(item => item.src === (photo.startsWith('/') ? photo : `/${photo}`))) {
+        galleryItems.unshift({src: photo.startsWith('/') ? photo : `/${photo}`, label: selected.label, alt: `${productName} · ${selected.label}`});
       }
+      if (!galleryItems.some(item => item.src === activeGallerySrc)) activeGallerySrc = galleryItems[0]?.src || '';
+      image.hidden = !activeGallerySrc;
+      if (activeGallerySrc) {
+        const current = galleryItems.find(item => item.src === activeGallerySrc) || galleryItems[0];
+        image.src = current.src;
+        image.alt = current.alt;
+        if (photoCaption) photoCaption.textContent = current.label;
+      }
+      galleryNav.replaceChildren(...galleryItems.map((item,index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'mvn-gallery-thumb';
+        button.setAttribute('aria-label', `View ${item.label}`);
+        button.setAttribute('aria-pressed', String(item.src === activeGallerySrc));
+        if (item.src === activeGallerySrc) button.classList.add('is-active');
+        const thumb = document.createElement('img');
+        thumb.src = item.src;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+        button.append(thumb);
+        button.addEventListener('click', () => {
+          activeGallerySrc = item.src;
+          image.src = item.src;
+          image.alt = item.alt;
+          if (photoCaption) photoCaption.textContent = item.label;
+          galleryNav.querySelectorAll('.mvn-gallery-thumb').forEach((node,i) => {
+            const active = galleryItems[i]?.src === activeGallerySrc;
+            node.classList.toggle('is-active', active);
+            node.setAttribute('aria-pressed', String(active));
+          });
+        });
+        return button;
+      }));
       fields.photoNote.hidden = Boolean(photo);
       image.closest('.media')?.classList.toggle('has-pending-pack-photo', !photo);
       pendingPhoto.hidden = Boolean(photo);
       pendingPhoto.textContent = `${productName} · ${selected.label}\nExact pack photo pending.`;
       if (photoCaption) {
         photoCaption.hidden = !photo;
-        photoCaption.textContent = selected.id === root.dataset.primaryVariant ? primaryCaption : `${productName} · ${selected.label}`;
+        if (!photo) photoCaption.textContent = selected.id === root.dataset.primaryVariant ? primaryCaption : `${productName} · ${selected.label}`;
       }
       if (root.dataset.mvnProductOrder === 'potency-whey' && productHeading) {
-        productHeading.textContent = `${productBrand ? productBrand + ' ' : ''}${productName} – ${selected.label}`;
+        productHeading.textContent = `${productName} – ${selected.label}`;
       }
     }
     for (const card of document.querySelectorAll('.nitro-pack-card')) {
@@ -115,7 +167,19 @@
     if (!response.ok) return;
     const data = await response.json();
     const product = data.products?.find(p => p.id === root.dataset.mvnProductOrder);
-    variants = (product?.variants || []).filter(v => typeof v.id === 'string' && Number.isSafeInteger(v.pricePaise) && v.pricePaise > 0).map(packInfo);
+    const uniqueVariants = new Map();
+    for (const raw of (product?.variants || []).filter(v => typeof v.id === 'string' && Number.isSafeInteger(v.pricePaise) && v.pricePaise > 0)) {
+      const candidate = {...packInfo(raw), images:Array.isArray(raw.images) ? raw.images : []};
+      const key = `${candidate.size.toLowerCase()}|${candidate.flavor.toLowerCase()}`;
+      const previous = uniqueVariants.get(key);
+      if (!previous) uniqueVariants.set(key, candidate);
+      else {
+        const preferred = Number(raw.stock || 0) > Number(previous.stock || 0) ? candidate : previous;
+        const mrpPaise = Number.isSafeInteger(previous.mrpPaise) ? previous.mrpPaise : candidate.mrpPaise;
+        uniqueVariants.set(key, {...preferred, mrpPaise});
+      }
+    }
+    variants = [...uniqueVariants.values()];
     if (!variants.length) return;
     if (typeof product.name === 'string' && product.name.trim()) productName = product.name;
     if (typeof product.brand === 'string') productBrand = product.brand;

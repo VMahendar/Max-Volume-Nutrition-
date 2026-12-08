@@ -1,0 +1,214 @@
+/* Shared, responsive product page presentation inspired by the supplied video. */
+html body.mvn-site-theme.mvn-fitness-product main {
+  width: min(1400px, 100%);
+  padding: 34px clamp(16px, 4vw, 58px) 72px;
+}
+html body.mvn-site-theme.mvn-fitness-product main .breadcrumb {
+  margin-bottom: 28px;
+  color: #77716b;
+  font-size: 13px;
+}
+html body.mvn-site-theme.mvn-fitness-product main .grid {
+  grid-template-columns: minmax(0, 1.06fr) minmax(360px, .94fr) !important;
+  gap: clamp(28px, 5vw, 76px) !important;
+  align-items: start;
+}
+html body.mvn-site-theme.mvn-fitness-product main .media {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  min-height: 0 !important;
+  padding: clamp(18px, 3vw, 34px) !important;
+  border: 1px solid #e4dfd8 !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  overflow: hidden;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-stage {
+  width: 100%;
+  min-height: clamp(320px, 42vw, 550px);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  background: #fff;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-stage > img {
+  display: block;
+  width: 100% !important;
+  height: clamp(300px, 40vw, 500px) !important;
+  max-height: 500px !important;
+  object-fit: contain !important;
+  object-position: center;
+  transition: opacity .16s ease;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-stage > img[hidden] { display: none !important; }
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumbnails {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 5px;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  padding: 4px;
+  border: 1px solid #ded8d0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb:hover,
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb.is-active {
+  border-color: #a66f50;
+  box-shadow: 0 0 0 1px #a66f50;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb:focus-visible {
+  outline: 3px solid #a66f50;
+  outline-offset: 3px;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html body.mvn-site-theme.mvn-fitness-product main .media > small {
+  width: 100%;
+  padding-top: 0;
+  color: #736f69;
+  text-align: center;
+  font-size: 12px;
+}
+html body.mvn-site-theme.mvn-fitness-product main .grid > section[aria-label="Product information"] {
+  padding: 8px 0 0;
+}
+html body.mvn-site-theme.mvn-fitness-product main .kicker {
+  margin: 0 0 12px;
+  color: #956344 !important;
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+html body.mvn-site-theme.mvn-fitness-product main h1 {
+  max-width: 16ch;
+  margin: 0 0 14px;
+  color: #191919 !important;
+  font-size: clamp(34px, 4vw, 56px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+  overflow-wrap: anywhere;
+}
+html body.mvn-site-theme.mvn-fitness-product main .lead {
+  max-width: 48ch;
+  margin: 0 0 12px;
+  color: #55514d;
+  font-size: 17px;
+  line-height: 1.55;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-order {
+  display: grid;
+  gap: 15px;
+  margin-top: 24px !important;
+  padding: clamp(18px, 2.5vw, 28px) !important;
+  border: 1px solid #e3ddd5 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: 0 12px 35px rgba(27, 24, 22, .045);
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-price strong {
+  color: #1b1b1b !important;
+  font-size: clamp(29px, 3vw, 38px) !important;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-price del { color: #88817a; font-size: 15px; }
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-price small {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #f8e9e1;
+  color: #8f492e;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-order label {
+  display: grid;
+  gap: 7px;
+  color: #38332f;
+  font-size: 13px;
+  font-weight: 750;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-order select {
+  min-height: 48px;
+  padding: 10px 13px;
+  border: 1px solid #cbc3b9;
+  border-radius: 6px;
+  background: #fff;
+  color: #1c1b1a;
+  font: inherit;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-quantity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #4c4742;
+  font-size: 14px;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-quantity button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d4cdc5;
+  border-radius: 5px;
+  background: #faf9f7;
+  color: #171717;
+  cursor: pointer;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-quantity button:disabled { opacity: .45; cursor: default; }
+html body.mvn-site-theme.mvn-fitness-product .mvn-launch-primary {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid #171717 !important;
+  border-radius: 5px !important;
+  background: #171717 !important;
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html body.mvn-site-theme.mvn-fitness-product .mvn-launch-primary:hover { background: #38332f !important; }
+html body.mvn-site-theme.mvn-fitness-product .mvn-inline-whatsapp {
+  display: flex;
+  justify-content: center;
+  min-height: 46px;
+  align-items: center;
+  border: 1px solid #8b5c42;
+  border-radius: 5px;
+  color: #71472f !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+html body.mvn-site-theme.mvn-fitness-product main > .panel {
+  border-radius: 10px !important;
+  background: #fff !important;
+}
+@media (max-width: 760px) {
+  html body.mvn-site-theme.mvn-fitness-product main { padding: 20px 15px 46px; }
+  html body.mvn-site-theme.mvn-fitness-product main .grid { grid-template-columns: minmax(0,1fr) !important; gap: 22px !important; }
+  html body.mvn-site-theme.mvn-fitness-product main .media { position: static; padding: 14px !important; }
+  html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-stage { min-height: 310px; }
+  html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-stage > img { height: 300px !important; }
+  html body.mvn-site-theme.mvn-fitness-product main .grid > section[aria-label="Product information"] { padding-top: 0; }
+  html body.mvn-site-theme.mvn-fitness-product main h1 { font-size: clamp(32px, 9vw, 44px) !important; }
+  html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumbnails { justify-content: flex-start; }
+}
