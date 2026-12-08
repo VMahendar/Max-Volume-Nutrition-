@@ -1,0 +1,74 @@
+/* Globe-Tech product detail page: copper/charcoal structure with original pack images. */
+html body.mvn-globtech-product-page { background:#f4f0eb !important; color:#201916 !important; }
+html body.mvn-globtech-product-page main { max-width:1240px !important; padding:25px clamp(16px,3vw,40px) 58px !important; }
+html body.mvn-globtech-product-page .breadcrumb { margin:0 0 18px !important; color:#75665e !important; }
+html body.mvn-globtech-product-page .breadcrumb a { color:#704432 !important; }
+html body.mvn-globtech-product-page .gt-product-hero { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(22px,4vw,58px); align-items:stretch; }
+html body.mvn-globtech-product-page .gt-product-visual { padding:clamp(14px,2vw,22px); border:1px solid #e5d9d0; border-radius:18px; background:#fffdfa; box-shadow:0 15px 40px rgba(48,32,25,.07); }
+html body.mvn-globtech-product-page .gt-product-brand-line { display:flex; justify-content:space-between; gap:10px; color:#78523f; font-size:10px; font-weight:850; letter-spacing:.12em; }
+html body.mvn-globtech-product-page .gt-product-image-wrap { position:relative; display:grid; place-items:center; min-height:450px; margin-top:13px; overflow:hidden; border-radius:12px; background:radial-gradient(ellipse at 50% 47%,#fff 0,#fbf6f0 61%,#eee3d9 100%); }
+html body.mvn-globtech-product-page .gt-product-image-wrap::after { content:""; position:absolute; z-index:0; inset:auto 14% 3%; height:10%; background:radial-gradient(ellipse,#3a2c2570,transparent 68%); pointer-events:none; }
+html body.mvn-globtech-product-page .gt-product-image-wrap img { position:relative; z-index:1; display:block; width:100%; height:430px; max-width:100%; object-fit:contain; padding:15px; filter:drop-shadow(0 16px 14px rgba(29,21,17,.17)); }
+html body.mvn-globtech-product-page .gt-image-flavour { position:absolute; left:16px; bottom:15px; z-index:2; padding:7px 10px; border-radius:4px; background:#211a18; color:#f3c8b1; font-size:9px; font-weight:800; letter-spacing:.11em; }
+html body.mvn-globtech-product-page .gt-image-note { margin:12px 2px 0; color:#75675f; font-size:11px; }
+html body.mvn-globtech-product-page .gt-product-details { padding:clamp(20px,3vw,38px); border:1px solid #3d2b24; border-radius:18px; background:radial-gradient(ellipse at 100% 0,rgba(161,96,67,.27),transparent 44%),linear-gradient(145deg,#211a18,#12100f 76%); color:#fffaf6; box-shadow:0 18px 42px rgba(42,28,22,.15); }
+html body.mvn-globtech-product-page .gt-product-kicker { display:flex; align-items:center; gap:8px; margin:0 0 18px; color:#dfad96; font-size:10px; font-weight:850; letter-spacing:.15em; }
+html body.mvn-globtech-product-page .gt-kicker-mark { width:22px; height:1px; background:#c98c70; }
+html body.mvn-globtech-product-page #gtProductTitle { margin:0; color:#fffaf6 !important; font:900 clamp(38px,5.2vw,62px)/.96 MVNDisplay,Arial,sans-serif !important; letter-spacing:-.05em !important; }
+html body.mvn-globtech-product-page #gtProductTitle em { display:block; margin-top:5px; color:#d9a18a; font-style:normal; }
+html body.mvn-globtech-product-page .gt-product-lead { max-width:42ch; margin:18px 0 23px; color:#e6dbd4; font-size:15px; line-height:1.65; }
+html body.mvn-globtech-product-page .gt-product-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 0 22px; border-block:1px solid rgba(240,214,200,.23); }
+html body.mvn-globtech-product-page .gt-product-facts div { padding:14px 8px; border-right:1px solid rgba(240,214,200,.23); }
+html body.mvn-globtech-product-page .gt-product-facts div:last-child { border-right:0; }
+html body.mvn-globtech-product-page .gt-product-facts strong { display:block; color:#fffaf6; font-size:18px; }
+html body.mvn-globtech-product-page .gt-product-facts span { display:block; margin-top:2px; color:#d4c3b8; font-size:10px; }
+html body.mvn-globtech-product-page .mvn-inline-order { padding:18px !important; border:1px solid #e8ded7 !important; border-radius:12px !important; background:#fffdfa !important; }
+html body.mvn-globtech-product-page .gt-order-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; color:#241c18; }
+html body.mvn-globtech-product-page .gt-order-heading strong { font-size:16px; }
+html body.mvn-globtech-product-page .gt-order-heading span { color:#83563f; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+html body.mvn-globtech-product-page .mvn-inline-price strong { color:#201916 !important; font-size:31px !important; }
+html body.mvn-globtech-product-page .mvn-inline-price del { color:#796c63 !important; }
+html body.mvn-globtech-product-page .mvn-inline-price small { color:#a33127 !important; font-weight:800; }
+html body.mvn-globtech-product-page .mvn-inline-order label { display:block; margin:13px 0 6px; color:#30251f; font-size:12px; font-weight:750; }
+html body.mvn-globtech-product-page .mvn-inline-order select { margin-top:6px; border-radius:6px !important; }
+html body.mvn-globtech-product-page .mvn-inline-quantity { color:#30251f !important; }
+html body.mvn-globtech-product-page .mvn-launch-primary { border:1px solid #d6a58c !important; border-radius:7px !important; background:linear-gradient(135deg,#e5b89f,#c9876b) !important; color:#211713 !important; font-weight:850 !important; }
+html body.mvn-globtech-product-page .mvn-inline-whatsapp { color:#704432 !important; }
+html body.mvn-globtech-product-page .gt-order-note { margin:8px 0 0; color:#674b3c; font-size:12px; }
+html body.mvn-globtech-product-page .gt-order-fallback { padding:18px; border:1px solid #e8ded7; border-radius:12px; background:#fffdfa; color:#372820; }
+html body.mvn-globtech-product-page .gt-whatsapp-fallback { color:#704432; font-weight:800; }
+html body.mvn-globtech-product-page .gt-stock-note { display:flex; align-items:flex-start; gap:9px; margin:17px 0 0; color:#e6dad2; font-size:11px; line-height:1.55; }
+html body.mvn-globtech-product-page .gt-stock-dot { flex:none; width:7px; height:7px; margin-top:5px; border-radius:50%; background:#d6a58c; }
+html body.mvn-globtech-product-page .gt-product-information { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0 0; }
+html body.mvn-globtech-product-page .gt-product-information article { display:flex; gap:13px; min-height:145px; padding:20px; border:1px solid #e4d8ce; border-radius:12px; background:#fffdfa; }
+html body.mvn-globtech-product-page .gt-info-index { flex:none; color:#a66f54; font:800 12px/1 MVNDisplay,Arial,sans-serif; letter-spacing:.1em; }
+html body.mvn-globtech-product-page .gt-product-information h2 { margin:0 0 8px; color:#241c18; font-size:16px; line-height:1.2; }
+html body.mvn-globtech-product-page .gt-product-information p { margin:0; color:#66584f; font-size:12px; line-height:1.65; }
+html body.mvn-globtech-product-page .gt-serving-footnote { margin:14px 0 28px; color:#75675e; font-size:11px; line-height:1.5; }
+html body.mvn-globtech-product-page .gt-related { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:23px; border:1px solid #443128; border-radius:14px; background:#211a18; color:#fffaf6; }
+html body.mvn-globtech-product-page .gt-related h2 { margin:7px 0 0; color:#fffaf6; font-size:25px; }
+html body.mvn-globtech-product-page .gt-section-eyebrow { color:#d9a18a; font-size:9px; font-weight:850; letter-spacing:.14em; }
+html body.mvn-globtech-product-page .gt-related-links { display:flex; flex-wrap:wrap; gap:8px; }
+html body.mvn-globtech-product-page .gt-related-links a { min-height:42px; display:flex; align-items:center; gap:12px; padding:10px 13px; border:1px solid rgba(233,194,174,.34); border-radius:7px; color:#f1d8ca; font-size:12px; font-weight:750; text-decoration:none; }
+html body.mvn-globtech-product-page .gt-related-links a:hover { border-color:#e2ae93; background:rgba(255,255,255,.05); }
+html body.mvn-globtech-product-page .gt-product-footer { padding:26px 16px; border-top:1px solid #e2d6cd; background:#eee6df; color:#675950; text-align:center; font-size:12px; }
+html body.mvn-globtech-product-page .gt-product-footer a { margin:0 8px; color:#704432; font-weight:750; text-decoration:none; }
+html body.mvn-globtech-product-page .gt-product-footer p { margin:8px; }
+@media(max-width:760px) {
+ html body.mvn-globtech-product-page main { padding:18px 13px 36px !important; }
+ html body.mvn-globtech-product-page .gt-product-hero { grid-template-columns:minmax(0,1fr); gap:12px; }
+ html body.mvn-globtech-product-page .gt-product-visual { padding:11px; border-radius:13px; }
+ html body.mvn-globtech-product-page .gt-product-brand-line { font-size:8px; letter-spacing:.08em; }
+ html body.mvn-globtech-product-page .gt-product-image-wrap { min-height:320px; margin-top:9px; border-radius:9px; }
+ html body.mvn-globtech-product-page .gt-product-image-wrap img { height:310px; padding:9px; }
+ html body.mvn-globtech-product-page .gt-image-flavour { left:10px; bottom:10px; font-size:8px; }
+ html body.mvn-globtech-product-page .gt-product-details { padding:20px 16px; border-radius:13px; }
+ html body.mvn-globtech-product-page #gtProductTitle { font-size:clamp(37px,10vw,50px) !important; }
+ html body.mvn-globtech-product-page .gt-product-lead { margin:14px 0 18px; font-size:14px; }
+ html body.mvn-globtech-product-page .gt-product-facts div { padding:11px 5px; }
+ html body.mvn-globtech-product-page .gt-product-facts strong { font-size:16px; }
+ html body.mvn-globtech-product-page .gt-product-information { grid-template-columns:1fr; gap:8px; margin-top:12px; }
+ html body.mvn-globtech-product-page .gt-product-information article { min-height:0; padding:15px; }
+ html body.mvn-globtech-product-page .gt-related { align-items:flex-start; flex-direction:column; padding:18px; }
+ html body.mvn-globtech-product-page .gt-related-links { display:grid; width:100%; grid-template-columns:1fr; }
+}
