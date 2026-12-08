@@ -51,3 +51,6 @@
  [data-mvn-page="pro-creatine"] .mvn-creatine-facts strong{font-size:17px}
  [data-mvn-page="pro-creatine"] nav{gap:10px}
 }
+
+[data-mvn-page="pro-creatine"] .mvn-inline-order .mvn-launch-primary{background:#171514!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px #17151422}
+[data-mvn-page="pro-creatine"] .mvn-inline-order .mvn-inline-whatsapp{display:block;padding:14px 18px;border:1px solid #b98a6e;border-radius:11px;background:#f5ebe3;color:#603c28;text-decoration:none}
