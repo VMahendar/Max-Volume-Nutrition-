@@ -651,7 +651,7 @@ function enhanceHomeBestSellers(){
  if(!isShowcaseHome)return;
  const allLink=document.querySelector('.mvn-preview-best-head>a[href="/shop.html"]');
  const count=new Set(P.filter(p=>visiblePackOptions(p).length).map(p=>p.name)).size;
- if(allLink&&count>0)allLink.textContent='View all '+count+' products →';
+ if(allLink&&count>0)allLink.textContent='View all '+count+' products';
  const mapping={'/potency-whey.html':'whey','/nitro-mass.html':'mass','/sturdy-pre-workout.html':'pre','/pro-creatine.html':'creatine'};
  const reviewProducts={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre','catalog-globtech-creatine':'globtech-creatine'};
  const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
