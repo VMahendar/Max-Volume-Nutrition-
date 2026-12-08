@@ -221,3 +221,20 @@ body.mvn-product-page .mvn-breadcrumb { color:#68635d; }
   body.retail-home .collection-results .grid { gap:10px!important; }
   body.retail-home .collection-results .photo { height:210px!important; padding:12px!important; }
 }
+
+/* Align carousel copy as a single grid item; keep the full source pack visible. */
+body.mvn-site-theme #mvnEditorial .mvn-campaign-copy {
+  grid-column:1!important; grid-row:1/5!important; display:flex!important;
+  flex-direction:column!important; align-items:flex-start!important; justify-content:center!important;
+  min-width:0; z-index:1;
+}
+body.mvn-site-theme #mvnEditorial .mvn-campaign-copy .mvn-campaign-title { margin:14px 0 18px!important; }
+body.mvn-site-theme #mvnEditorial .mvn-campaign-copy .mvn-campaign-description { margin:0 0 22px!important; }
+body.mvn-site-theme #mvnEditorial .mvn-campaign-actions { display:flex; margin:0; }
+@media(max-width:760px) {
+  body.mvn-site-theme #mvnEditorial .mvn-campaign-copy {
+    grid-column:1!important; grid-row:1/4!important; display:flex!important;
+  }
+  body.mvn-site-theme #mvnEditorial .mvn-campaign-copy .mvn-campaign-title { margin:0!important; }
+  body.mvn-site-theme #mvnEditorial .mvn-campaign-copy .mvn-campaign-description { margin:0!important; }
+}
