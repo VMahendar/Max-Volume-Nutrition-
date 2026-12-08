@@ -73,11 +73,12 @@ html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb:focus-visible {
   outline: 3px solid #a66f50;
   outline-offset: 3px;
 }
-html body.mvn-site-theme.mvn-fitness-product .mvn-gallery-thumb img {
+html body.mvn-site-theme.mvn-fitness-product main .media .mvn-gallery-thumb img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
 }
 html body.mvn-site-theme.mvn-fitness-product main .media > small {
   width: 100%;
