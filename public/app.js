@@ -30,7 +30,7 @@ async function refreshRetailPrices(){
   item.name=product.name;item.brand=product.brand;item.desc=product.description||product.subtitle||'';item.img=product.image||'';
   const previous=new Map(item.variants.map((v,i)=>[retailVariantIds[id]?.[i],v]));
   changed=true;
-  item.variants=packs.map(v=>({...previous.get(v.id),label:v.label,price:v.pricePaise===null?null:v.pricePaise/100,img:v.image||product.image||'',...(Number.isSafeInteger(v.mrpPaise)?{mrp:v.mrpPaise/100}:{})}));retailVariantIds[id]=packs.map(v=>v.id);
+  item.variants=packs.map(v=>({...previous.get(v.id),label:v.label,price:v.pricePaise===null?null:v.pricePaise/100,img:v.image||product.image||'',images:Array.isArray(v.images)?v.images:(previous.get(v.id)?.images||[]),...(Number.isSafeInteger(v.mrpPaise)?{mrp:v.mrpPaise/100}:{})}));retailVariantIds[id]=packs.map(v=>v.id);
  }
  const variants=new Map(data.products.flatMap(p=>p.variants||[]).map(v=>[v.id,v]));
  const updates=P.flatMap(p=>p.variants.map((v,index)=>{const current=variants.get(retailVariantIds[p.id][index]);if(!current||(current.pricePaise!==null&&(!Number.isSafeInteger(current.pricePaise)||current.pricePaise<=0)))throw Error('A selected pack needs price confirmation. Please contact our team.');return {v,current}}));
@@ -214,7 +214,7 @@ const packLabelFacts=Object.freeze({
  'mass-5kg':'50 servings per pack',
  'musclevite-pack':'60 tablets per bottle'
 });
-const seoProductDetailUrls=Object.freeze({whey:'potency-whey.html',mass:'nitro-mass.html',pre:'sturdy-pre-workout.html',creatine:'pro-creatine.html',vitamins:'musclevite-multivitamin.html'});
+const seoProductDetailUrls=Object.freeze(Object.fromEntries(P.map(p=>[p.id,'/shop.html?product='+encodeURIComponent(p.id)])));
 function packFacts(p,index){const fact=packLabelFacts[retailVariantIds[p.id]?.[Number(index)]];return fact?"Pack label: "+fact:"";}
 
 /* Exact selected pack, current retail price, verified MRP and serving count. */
@@ -849,7 +849,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  let current=initialIndex,quantity=1,photoIndex=0;
  const productPhotos=index=>{
   const variant=p.variants[index],primary=coverImage(p,index);
-  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product view'}:photo).filter(photo=>photo?.src).map(photo=>photo.src==='assets/sturdy-watermelon-back.webp'?{...photo,src:'assets/sturdy-watermelon-back-studio.svg',label:'Back label — authentic photo'}:photo);
+  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product view'}:photo).filter(photo=>photo?.src);
   if(primary&&!images.some(photo=>photo.src===primary))images.unshift({src:primary,label:'Front'});
   return images;
  };
@@ -865,7 +865,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
    '<section class="mvn-detail-gallery" aria-label="Product photographs">'+
     '<div class="mvn-detail-stage detail-photo"></div>'+
     '<div class="mvn-detail-thumbnails" aria-label="Available pack photos">'+photoButtons+'</div>'+
-    '<p class="mvn-detail-gallery-note">Photos display the selected pack only. Ask our team for current front and back label images.</p>'+
+    '<p class="mvn-detail-gallery-note">Select a thumbnail to view each available original product image.</p>'+ 
    '</section>'+
    '<section class="mvn-detail-content">'+
     '<span class="mvn-detail-brand">'+safe(p.brand||'Unicorn Pro Series')+'</span>'+
@@ -897,7 +897,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   root.querySelector('#mvn-detail-quantity').textContent=quantity;
   root.querySelector('#detail-add').textContent='ADD TO CART · '+money(variant.price*quantity);
   packButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.mvnPack)===current)));
-  photoHost.hidden=photos.length<2;
+  photoHost.hidden=!photos.length;
   photoHost.innerHTML=window.mvnSafeHTML(photos.map((photo,i)=>
    '<button type="button" class="mvn-photo-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View '+safe(photo.label||'product image')+'"><img src="'+safe(photo.src)+'" alt="" loading="lazy"></button>'
   ).join(''));
