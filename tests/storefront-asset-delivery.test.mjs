@@ -45,8 +45,8 @@ test('responsive supplied lineup and optimized product images reduce transfer',(
 
  assert.ok(bytes('mvn-creatine-blueberry-official-250g.webp')<75_000,'Blueberry manufacturer photo is optimized as same-origin WebP');
  assert.ok(bytes('mvn-hero-nitro-cutout-card.webp')<bytes('unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp'),'Nitro promo uses lightweight correct 3kg pack');
- assert.ok(home.includes('imagesrcset="/assets/mvn-orange-lineup-20261117-768.webp 768w'),'responsive banner preloaded');
- assert.ok(home.includes('srcset="assets/mvn-orange-lineup-20261117-768.webp 768w'),'responsive image candidates available');
+ assert.ok(home.includes('as="image" href="/assets/mvn-hero-whey-cutout-card.webp"'),'lightweight fallback hero preloaded');
+ assert.ok(bytes('mvn-hero-whey-cutout-card.webp')<original,'fallback hero photo is smaller than the group photo');
  assert.ok(home.includes('fetchpriority="high"'),'LCP banner is prioritized');
  assert.ok(!home.includes('revakanya.com/assets/imgs/Pro%20Creatine%20Blueberry.png'),'homepage never requests the external full-size PNG');
 });

@@ -11,6 +11,7 @@ const shopCategories = {protein:'whey','mass gainer':'mass',creatine:'creatine',
 const goalLabels = {protein:'daily protein','mass gainer':'weight gain',creatine:'strength training','pre-workout':'pre-workout'};
 const brandMatches = (product, preference) => preference === 'any' || product.brand?.toLowerCase().startsWith(preference);
 const categoryMatches = (product, goal) => categories[goal]?.includes(product.category?.toLowerCase());
+const budgets = [150000,300000,450000];
 const pairs = products => products.flatMap(product=>product.variants.map(variant=>({product,variant})));
 
 export function initializeShoppingJourney(C) {
@@ -19,26 +20,30 @@ export function initializeShoppingJourney(C) {
    goal TEXT NOT NULL,
    brand TEXT NOT NULL,
    variant_id TEXT NOT NULL,
-   updated TEXT NOT NULL
+   updated TEXT NOT NULL,
+   budget_paise INTEGER
  );`);
+ if (!C.db.prepare('PRAGMA table_info(shopping_profiles)').all().some(column=>column.name==='budget_paise')) {
+  C.db.exec('ALTER TABLE shopping_profiles ADD COLUMN budget_paise INTEGER');
+ }
 }
 
 export function getShoppingProfile(C, userId) {
- return C.db.prepare('SELECT goal,brand,variant_id,updated FROM shopping_profiles WHERE user_id=?').get(userId) || null;
+ return C.db.prepare('SELECT goal,brand,variant_id,updated,budget_paise FROM shopping_profiles WHERE user_id=?').get(userId) || null;
 }
 
 export function saveShoppingProfile(C, userId, input, now) {
- const {goal,brand,variantId} = input || {};
+ const {goal,brand,variantId,budgetPaise=null} = input || {};
  if (typeof goal !== 'string' || !Object.hasOwn(categories,goal) ||
-     !['any','unicorn','globe-tech'].includes(brand) || typeof variantId !== 'string') {
+     !['any','unicorn','globe-tech'].includes(brand) || typeof variantId !== 'string' || (budgetPaise!==null&&!budgets.includes(budgetPaise))) {
   fail(400,'Run the supplement quiz again to save a valid match.');
  }
  const valid = C.catalogue(null).some(product=>categoryMatches(product,goal) &&
   brandMatches(product,brand) && product.variants.some(variant=>variant.id===variantId));
  if (!valid) fail(409,'This match changed. Run the supplement quiz again.');
- C.db.prepare(`INSERT INTO shopping_profiles(user_id,goal,brand,variant_id,updated) VALUES(?,?,?,?,?)
-  ON CONFLICT(user_id) DO UPDATE SET goal=excluded.goal,brand=excluded.brand,variant_id=excluded.variant_id,updated=excluded.updated
-  WHERE goal<>excluded.goal OR brand<>excluded.brand OR variant_id<>excluded.variant_id`).run(userId,goal,brand,variantId,now);
+ C.db.prepare(`INSERT INTO shopping_profiles(user_id,goal,brand,variant_id,updated,budget_paise) VALUES(?,?,?,?,?,?)
+  ON CONFLICT(user_id) DO UPDATE SET goal=excluded.goal,brand=excluded.brand,variant_id=excluded.variant_id,updated=excluded.updated,budget_paise=excluded.budget_paise
+  WHERE goal<>excluded.goal OR brand<>excluded.brand OR variant_id<>excluded.variant_id OR budget_paise IS NOT excluded.budget_paise`).run(userId,goal,brand,variantId,now,budgetPaise);
 }
 
 export function clearShoppingProfile(C,userId) {
@@ -81,6 +86,7 @@ export function shoppingFollowUp(C,userId,profile = getShoppingProfile(C,userId)
  const offer = packs
   .filter(({product,variant})=>categoryMatches(product,profile.goal) && brandMatches(product,profile.brand) &&
    variant.stock>0 && Number.isSafeInteger(variant.pricePaise) && variant.pricePaise>0 &&
+   (profile.budget_paise==null || variant.pricePaise<=profile.budget_paise) &&
    !purchasedVariants.has(variant.id) && (!purchasedProductIds.has(product.id) || purchasedVariants.size>0))
   .sort((a,b)=>Number(purchasedProductIds.has(a.product.id))-Number(purchasedProductIds.has(b.product.id)) ||
    a.variant.pricePaise-b.variant.pricePaise)[0];

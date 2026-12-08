@@ -667,15 +667,15 @@ if(['/', '/index.html'].includes(u.pathname)){
   const essentials=mediaCarousel.slides.find(slide=>slide.id==='globtech-essentials');
   const forceOne=mediaCarousel.slides.find(slide=>slide.id==='force-one');
   if(essentials){
-   if(forceOne){
-    essentials.images=[...essentials.images,...forceOne.images];
+   const leadPack=essentials.images.find(photo=>photo.src==='assets/globtech-creatine-monohydrate-official.webp');
+   if(forceOne&&leadPack){
+    essentials.images=[leadPack];
     essentials.name='Globe-Tech Imported Range';
-    essentials.eyebrow='OFFICIAL DISTRIBUTOR · TAMIL NADU';
+    essentials.eyebrow='CANADIAN BRAND · IMPORTED RANGE';
     essentials.title='CANADIAN';
     essentials.highlight='PERFORMANCE.';
-    essentials.description='Imported Globe-Tech sports nutrition. Explore creatine, Crea Pump, amino and Force 1 pre-workout.';
-    essentials.button='EXPLORE GLOB-TECH';
-    mediaCarousel.slides.splice(mediaCarousel.slides.indexOf(forceOne),1);
+    essentials.description='Shop Globe-Tech creatine, Crea Pump, amino and Force 1 pre-workout. Confirm your order with MVN on WhatsApp.';
+    essentials.button='SHOP GLOBE-TECH';
    }
    const globtechIndex=mediaCarousel.slides.indexOf(essentials);
    if(globtechIndex>0)mediaCarousel.slides.unshift(mediaCarousel.slides.splice(globtechIndex,1)[0]);

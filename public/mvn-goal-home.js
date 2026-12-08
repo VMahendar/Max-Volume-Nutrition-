@@ -15,9 +15,9 @@
   const questions = [
     { title: 'What’s your training goal?', choices: Object.entries(goals).map(([key, goal]) => [key, goal.title]) },
     { title: 'What matters most for this order?', choices: [['1500', 'Up to ₹1,500 per pack'], ['3000', 'Up to ₹3,000 per pack'], ['4500', 'Up to ₹4,500 per pack'], ['size', 'A smaller pack'], ['any', 'No preference']] },
-    { title: 'For your usual training time, do you prefer to skip stimulant pre-workout?', choices: [['avoid', 'Yes, skip stimulant pre-workouts'], ['any', 'No preference']] },
+    { title: 'Would you rather avoid stimulant pre-workout around your sleep schedule?', choices: [['avoid', 'Yes, skip stimulant pre-workouts'], ['any', 'No preference']] },
     { title: 'How often do you train?', choices: [['occasional', '1–2 days a week'], ['regular', '3 or more days a week'], ['any', 'Skip this question']] },
-    { title: 'Have you tried a brand you want to stick with?', choices: [['unicorn', 'Unicorn Pro Series'], ['globe-tech', 'Globe-Tech Nutrition'], ['any', 'I’m open to either brand']] }
+    { title: 'What have you tried before and want to stick with?', choices: [['unicorn', 'Unicorn Pro Series'], ['globe-tech', 'Globe-Tech Nutrition'], ['any', 'I’m open to either brand']] }
   ];
   const officialImages = {
     'mass-5kg': '/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp',
@@ -180,7 +180,8 @@
         save.addEventListener('click', () => {
           try {
             sessionStorage.setItem('mvn-finder-match', JSON.stringify({
-              goal: answers[0], brand: answers[4], variantId: variant.id, label: product.name + ' · ' + variant.label
+              goal: answers[0], brand: answers[4], variantId: variant.id, label: product.name + ' · ' + variant.label,
+              budgetPaise: Number.isFinite(Number(answers[1])) ? Number(answers[1]) * 100 : null
             }));
           } catch {}
         });
@@ -205,9 +206,9 @@
     heading.focus();
   }
 
-  function start(source, goal) {
+  function start(source) {
     opener = source;
-    answers.splice(0, answers.length, ...(goal ? [goal] : []));
+    answers.length = 0;
     dialog.showModal();
     renderQuestion();
   }
@@ -215,13 +216,6 @@
   document.querySelectorAll('[data-mvn-finder-start]').forEach(button => {
     button.hidden = false;
     button.addEventListener('click', () => start(button));
-  });
-  document.querySelectorAll('[data-mvn-goal]').forEach(tile => {
-    tile.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      start(tile, tile.dataset.mvnGoal);
-    });
   });
   document.addEventListener('click', event => {
     const heroLink = event.target.closest('[data-mvn-finder-hero]');

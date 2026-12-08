@@ -11,7 +11,7 @@ test('store remains a multi-brand retailer and does not make unverified territor
 
 
 
- assert.match(index,/src="assets\/mvn-orange-lineup-20261117\.webp"/,'keep complete all-products banner as requested');
+ assert.match(index,/src="assets\/mvn-hero-whey-cutout-card\.webp"/,'use original single-pack hero');
  assert.ok(readFileSync('public/assets/mvn-orange-lineup-20261117.webp').length>100000,'approved original group lineup is available');
  assert.ok(readFileSync('public/assets/potency-whey-coffee-5lb.webp').length>10000,'original Potency Whey source photo remains preserved');
  assert.match(index,/assets\/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout\.webp/,'5 kg pack photo is correctly isolated');

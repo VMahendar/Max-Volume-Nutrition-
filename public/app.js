@@ -640,12 +640,14 @@ if(isShowcaseHome)document.addEventListener('mvn:finder-add',async ({detail})=>{
 function enhanceHomeBestSellers(){
  if(!isShowcaseHome)return;
  const allLink=document.querySelector('.mvn-preview-best-head>a[href="/shop.html"]');
- const count=P.filter(p=>visiblePackOptions(p).length).length;
+ const count=new Set(P.filter(p=>visiblePackOptions(p).length).map(p=>p.name)).size;
  if(allLink&&count>0)allLink.textContent='View all '+count+' products →';
  const mapping={'/potency-whey.html':'whey','/nitro-mass.html':'mass','/sturdy-pre-workout.html':'pre','/pro-creatine.html':'creatine'};
+ const reviewProducts={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre','catalog-globtech-creatine':'globtech-creatine'};
  const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+ const reviewCards=[];
  for(const link of document.querySelectorAll('.mvn-preview-best-grid>a.mvn-best-product')){
-  const p=P.find(item=>item.id===mapping[link.getAttribute('href')]);
+  const p=P.find(item=>item.id===(link.dataset.homeProduct||mapping[link.getAttribute('href')]));
   if(!p)continue;
   const options=p.variants.map((v,i)=>({v,i})).filter(({v})=>Number.isFinite(v.price)&&v.price>0);
   if(!options.length)continue;
@@ -667,6 +669,8 @@ function enhanceHomeBestSellers(){
   const img=photo?.querySelector('img');
   if(!info||!details||!pack||!photo||!img)continue;
   const originalIndex=Number(select.value),originalSrc=img.getAttribute('src');
+  const inStock=options.find(({v})=>v.stock>0);
+  if(p.variants[originalIndex].stock===0&&inStock)select.value=String(inStock.i);
   const placeholder=create('span','mvn-home-photo-note','Pack photo not available');placeholder.hidden=true;photo.append(placeholder);
   const update=()=>{
    const i=Number(select.value),v=p.variants[i];
@@ -693,27 +697,70 @@ function enhanceHomeBestSellers(){
    const src=i===originalIndex?originalSrc:(coverImage(p,i)||'');
    img.hidden=!src;placeholder.hidden=!!src;
    if(src){img.src=src;img.alt=p.name+' — '+(v.catalogLabel||v.label);}
-   add.disabled=!valid;
+   add.disabled=!valid||!(v.stock>0);
+   add.textContent=v.stock===0?'OUT OF STOCK':v.stock>0?'ADD TO CART':'CHECK AVAILABILITY';
   };
   img.addEventListener('error',()=>{img.hidden=true;placeholder.hidden=false;});
   select.addEventListener('change',()=>{status.textContent='';update();});
   add.addEventListener('click',async()=>{
-   const i=Number(select.value),previousPrice=p.variants[i]?.price;
+   const selected=Number(select.value);
+   const selectedId=retailVariantIds[p.id]?.[selected],previousPrice=p.variants[selected]?.price;
    add.disabled=true;select.disabled=true;status.textContent='Checking current price…';
    try{
     await refreshRetailPrices();
-    const v=p.variants[i];
-    if(!Number.isFinite(v?.price)||v.price<=0){update();status.textContent='Please contact our team for availability.';return;}
-    if(v.price!==previousPrice){update();status.textContent='Price updated. Please review and add again.';return;}
-    const key=p.id+'|'+i;cart[key]=Math.min(999,(cart[key]||0)+1);persist();status.textContent='Added to cart.';openBag();
+    const match=purchasedPack(selectedId);
+    if(!match||!Number.isFinite(match.v.price)||match.v.price<=0||!(match.v.stock>0)){
+     status.textContent='This pack is unavailable. Please choose another pack.';return;
+    }
+    select.value=String(match.i);
+    if(match.v.price!==previousPrice){status.textContent='Price updated. Please review and add again.';return;}
+    const key=match.p.id+'|'+match.i;
+    if((cart[key]||0)>=Math.min(999,match.v.stock)){status.textContent='You already have the available quantity in your cart.';return;}
+    cart[key]=(cart[key]||0)+1;persist();status.textContent='Added to cart.';openBag();
    }catch(error){status.textContent=error.message||'Could not verify the current price. Please try again.';}
    finally{select.disabled=false;update();}
   });
   details.hidden=true;
-  if(options.length===1){label.hidden=true;select.hidden=true;}else pack.hidden=true;
+  if(options.length===1){label.hidden=true;select.hidden=true;}
   shell.classList.toggle('mvn-home-has-options',options.length>1);
   link.before(shell);shell.append(link,controls);controls.append(facts,prices,label,select,add,status);update();
+  if(reviewProducts[p.id])reviewCards.push({productId:reviewProducts[p.id],name:p.name,href:link.href,info});
  }
+ loadHomeReviews(reviewCards,create);
+}
+
+function loadHomeReviews(cards,create){
+ const section=$('mvnHomeReviews'),grid=section?.querySelector('.mvn-home-review-grid');
+ if(!grid||!cards.length)return;
+ const load=async()=>{
+  const results=await Promise.allSettled(cards.map(async card=>{
+   const response=await fetch('/api/reviews?productId='+encodeURIComponent(card.productId),{signal:AbortSignal.timeout(5000)});
+   if(!response.ok)return null;
+   const data=await response.json();
+   if(data.count>0&&data.average>=1&&data.average<=5){
+    card.info.append(create('span','mvn-home-rating','★ '+data.average.toFixed(1)+' / 5 ('+data.count+')'));
+   }
+   const review=data.reviews?.find(item=>item.verifiedPurchase&&item.body);
+   return review?{card,review}:null;
+  }));
+  for(const result of results){
+   if(result.status!=='fulfilled'||!result.value)continue;
+   const {card,review}=result.value;
+   const item=create('article');
+   const product=create('a','',card.name);product.href=card.href;
+   const quote=review.body.length>240?review.body.slice(0,237).trimEnd()+'…':review.body;
+   item.append(product,create('blockquote','',quote),create('p','','★ '+review.rating+' / 5 · '+review.author+' · Verified purchase'));
+   grid.append(item);
+  }
+  section.hidden=!grid.childElementCount;
+ };
+ const featured=document.querySelector('.mvn-home-featured');
+ if(!featured||!('IntersectionObserver'in window)){load();return;}
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  observer.disconnect();load();
+ },{rootMargin:'250px'});
+ observer.observe(featured);
 }
 
 installCategoryShortcuts();compactShopFilters();render();drawCart();renderRecent();

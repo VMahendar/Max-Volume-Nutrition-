@@ -31,10 +31,10 @@ test('home presents original supplements once; shopping catalogue opens on a sep
  assert.equal(readFileSync('mvn-showcase-shop.css','utf8'),css);
 });
 
-test('homepage uses the supplied product lineup and preserves product links',()=>{
+test('homepage uses the supplied hero pack and preserves product links',()=>{
  assert.equal((home.match(/class="mvn-preview-best-grid"/g)||[]).length,1,'four authentic best sellers rather than old goal tiles');
  assert.match(home,/class="mvn-preview-best mvn-home-featured"/);
- assert.match(home,/src="assets\/mvn-orange-lineup-20261117\.webp"/);
+ assert.match(home,/src="assets\/mvn-hero-whey-cutout-card\.webp"/);
  assert.match(home,/src="assets\/mvn-creatine-blueberry-official-250g\.webp"/,'genuine manufacturer Blueberry pack used in homepage');
  assert.match(home,/src="assets\/sturdy-watermelon-front-card\.webp"/);
  assert.match(css,/\.mvn-theme-goal-art::after/,'grounded floor shadows');

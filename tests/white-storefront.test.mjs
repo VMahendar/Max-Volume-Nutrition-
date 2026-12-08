@@ -17,7 +17,7 @@ test('retail flagship keeps original logo, integrates masthead and leads with pr
  assert.doesNotMatch(html,/THE PERFORMANCE NUTRITION STORE|Shop your supplements|id="mvnSpotlight"/);
  assert.ok(!html.includes('distribution-feature'),'repeated Unicorn promotion removed');
  assert.ok(!html.includes('category-tiles'),'no duplicated category lists');
- assert.match(html,/aria-label="Explore supplement categories"/);
+ assert.match(html,/aria-label="Shop by training goal"/);
  assert.ok(html.includes('href="dealer.html"'),'dealer destination retained');
  assert.ok(html.includes('UNICORN PRO SERIES'),'genuine brand retained in product and distributor context');
 });

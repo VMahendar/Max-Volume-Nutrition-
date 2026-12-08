@@ -11,13 +11,13 @@ test('homepage best sellers matches shop cards and original product photography'
  const section=home.match(/<section class="mvn-preview-best mvn-home-featured"[\s\S]*?<\/section>/)?.[0];
  assert.ok(section,'Best Sellers section present');
  assert.equal((section.match(/class="mvn-best-product"/g)||[]).length,4);
- for(const src of ['mvn-hero-whey-cutout-card.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','sturdy-watermelon-front-card.webp','mvn-creatine-blueberry-official-250g.webp']){
+ for(const src of ['mvn-hero-whey-cutout-card.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','sturdy-watermelon-front-card.webp','globtech-creatine-monohydrate-official.webp']){
   assert.ok(section.includes(src),'homepage Best Sellers uses '+src);
-  assert.ok(shop.includes(src),'Shop All uses '+src);
+  assert.ok((shop+readFileSync('public/app.js','utf8')).includes(src),'Shop All uses '+src);
  }
- for(const url of ['/potency-whey.html','/nitro-mass.html','/sturdy-pre-workout.html','/pro-creatine.html'])assert.ok(section.includes(url));
+ for(const url of ['/potency-whey.html','/nitro-mass.html','/sturdy-pre-workout.html','brand=globtech&amp;cat=creatine'])assert.ok(section.includes(url));
  assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/object-fit:contain/);
- assert.match(home,/assets\/mvn-orange-lineup-20261117\.webp/,'approved hero image stays unchanged');
+ assert.match(home,/assets\/mvn-hero-whey-cutout-card\.webp/,'approved hero pack is used');
 });

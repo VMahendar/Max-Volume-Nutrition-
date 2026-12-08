@@ -38,6 +38,9 @@ test('quiz follow-up requires a delivered retail order, offers another pack, and
   const followUp=shoppingFollowUp(C,'customer');
   assert.equal(followUp.bought.pack,original.label);
   assert.equal(followUp.next.pack,alternative.label);
+  saveShoppingProfile(C,'customer',{goal:'mass gainer',brand:'any',variantId:original.id,budgetPaise:150000},consent);
+  assert.equal(shoppingFollowUp(C,'customer').next,null,'follow-up suggestions respect the customer’s budget');
+  saveShoppingProfile(C,'customer',{goal:'mass gainer',brand:'any',variantId:original.id},consent);
   assert.equal(enqueueMarketing(C,now),1);
   assert.equal(enqueueMarketing(C,now),0);
   let sends=0;
