@@ -30,7 +30,7 @@
   loading = true;
   status.textContent = 'Loading current retail prices…';
   try {
-   const response = await fetch('/api/catalog', { credentials: 'omit', cache: 'no-store' });
+   const response = await fetch('/review-catalog.json', { credentials: 'omit', cache: 'no-store' });
    if (!response.ok) throw new Error('Catalogue unavailable');
    const { products } = await response.json();
    const mass = products.find(product => product.id === 'nitro-mass');

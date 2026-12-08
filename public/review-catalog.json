@@ -1,0 +1,338 @@
+{
+  "products": [
+    {
+      "id": "potency-whey",
+      "name": "Potency Whey Protein",
+      "brand": "Unicorn Pro Series",
+      "category": "Protein",
+      "subtitle": "Best Whey Protein Powder in India – 24g Protein",
+      "description": "Potency Whey by Unicorn Pro Series is formulated for athletes and fitness enthusiasts looking for the best whey protein in India and the best protein powder in India for daily muscle recovery and lean strength. Each serving delivers 24g of fast-absorbing protein with smooth mixability and low sugar, making it a strong choice when comparing whey or isolate protein for everyday training. 100% authentic and sourced directly from authorized distributors, with fast delivery across Tamil Nadu and Puducherry. Check the pack label for full nutritional values, ingredients, and allergen information (contains milk).",
+      "image": "assets/updates/effad474-0ba9-4a14-bccd-dc45b05552b7.jpg",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "whey-chocolate",
+          "label": "5 lb · Chocolate",
+          "pricePaise": 550000,
+          "mrpPaise": 859900,
+          "image": null,
+          "images": [],
+          "stock": 10
+        },
+        {
+          "id": "whey-coffee",
+          "label": "5 lb · Coffee",
+          "pricePaise": 550000,
+          "mrpPaise": 859900,
+          "image": "assets/potency-whey-coffee-5lb.webp",
+          "images": [
+            {
+              "src": "assets/potency-whey-coffee-5lb.webp",
+              "label": "Coffee flavour — front",
+              "alt": "Unicorn Pro Series Potency Whey Coffee 5 lb front pack"
+            }
+          ],
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "id": "nitro-mass",
+      "name": "Nitro Mass",
+      "brand": "Unicorn Pro Series",
+      "category": "Mass Gainer",
+      "subtitle": "Nitro Mass Gainer – Double Rich Chocolate | 3 kg & 5 kg",
+      "description": "Shop Unicorn Pro Series Nitro Mass mass gainer in Double Rich Chocolate at Max Volume Nutrition. Choose the 3 kg pack or 5 kg bucket to suit your nutrition routine.\n\nExplore both pack sizes and current customer prices, then contact Max Volume Nutrition on WhatsApp to confirm stock and order availability across Tamil Nadu and Puducherry.\n\nBefore use, read the label on your received pack for ingredients, serving directions, nutritional values and allergen information.",
+      "image": "assets/Screenshot_2026_1103_003852.jpg",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "mass-5kg",
+          "label": "5 kg bucket · Double Rich Chocolate",
+          "pricePaise": 349900,
+          "mrpPaise": 658000,
+          "image": "assets/Screenshot_2026_1103_003852.jpg",
+          "images": [
+            {
+              "src": "assets/Screenshot_2026_1103_003852.jpg",
+              "label": "5 kg bucket — owner uploaded front photograph",
+              "alt": "Nitro Mass 5 kg bucket supplier pack photograph uploaded by Max Volume Nutrition"
+            }
+          ],
+          "stock": 27
+        },
+        {
+          "id": "mass-3kg",
+          "label": "3 kg · Double Rich Chocolate",
+          "pricePaise": 259900,
+          "mrpPaise": null,
+          "image": "assets/nitro-mass-3kg-double-rich-chocolate.webp",
+          "images": [
+            {
+              "src": "assets/nitro-mass-3kg-double-rich-chocolate.webp",
+              "label": "3 kg jar — front",
+              "alt": "Unicorn Pro Series Nitro Mass Double Rich Chocolate 3 kg jar"
+            }
+          ],
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "id": "pro-creatine",
+      "name": "Pro Creatine",
+      "brand": "Unicorn Pro Series",
+      "category": "Creatine",
+      "subtitle": "Pro Creatine 250 g – Blueberry & Cranberry | Unicorn Pro Series",
+      "description": "Unicorn Pro Series Pro Creatine in 250 g packs. Choose Blueberry or Cranberry. Read the pack label for ingredients and directions.",
+      "image": null,
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "creatine-blueberry",
+          "label": "250 g · Blueberry",
+          "pricePaise": 89900,
+          "mrpPaise": 149900,
+          "image": "assets/mvn-creatine-blueberry-official-250g.webp",
+          "stock": 0
+        },
+        {
+          "id": "creatine-cranberry",
+          "label": "250 g · Cranberry",
+          "pricePaise": 89900,
+          "mrpPaise": 149900,
+          "image": "assets/pro-creatine.png",
+          "stock": 0
+        },
+        {
+          "id": "pack-d6467215-4a26-4192-9932-79402380bd04",
+          "label": "250 g · Cranberry",
+          "pricePaise": 89900,
+          "mrpPaise": null,
+          "image": "assets/pro-creatine.png",
+          "stock": 17
+        },
+        {
+          "id": "pack-18b9a7c4-f293-427a-ae0b-54f1ce2abfbd",
+          "label": "250 g · Cranberry",
+          "pricePaise": 89900,
+          "mrpPaise": null,
+          "image": "assets/pro-creatine.png",
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "id": "sturdy-pre",
+      "name": "Sturdy Pre-Workout",
+      "brand": "Unicorn Pro Series",
+      "category": "Pre-Workout",
+      "subtitle": "Sturdy Pre-Workout 250 g – Watermelon | Unicorn Pro Series",
+      "description": "Explore Unicorn Pro Series Sturdy Pre-Workout in the 250 g Watermelon pack at Max Volume Nutrition. View the original pack photographs and current retail price, with enquiries for gym owners and wholesale buyers in Tamil Nadu and Puducherry.\n\nContact our team on WhatsApp to confirm current stock and delivery availability before ordering. Read the label on your received pack for ingredients, caffeine content, serving directions and warnings before use.",
+      "image": "assets/sturdy-watermelon-front.webp",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "pre-watermelon",
+          "label": "250 g · Watermelon",
+          "pricePaise": 180000,
+          "mrpPaise": 219900,
+          "image": "assets/sturdy-watermelon-front.webp",
+          "images": [
+            {
+              "src": "assets/sturdy-watermelon-front.webp",
+              "label": "Front of tub",
+              "alt": "Unicorn Pro Series Sturdy Pre-Workout Watermelon 250 g front tub, isolated product image"
+            },
+            {
+              "src": "assets/sturdy-watermelon-back.webp",
+              "label": "Original back label",
+              "alt": "Original photograph of Sturdy Watermelon 250 g supplement facts and warnings, product only"
+            }
+          ],
+          "stock": 12
+        }
+      ]
+    },
+    {
+      "id": "musclevite",
+      "name": "Musclevite Multivitamin",
+      "brand": "Unicorn Pro Series",
+      "category": "Vitamins",
+      "subtitle": "Musclevite Multivitamin & Multimineral – 60 Tablets",
+      "description": "Shop Unicorn Pro Series Musclevite Multivitamin and Multimineral in the 60-tablet bottle at Max Volume Nutrition. View the original front and back pack photographs, compare the current retail price, and enquire about gym and wholesale supply in Tamil Nadu and Puducherry.\n\nContact our team on WhatsApp to confirm current stock and delivery availability. Check the supplement facts, ingredients, serving directions and warnings printed on your received bottle before use.",
+      "image": "assets/musclevite-front-20261116.webp",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "musclevite-pack",
+          "label": "60 tablets",
+          "pricePaise": 69900,
+          "mrpPaise": null,
+          "image": "assets/musclevite-front-20261116.webp",
+          "images": [
+            {
+              "src": "assets/musclevite-front-20261116.webp",
+              "label": "Front of bottle",
+              "alt": "Unicorn Pro Series Musclevite Multivitamin 60 tablets front bottle"
+            },
+            {
+              "src": "assets/musclevite-facts-20261116.webp",
+              "label": "Supplement facts",
+              "alt": "Original Musclevite 60-tablet supplement facts panel"
+            },
+            {
+              "src": "assets/musclevite-back.webp",
+              "label": "Directions and batch label",
+              "alt": "Original Musclevite directions, batch and printed MRP label"
+            }
+          ],
+          "stock": 36
+        }
+      ]
+    },
+    {
+      "id": "globtech-creatine",
+      "name": "Creatine Monohydrate",
+      "brand": "Globe-Tech Nutrition",
+      "category": "creatine",
+      "subtitle": "Creatine Monohydrate 400 g – Unflavored | Globe-Tech Nutrition",
+      "description": "Explore Globe-Tech Nutrition Creatine Monohydrate in the 400 g Unflavored pack at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.",
+      "image": "assets/globtech-creatine-monohydrate-official.webp",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "globtech-creatine-unflavored",
+          "label": "400 g · Unflavored",
+          "pricePaise": 199900,
+          "mrpPaise": 249900,
+          "image": "assets/globtech-creatine-monohydrate-official.webp",
+          "images": [
+            {
+              "src": "assets/globtech-creatine-monohydrate-official.webp",
+              "label": "Official front pack",
+              "alt": "Globe-Tech 400 g · Unflavored official product pack"
+            }
+          ],
+          "stock": 48
+        }
+      ]
+    },
+    {
+      "id": "globtech-crea-pump",
+      "name": "Crea Pump",
+      "brand": "Globe-Tech Nutrition",
+      "category": "creatine",
+      "subtitle": "Crea Pump 300 g – Pineapple Charge | Globe-Tech Nutrition",
+      "description": "Explore Globe-Tech Nutrition Crea Pump in the 300 g Pineapple Charge pack at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.",
+      "image": "assets/globtech-crea-pump-official.webp",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "globtech-crea-pump-pineapple",
+          "label": "300 g · Pineapple Charge",
+          "pricePaise": 249900,
+          "mrpPaise": 299900,
+          "image": "assets/globtech-crea-pump-official.webp",
+          "images": [
+            {
+              "src": "assets/globtech-crea-pump-official.webp",
+              "label": "Official front pack",
+              "alt": "Globe-Tech 300 g · Pineapple Charge official product pack"
+            }
+          ],
+          "stock": 48
+        }
+      ]
+    },
+    {
+      "id": "globtech-amino",
+      "name": "Amino Lean Edge",
+      "brand": "Globe-Tech Nutrition",
+      "category": "amino",
+      "subtitle": "Amino Lean Edge 300 g – Tropical Guava | Globe-Tech Nutrition",
+      "description": "Explore Globe-Tech Nutrition Amino Lean Edge in the 300 g Tropical Guava pack at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.",
+      "image": "assets/globtech-amino-lean-edge-official.webp",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "globtech-amino-guava",
+          "label": "300 g · Tropical Guava",
+          "pricePaise": 329900,
+          "mrpPaise": 399900,
+          "image": "assets/globtech-amino-lean-edge-official.webp",
+          "images": [
+            {
+              "src": "assets/globtech-amino-lean-edge-official.webp",
+              "label": "Official front pack",
+              "alt": "Globe-Tech 300 g · Tropical Guava official product pack"
+            }
+          ],
+          "stock": 48
+        }
+      ]
+    },
+    {
+      "id": "globtech-force-1",
+      "name": "Force 1 Pre-Workout",
+      "brand": "Globe-Tech Nutrition",
+      "category": "pre",
+      "subtitle": "Force 1 Pre-Workout 400 g – Pineapple Voltage & Red Fusion Berry | Globe-Tech Nutrition",
+      "description": "Explore Globe-Tech Nutrition Force 1 Pre-Workout in 400 g Pineapple Voltage and Red Fusion Berry packs at Max Volume Nutrition. Check the current selling price and pack details. Confirm stock and delivery with our team before ordering.",
+      "image": "assets/globtech-f1-2-official.webp",
+      "hsn": null,
+      "gstRateBps": null,
+      "images": [],
+      "variants": [
+        {
+          "id": "globtech-force-pineapple",
+          "label": "400 g · Pineapple Voltage",
+          "pricePaise": 349900,
+          "mrpPaise": 419900,
+          "image": "assets/globtech-f1-2-official.webp",
+          "images": [
+            {
+              "src": "assets/globtech-f1-2-official.webp",
+              "label": "Official front pack",
+              "alt": "Globe-Tech 400 g · Pineapple Voltage official product pack"
+            }
+          ],
+          "stock": 48
+        },
+        {
+          "id": "globtech-force-berry",
+          "label": "400 g · Red Fusion Berry",
+          "pricePaise": 349900,
+          "mrpPaise": 419900,
+          "image": "assets/globtech-force-1-red-official.webp",
+          "images": [
+            {
+              "src": "assets/globtech-force-1-red-official.webp",
+              "label": "Official front pack",
+              "alt": "Globe-Tech 400 g · Red Fusion Berry official product pack"
+            }
+          ],
+          "stock": 48
+        }
+      ]
+    }
+  ],
+  "tier": "retail",
+  "paymentReady": false
+}

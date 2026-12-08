@@ -135,7 +135,7 @@
     content.replaceChildren();
     heading.focus();
     try {
-      const response = await fetch('/api/retail/catalog', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      const response = await fetch('/review-catalog.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error('Catalogue unavailable');
       const catalogue = await response.json();
       if (catalogue.tier !== 'retail' || !Array.isArray(catalogue.products)) throw new Error('Catalogue unavailable');
@@ -167,7 +167,7 @@
           price.append(element('del', 'MRP ' + money.format(variant.mrpPaise / 100)));
           if (discount > 0) price.append(element('span', discount + '% off'));
         }
-        details.append(price, element('p', 'In stock · Order confirmed on WhatsApp'),
+        details.append(price, element('p', 'Available in the review catalogue'),
           element('p', matchReason(variant), 'mvn-finder-match'));
         const message = `Hi Max Volume Nutrition, my goal is to ${goal.title.toLowerCase()}. Your quiz matched me with ${product.name} (${variant.label}). Can you confirm this pack at ${money.format(variant.pricePaise / 100)}?`;
         const whatsApp = link('Ask on WhatsApp ↗', 'https://wa.me/917708830513?text=' + encodeURIComponent(message), 'mvn-finder-category');

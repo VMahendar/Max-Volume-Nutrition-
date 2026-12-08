@@ -264,3 +264,29 @@ body.mvn-fitness-product .mvn-launch-primary { min-height:52px; border-radius:4p
   body.mvn-fitness-product .media { min-height:380px!important; padding:24px!important; }
   body.mvn-fitness-product .media img { max-height:340px!important; }
 }
+
+/* Keep the collection the primary view, with a small linked brand feature. */
+body.mvn-full-shop .mvn-review-range {
+  width: min(1280px, calc(100% - 32px));
+  margin: 28px auto 36px;
+  padding: clamp(14px, 3vw, 32px);
+  box-sizing: border-box;
+  border: 1px solid #e2d8d0;
+  border-radius: 10px;
+  background: #f4f1ed;
+  color: #17191b;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(70px, 26%);
+  align-items: center;
+  gap: 14px;
+}
+.mvn-review-range h2 { margin: 0 0 6px; font-size: clamp(19px, 3vw, 34px); }
+.mvn-review-range p { margin: 0 0 12px; }
+.mvn-review-range a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 750; color: #6b432c; }
+.mvn-review-range img { width: 100%; height: clamp(100px, 13vw, 178px); object-fit: contain; }
+body.mvn-fitness-product .media { min-height: 0 !important; }
+body.mvn-fitness-product .media img { height: clamp(220px, 39vw, 480px) !important; }
+@media(max-width:760px) {
+  body.retail-home .collection-results .photo { height: clamp(122px, 40vw, 210px) !important; }
+  body.retail-home .collection-results .info { padding: 12px !important; }
+}

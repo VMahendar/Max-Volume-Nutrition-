@@ -15,7 +15,7 @@ P.push(...[{"id": "catalog-globtech-creatine", "name": "Creatine Monohydrate", "
 const retailVariantIds={whey:['whey-chocolate','whey-coffee'],mass:['mass-3kg','mass-5kg'],pre:['pre-watermelon'],creatine:['creatine-blueberry','creatine-cranberry'],vitamins:['musclevite-pack']};
 Object.assign(retailVariantIds,{"catalog-globtech-creatine": ["globtech-creatine-unflavored"], "catalog-globtech-crea-pump": ["globtech-crea-pump-pineapple"], "catalog-globtech-amino": ["globtech-amino-guava"], "catalog-globtech-force-1": ["globtech-force-pineapple", "globtech-force-berry"]});
 async function refreshRetailPrices(){
- const response=await fetch('/api/retail/catalog',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+ const response=await fetch('/review-catalog.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
  if(!response.ok)throw Error('Current prices are unavailable. Please reconnect and try again.');
  const data=await response.json();
  if(!Array.isArray(data.products)||data.tier!=='retail')throw Error('Current retail prices could not be verified.');
@@ -605,6 +605,16 @@ $("q").oninput=e=>{if(isShowcaseHome)return;q=e.target.value;render()};
 for(const id of ['customerName','customerAddress','customerCity','customerState'])$(id).addEventListener('input',()=>$(id).setCustomValidity(''));
 $("checkoutFields").addEventListener("input",()=>{retailLeadKey=crypto.randomUUID()});
 $("checkoutFields").onsubmit=e=>{e.preventDefault();retailEnquiry()};
+const reviewCheckout=$("checkoutFields");
+reviewCheckout.hidden=true;
+const reviewOffer=reviewCheckout.parentElement.querySelector('.cart-offer');
+if(reviewOffer)reviewOffer.hidden=true;
+const reviewOrderLink=document.createElement('a');
+reviewOrderLink.href='https://maxvolumenutriton.shop/shop.html';
+reviewOrderLink.textContent='Continue on the live shop →';
+reviewOrderLink.className='send';
+reviewCheckout.after(reviewOrderLink);
+
 document.querySelectorAll("[data-brand]").forEach(b=>b.onclick=()=>{brandFilter=b.dataset.brand;render()});
 function resetFilters(){if(finder)for(const control of [finderBudget,finderFlavour,finderSize,finderAvailability])control.value="";brandFilter="all";cat="all";q="";priceRange="all";$("q").value="";if($("priceRange"))$("priceRange").value="all";$("sort").value="default";render()}
 if($("priceRange"))$("priceRange").onchange=e=>{priceRange=e.target.value;render()};

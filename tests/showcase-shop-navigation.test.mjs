@@ -68,7 +68,7 @@ test('homepage and shop provide compact store links',()=>{
 test('Blueberry and Cranberry images are never mixed',()=>{
  const product=readFileSync('public/pro-creatine.html','utf8');
  const original='assets/mvn-creatine-blueberry-official-250g.webp';
- assert.ok(home.includes('mvn-orange-creatine-20261117.webp'),'the campaign retains the supplied Blueberry pack');
+ assert.ok(home.includes(original),'the separate product card uses the supplied Blueberry pack');
  assert.ok(product.includes(original),'product details use the same official Blueberry pack');
  assert.ok(app.includes(original),'Blueberry retail option uses that pack');
  assert.match(app,/name:"Pro Creatine",cat:"creatine",featuredIndex:0/,'Blueberry is selected first');

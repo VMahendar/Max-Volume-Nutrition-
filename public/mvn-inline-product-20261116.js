@@ -111,7 +111,7 @@
   });
 
   async function init() {
-    const response = await fetch('/api/retail/catalog', { cache:'no-store', signal:AbortSignal.timeout(8000) });
+    const response = await fetch('/review-catalog.json', { cache:'no-store', signal:AbortSignal.timeout(8000) });
     if (!response.ok) return;
     const data = await response.json();
     const product = data.products?.find(p => p.id === root.dataset.mvnProductOrder);
