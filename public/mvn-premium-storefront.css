@@ -55,6 +55,10 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   color: #d9a18a !important;
 }
 
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title em:not(.mvn-campaign-title-first):not(.mvn-campaign-title-middle) {
+  color: #d9a18a !important;
+}
+
 html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-description {
   color: #e8dfd8 !important;
   font: 400 15px/1.75 Arial, Helvetica, sans-serif !important;
@@ -233,6 +237,9 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn
     line-height: 1.02 !important;
   }
   html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title em {
+    color: #d9a18a !important;
+  }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide .mvn-campaign-title em:not(.mvn-campaign-title-first):not(.mvn-campaign-title-middle) {
     color: #d9a18a !important;
   }
   html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-description {
