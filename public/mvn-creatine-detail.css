@@ -1,0 +1,53 @@
+/* Product detail presentation for Unicorn Pro Series Pro Creatine. */
+[data-mvn-page="pro-creatine"]{background:#f3f0eb;color:#161412}
+[data-mvn-page="pro-creatine"] .top{background:#11100f;color:#e5c2a9}
+[data-mvn-page="pro-creatine"] header{background:#0d0d0d;border-bottom:1px solid #292523}
+[data-mvn-page="pro-creatine"] main{max-width:1200px;padding:28px 24px 72px}
+[data-mvn-page="pro-creatine"] .breadcrumb{color:#756d67;font-size:13px;margin:0 0 22px}
+[data-mvn-page="pro-creatine"] .breadcrumb a{color:#755039;text-decoration:none}
+[data-mvn-page="pro-creatine"] .grid{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(28px,5vw,72px);align-items:center}
+[data-mvn-page="pro-creatine"] .media{position:relative;min-height:clamp(420px,48vw,610px);padding:clamp(20px,4vw,44px);overflow:hidden;border:1px solid #e7ded6;border-radius:24px;background:#fff;box-shadow:0 22px 60px #271b1412}
+[data-mvn-page="pro-creatine"] .media img{width:100%;height:100%;max-height:540px;object-fit:contain}
+[data-mvn-page="pro-creatine"] .media small{max-width:440px;color:#6f6761;font-size:12px;line-height:1.5}
+[data-mvn-page="pro-creatine"] .kicker{display:inline-flex;align-items:center;gap:8px;color:#986145;background:#efe3d8;border-radius:99px;padding:8px 12px;font-size:11px;letter-spacing:.1em}
+[data-mvn-page="pro-creatine"] h1{font-size:clamp(36px,5vw,60px);line-height:.99;letter-spacing:-.055em;margin:18px 0 16px;color:#111}
+[data-mvn-page="pro-creatine"] .lead{max-width:560px;font-size:18px;line-height:1.55;color:#55504c;margin:0 0 20px}
+[data-mvn-page="pro-creatine"] .grid section>p:not(.kicker):not(.lead){color:#6a625d;line-height:1.65}
+[data-mvn-page="pro-creatine"] .panel{padding:24px;background:#fff;border:1px solid #e8e0d9;border-radius:18px;margin-top:24px;box-shadow:0 12px 32px #2519100a}
+[data-mvn-page="pro-creatine"] .panel h2{font-size:22px;letter-spacing:-.025em;color:#171412}
+[data-mvn-page="pro-creatine"] .panel h3{margin:18px 0 6px;font-size:16px}
+[data-mvn-page="pro-creatine"] .panel p,[data-mvn-page="pro-creatine"] .panel li{color:#5e5751}
+[data-mvn-page="pro-creatine"] .panel a{color:#794d36;font-weight:700}
+[data-mvn-page="pro-creatine"] .mvn-inline-order{display:grid;gap:14px;padding:20px;margin:24px 0;background:#fff;border:1px solid #e8e0d9;border-radius:18px;box-shadow:0 12px 30px #2519100a}
+[data-mvn-page="pro-creatine"] .mvn-inline-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+[data-mvn-page="pro-creatine"] .mvn-inline-price strong{font-size:32px;color:#171412}
+[data-mvn-page="pro-creatine"] .mvn-inline-price del{color:#847a73}
+[data-mvn-page="pro-creatine"] .mvn-inline-order label{display:grid;gap:6px;color:#4e4742;font-size:13px;font-weight:700}
+[data-mvn-page="pro-creatine"] .mvn-inline-order select{min-height:46px;padding:0 12px;border:1px solid #d9d0c8;border-radius:10px;background:#fff;color:#171412}
+[data-mvn-page="pro-creatine"] .mvn-inline-quantity{display:flex;align-items:center;gap:14px;color:#4e4742}
+[data-mvn-page="pro-creatine"] .mvn-inline-quantity button{width:38px;height:38px;border:1px solid #ded5ce;border-radius:50%;background:#faf8f5;font-size:19px}
+[data-mvn-page="pro-creatine"] .mvn-launch-primary{min-height:52px;padding:14px 18px;border:0;border-radius:11px;background:#171514;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}
+[data-mvn-page="pro-creatine"] .mvn-inline-whatsapp{color:#704a35;text-align:center;font-weight:750}
+[data-mvn-page="pro-creatine"] .button{margin-top:12px;border-radius:10px;background:#171514}
+[data-mvn-page="pro-creatine"] .button.alt{background:#fff;color:#171514;border-color:#c9b9ac}
+[data-mvn-page="pro-creatine"] .mvn-creatine-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 24px}
+[data-mvn-page="pro-creatine"] .mvn-creatine-facts div{min-height:86px;padding:15px 14px;border:1px solid #e4d8ce;border-radius:14px;background:#faf7f3}
+[data-mvn-page="pro-creatine"] .mvn-creatine-facts strong{display:block;font-size:20px;line-height:1.1;color:#211b17}
+[data-mvn-page="pro-creatine"] .mvn-creatine-facts span{display:block;margin-top:7px;color:#74685f;font-size:11px;line-height:1.3}
+[data-mvn-page="pro-creatine"] .mvn-pack-note{font-size:12px!important;color:#746b64!important}
+[data-mvn-page="pro-creatine"] footer{background:#121110;color:#e3dcd5;border-top:0;padding:34px 20px}
+[data-mvn-page="pro-creatine"] footer a{color:#e1b99a}
+[data-mvn-page="pro-creatine"] footer .fine{color:#bdb4ad}
+[data-mvn-page="pro-creatine"] :focus-visible{outline:3px solid #b9815e;outline-offset:3px}
+@media(max-width:760px){
+ [data-mvn-page="pro-creatine"] main{padding:20px 16px 48px}
+ [data-mvn-page="pro-creatine"] .grid{grid-template-columns:1fr;gap:24px}
+ [data-mvn-page="pro-creatine"] .media{min-height:320px;padding:20px;border-radius:18px}
+ [data-mvn-page="pro-creatine"] .media img{max-height:380px}
+ [data-mvn-page="pro-creatine"] h1{font-size:clamp(34px,10vw,48px)}
+ [data-mvn-page="pro-creatine"] .lead{font-size:16px}
+ [data-mvn-page="pro-creatine"] .mvn-creatine-facts{gap:8px}
+ [data-mvn-page="pro-creatine"] .mvn-creatine-facts div{padding:12px 10px}
+ [data-mvn-page="pro-creatine"] .mvn-creatine-facts strong{font-size:17px}
+ [data-mvn-page="pro-creatine"] nav{gap:10px}
+}
