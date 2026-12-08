@@ -40,7 +40,7 @@ const dot=el('button','mvn-campaign-dot');dot.type='button';dot.setAttribute('ar
  controls.append(previous,pages,next,counter,pause,status);root.append(viewport,controls);const initial=hero.querySelector('[data-server-rendered]');if(initial)initial.replaceWith(root);else hero.append(root);hero.dataset.carouselReady='true';hero.removeAttribute('aria-labelledby');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  let current=0,timer=null,paused=builderPreview||!config.autoplay||motion.matches,hover=false,focus=false,inView=true;
- const label=()=>{pause.textContent=paused?'▶ Play':'Ⅱ Pause';pause.setAttribute('aria-label',paused?'Play automatic banner slides':'Pause automatic banner slides');counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));};
+ const label=()=>{pause.textContent=paused?'Play slides':'Pause slides';pause.setAttribute('aria-label',paused?'Play automatic banner slides':'Pause automatic banner slides');counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));};
  function schedule(){clearTimeout(timer);timer=null;if(!paused&&!hover&&!focus&&inView&&!document.hidden)timer=setTimeout(()=>show(current+1,false),config.intervalMs);}
  function show(index,manual){
   current=(index+slides.length)%slides.length;
