@@ -739,6 +739,58 @@ function enhanceHomeBestSellers(){
  loadHomeReviews(reviewCards,create);
 }
 
+/* Globe-Tech purchase cards use the same verified catalogue, cart, and product-detail dialog as Unicorn. */
+function enhanceHomeGlobtechCollection(){
+ if(!isShowcaseHome)return;
+ const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+ for(const link of document.querySelectorAll('.mvn-globtech-product-row>a.mvn-globtech-product')){
+  const p=P.find(item=>item.id===link.dataset.homeProduct);
+  if(!p||link.parentElement.classList.contains('mvn-globtech-buy-card'))continue;
+  link.href='/shop.html?brand=globtech&product='+encodeURIComponent(p.id);
+  const shell=create('article','mvn-globtech-buy-card');
+  const controls=create('div','mvn-globtech-buy-controls');
+  const price=create('div','mvn-globtech-live-price');
+  const select=create('select','mvn-globtech-variant');
+  select.setAttribute('aria-label',p.name+' flavour and pack size');
+  p.variants.forEach((v,i)=>{const option=create('option','',v.catalogLabel||v.label);option.value=String(i);select.append(option);});
+  const facts=create('p','mvn-globtech-pack-facts');
+  const add=create('button','mvn-globtech-add','ADD TO CART');add.type='button';
+  const status=create('p','mvn-globtech-buy-status');status.setAttribute('role','status');
+  let originalIndex=Number(select.value)||0;
+  const firstAvailable=p.variants.findIndex(v=>v.stock>0);
+  if(p.variants[originalIndex]?.stock===0&&firstAvailable>=0){select.value=String(firstAvailable);originalIndex=firstAvailable;}
+  const update=()=>{
+   const i=Number(select.value),v=p.variants[i];
+   price.replaceChildren();
+   if(Number.isFinite(v?.price)&&v.price>0){
+    const row=create('div','mvn-globtech-price-row');row.append(create('strong','mvn-globtech-price',money(v.price)));
+    if(Number.isFinite(v.mrp)&&v.mrp>v.price){const discount=Math.floor((v.mrp-v.price)*100/v.mrp);row.append(create('del','mvn-globtech-mrp','MRP '+money(v.mrp)));if(discount>0)row.append(create('span','mvn-globtech-discount',discount+'% off'));}
+    price.append(row);
+   }else price.append(create('span','','Price confirmation required'));
+   facts.textContent=packFacts(p,i).replace(/^Pack label: /,'');facts.hidden=!facts.textContent;
+   add.disabled=!Number.isFinite(v?.price)||v.price<=0||!(v.stock>0);
+   add.textContent=v?.stock===0?'OUT OF STOCK':v?.stock>0?'ADD TO CART':'CHECK AVAILABILITY';
+  };
+  select.addEventListener('change',()=>{status.textContent='';update();});
+  add.addEventListener('click',async()=>{
+   const i=Number(select.value),variantId=retailVariantIds[p.id]?.[i],oldPrice=p.variants[i]?.price;
+   add.disabled=true;select.disabled=true;status.textContent='Checking current price…';
+   try{
+    await refreshRetailPrices();
+    const match=purchasedPack(variantId);
+    if(!match||!Number.isFinite(match.v.price)||match.v.price<=0||!(match.v.stock>0)){status.textContent='This pack is unavailable. Please choose another pack.';return;}
+    if(match.v.price!==oldPrice){status.textContent='Price updated. Please review the pack and add again.';return;}
+    const key=match.p.id+'|'+match.i;
+    if((cart[key]||0)>=Math.min(999,match.v.stock)){status.textContent='You already have the available quantity in your cart.';return;}
+    cart[key]=(cart[key]||0)+1;persist();status.textContent='Added to cart.';openBag();
+   }catch(error){status.textContent=error.message||'Could not verify the current price. Please try again.';}
+   finally{select.disabled=false;update();}
+  });
+  if(p.variants.length===1)select.hidden=true;
+  link.before(shell);shell.append(link,controls);controls.append(facts,price,select,add,status);update();
+ }
+}
+
 function loadHomeReviews(cards,create){
  const section=$('mvnHomeReviews'),grid=section?.querySelector('.mvn-home-review-grid');
  if(!grid||!cards.length)return;
@@ -776,6 +828,7 @@ function loadHomeReviews(cards,create){
 installCategoryShortcuts();compactShopFilters();render();drawCart();renderRecent();
 refreshRetailPrices().then(changed=>{
  enhanceHomeBestSellers();
+ enhanceHomeGlobtechCollection();
  if(finder){
   finderLive=true;
   finderBudget.disabled=false;
@@ -783,6 +836,8 @@ refreshRetailPrices().then(changed=>{
   $("finderStatus").textContent='';
  }
  if(changed||finder){render();drawCart();renderRecent()}
+ const directProduct=shopRouteParams?.get('product');
+ if(directProduct&&isFullShop)showDetail(directProduct);
 }).catch(error=>{
  if(finder)$("finderStatus").textContent='Live prices and stock are unavailable. You can still browse by supplement type, flavour and pack size.';
  if($("priceMessage"))$("priceMessage").textContent=error.message;
