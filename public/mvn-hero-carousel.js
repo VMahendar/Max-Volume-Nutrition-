@@ -15,9 +15,7 @@
   const title=el('h1','mvn-campaign-title');const potencyHeadline=/^your daily$/i.test(item.title.trim())&&/^protein\.$/i.test(item.highlight.trim());title.append(el('span','mvn-campaign-title-first',potencyHeadline?'Your daily':item.title.trim()),document.createTextNode(' '),el('em','',potencyHeadline?'protein.':item.highlight));copy.append(title,el('p','mvn-campaign-description',item.description));
   const cta=el('a','mvn-campaign-cta',item.button+' →');cta.href=item.href;
   const actions=el('div','mvn-campaign-actions');
-  const finder=el('a','mvn-campaign-finder','Find my supplement');
-  finder.href='#mvnGoalTitle';finder.dataset.mvnFinderHero='';
-  actions.append(cta,finder);copy.append(actions);
+  actions.append(cta);copy.append(actions);
   const stage=el('a','mvn-campaign-stage');stage.href=item.href;stage.setAttribute('aria-label','Explore '+item.name);
   if(isGlobtech)stage.append(el('span','mvn-campaign-country-badge','🇨🇦 CANADIAN BRAND'));const products=el('div','mvn-campaign-products');products.dataset.count=item.images.length;
   item.images.forEach((entry,index)=>{

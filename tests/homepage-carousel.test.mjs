@@ -24,8 +24,8 @@ test('first banner is discoverable without script, with escaped text and respons
  assert.match(result,/data-server-rendered="true"/);
  assert.match(result,/data-carousel-ready="true"/);
  assert.match(result,/Your daily<\/span> <em>protein\.<\/em>/,'Potency headline contains real whitespace and no separately positioned words');
- assert.match(result,/mvn-orange-whey-20261117-compact.webp 360w/);
- assert.match(result,/width="580" height="580"/);
+ assert.match(result,/<img src="\/assets\/mvn-hero-whey-cutout\.png"[^>]*width="1254" height="1254"/);
+ assert.match(result,/mvn-orange-creatine-20261117-compact\.webp 360w/);
  assert.match(result,/mvn-home-critical-20261118.css\?v=4/);
  assert.ok(!result.includes('<link rel="preload" as="image"'),'unused montage is not preloaded');
  assert.match(result,/<img class="mvn-owner-banner-img"[^>]*loading="lazy"/);

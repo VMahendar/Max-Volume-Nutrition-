@@ -674,7 +674,7 @@ if(['/', '/index.html'].includes(u.pathname)){
     essentials.eyebrow='CANADIAN BRAND · IMPORTED RANGE';
     essentials.title='CANADIAN';
     essentials.highlight='PERFORMANCE.';
-    essentials.description='Shop Globe-Tech creatine, Crea Pump, amino and Force 1 pre-workout. Confirm your order with MVN on WhatsApp.';
+    essentials.description='Imported creatine, amino and pre-workout.';
     essentials.button='SHOP GLOBE-TECH';
    }
    const globtechIndex=mediaCarousel.slides.indexOf(essentials);

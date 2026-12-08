@@ -217,12 +217,6 @@
     button.hidden = false;
     button.addEventListener('click', () => start(button));
   });
-  document.addEventListener('click', event => {
-    const heroLink = event.target.closest('[data-mvn-finder-hero]');
-    if (!heroLink || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    start(heroLink);
-  });
   back.addEventListener('click', () => {
     ++request;
     answers.pop();
