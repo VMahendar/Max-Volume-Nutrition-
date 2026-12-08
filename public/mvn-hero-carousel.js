@@ -26,7 +26,7 @@
    const img=el('img');if(photo.width){img.width=photo.width;img.height=photo.height;}if(photo.srcset){img.srcset=photo.srcset.replaceAll('assets/','/assets/');img.sizes='(max-width:760px) 44vw, 28vw';}img.src='/'+photo.src;img.alt=photo.alt;img.loading=i===0?'eager':'lazy';img.decoding='async';if(i===0&&index===0)img.fetchPriority='high';
    pack.append(img);products.append(pack);
   });
-  stage.append(products,el('span','mvn-campaign-photo-note',item.name.toUpperCase()));
+  stage.append(products,el('span','mvn-campaign-photo-note',item.name));
   slide.append(copy,stage);slide.hidden=i!==0;slide.inert=i!==0;slides.push(slide);viewport.append(slide);
  });
  const controls=el('div','mvn-campaign-controls');

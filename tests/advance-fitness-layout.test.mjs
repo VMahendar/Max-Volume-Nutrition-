@@ -26,11 +26,11 @@ test('supplement store screenshot reference drives the actual homepage structure
  assert.ok(html.indexOf('<section id="mvnEditorial"')<html.indexOf('class="mvn-home-stack"'),'hero before collection');
  const goals=html.indexOf('class="mvn-goal-section"');
  const bestSellers=html.indexOf('class="mvn-preview-best mvn-home-featured"');
- assert.ok(html.indexOf('<section id="mvnEditorial"')<goals&&goals<bestSellers,'hero, Shop by Goal, and Best Sellers appear in order');
+ assert.ok(html.indexOf('<section id="mvnEditorial"')<bestSellers&&bestSellers<goals,'featured products follow the hero, with the quiz below');
  assert.ok(bestSellers<html.indexOf('class="mvn-home-stack"'),'full catalogue follows Best Sellers');
  assert.match(html,/<dialog[^>]+id="mvnFinderDialog"/,'goal quiz has a homepage dialog');
- const goalSection=html.match(/<section class="mvn-goal-section"[\s\S]*?<\/section>/)?.[0]||'';
- for(const cat of ['whey','mass','creatine','pre']) assert.ok(goalSection.includes('/shop.html?cat='+cat+'"'),'goal tile links to '+cat);
+ assert.doesNotMatch(html,/mvn-goal-grid|mvn-editorial-benefits/,'the hero leads directly to the featured cards');
+ assert.equal((html.match(/data-mvn-finder-start/g)||[]).length,1,'one supplement quiz entry');
  assert.match(html,/id="mvnOpenCollection"/,'accessible collection trigger retained');
  assert.match(css,/mvn-editorial-layout\s*\{/,'split-screen campaign layout');
  assert.match(css,/mvn-editorial-promos\s*\{/,'right-side promos are styled');
