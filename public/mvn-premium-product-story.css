@@ -1,4 +1,4 @@
-/* MVN premium product stories and campaign hero. Product pack artwork stays original. */
+÷ºõ×4k¾õíÍøÕí½ëGümÏtwm»WÚóÍûë®tw]ZåŞ6í®ß÷¾÷Óç]\m·µñïZOZ/* MVN premium product stories and campaign hero. Product pack artwork stays original. */
 html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage.mvn-product-story-stage {
   min-height:390px!important; height:min(47vw,510px)!important; max-height:510px!important;
   padding:12px!important; overflow:hidden!important; border:1px solid #dededb!important;
@@ -63,6 +63,33 @@ html body.mvn-site-theme.retail-home.mvn-full-shop .collection-results .card {
 }
 html body.mvn-site-theme.retail-home.mvn-full-shop .collection-results .card .photo {
   background:#f7f7f5!important; border-color:#e7e7e4!important;
+}
+
+/* Keep the product purchase view neutral; no tan or brown borders. */
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-brand {
+  background:#f1f2f0!important; color:#303431!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-price {
+  border-color:#e3e5e2!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-price .discount-value {
+  color:#555b57!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-step b {
+  background:#f0f1ef!important; color:#303431!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-pack-choice {
+  border-color:#d8dad7!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-pack-choice[aria-pressed="true"] {
+  border:2px solid #414643!important; background:#f4f5f3!important;
+  box-shadow:0 0 0 2px #2023200c!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-checkout {
+  border:1px solid #565b57!important; color:#282c29!important;
+}
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-accordion {
+  border-color:#e4e5e3!important;
 }
 
 @media(max-width:760px) {
