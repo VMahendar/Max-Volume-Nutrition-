@@ -1,0 +1,19 @@
+.mvn-combo-teaser{width:min(94%,79rem);margin:2rem auto 2.5rem;padding:clamp(1rem,3vw,2rem);background:#151617;color:#f6f5f2;border:1px solid #3a3936;border-top:3px solid #bd8a67}
+.mvn-combo-teaser-heading{text-align:center;max-width:52rem;margin:0 auto 1.3rem}
+.mvn-combo-teaser-heading>span{color:#d7b49c;font:800 .72rem/1.4 Arial,sans-serif;letter-spacing:.12em}
+.mvn-combo-teaser-heading h2{margin:.45rem 0;color:#fff;font:900 clamp(1.8rem,4vw,3rem)/.95 Arial,sans-serif;letter-spacing:-.04em}
+.mvn-combo-teaser-heading h2 em{color:#e2b18f;font-style:normal}
+.mvn-combo-teaser-heading p{margin:.7rem auto 0;max-width:42rem;color:#d5d3cf;font:400 1rem/1.5 Arial,sans-serif}
+.mvn-combo-teaser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mvn-combo-teaser-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:.5rem;min-width:0;padding:1rem;border:1px solid #414141;border-radius:12px;background:linear-gradient(135deg,#222426,#171819)}
+.mvn-combo-teaser-copy{position:relative;z-index:1}
+.mvn-combo-gift-label{display:inline-block;padding:.4rem .55rem;background:#e7d1bf;color:#201b18;font:800 .65rem/1.2 Arial,sans-serif;letter-spacing:.05em}
+.mvn-combo-teaser-copy h3{margin:.75rem 0 .35rem;color:#fff;font:800 clamp(1.15rem,2vw,1.65rem)/1.05 Arial,sans-serif}
+.mvn-combo-teaser-copy p{margin:0 0 .75rem;color:#c8c6c2;font:400 .9rem/1.4 Arial,sans-serif}
+.mvn-combo-teaser-copy a{display:inline-block;color:#f1c5a5;font:700 .84rem/1.35 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.mvn-combo-teaser-visual{display:grid;grid-template-columns:.8fr 1.2fr;align-items:end;min-width:0;min-height:11rem}
+.mvn-combo-teaser-visual img{display:block;width:100%;height:100%;max-height:14rem;object-fit:contain}
+.mvn-combo-teaser-visual .mvn-combo-product{max-height:12rem}
+.mvn-combo-teaser-visual .mvn-combo-shakers{max-height:14rem}
+@media(max-width:760px){.mvn-combo-teaser-grid{grid-template-columns:1fr}.mvn-combo-teaser-card{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}}
+@media(max-width:420px){.mvn-combo-teaser{width:calc(100% - 1rem);padding:.9rem}.mvn-combo-teaser-card{padding:.7rem;gap:.35rem}.mvn-combo-teaser-visual{min-height:9rem}.mvn-combo-teaser-copy h3{font-size:1.1rem}.mvn-combo-teaser-copy p{font-size:.8rem}}
