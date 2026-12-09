@@ -795,7 +795,8 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   '<button type="button" class="mvn-photo-choice" data-mvn-photo="'+i+'" aria-label="View '+safe(photo.label||'pack photo')+'"><img src="'+safe(photo.src)+'" alt="" loading="lazy"></button>'
  ).join('');
  root.innerHTML=
-  window.mvnSafeHTML('<div class="mvn-detail-layout">'+
+  window.mvnSafeHTML('<div class="mvn-detail-assurance" aria-label="Ordering information"><span>Clear retail prices</span><span>Choose the exact pack</span><span>WhatsApp order confirmation</span></div>'+
+  '<div class="mvn-detail-layout">'+
    '<section class="mvn-detail-gallery" aria-label="Product photographs">'+
     '<div class="mvn-detail-stage detail-photo"></div>'+
     '<div class="mvn-detail-thumbnails" aria-label="Available pack photos">'+photoButtons+'</div>'+
