@@ -212,7 +212,14 @@ const packLabelFacts=Object.freeze({
  'whey-coffee':'24 g protein · 5.5 g BCAAs · 70 servings per pack',
  'mass-3kg':'30 servings per pack',
  'mass-5kg':'50 servings per pack',
- 'musclevite-pack':'60 tablets per bottle'
+ 'creatine-blueberry':'3 g per scoop · 83 servings · 250 g',
+ 'creatine-cranberry':'3 g per scoop · 83 servings · 250 g',
+ 'musclevite-pack':'60 tablets per bottle',
+ 'globtech-creatine-unflavored':'80 servings · 400 g · Unflavoured',
+ 'globtech-crea-pump-pineapple':'30 servings · 300 g · Pineapple Charge',
+ 'globtech-amino-guava':'30 servings · 300 g · Tropical Guava',
+ 'globtech-force-pineapple':'40/20 servings · 400 g · Pineapple Voltage',
+ 'globtech-force-berry':'40/20 servings · 400 g · Red Fusion Berry'
 });
 const seoProductDetailUrls=Object.freeze({whey:'potency-whey.html',mass:'nitro-mass.html',pre:'sturdy-pre-workout.html',creatine:'pro-creatine.html',vitamins:'musclevite-multivitamin.html'});
 function packFacts(p,index){const fact=packLabelFacts[retailVariantIds[p.id]?.[Number(index)]];return fact?"Pack label: "+fact:"";}
@@ -794,22 +801,28 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  let current=initialIndex,quantity=1,photoIndex=0;
  const productPhotos=index=>{
   const variant=p.variants[index],primary=coverImage(p,index);
-  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product view'}:photo).filter(photo=>photo?.src).map(photo=>photo.src==='assets/sturdy-watermelon-back.webp'?{...photo,src:'assets/sturdy-watermelon-back-studio.svg',label:'Back label — authentic photo'}:photo);
+  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product view'}:photo).filter(photo=>photo?.src);
   if(primary&&!images.some(photo=>photo.src===primary))images.unshift({src:primary,label:'Front'});
   return images;
  };
+ const storyProfile={
+  whey:{eyebrow:'WHEY PROTEIN',title:'Protein, at a glance',copy:'Selected flavour and pack details, with the label facts shown for this pack.'},
+  mass:{eyebrow:'MASS GAINER',title:'Choose the right pack',copy:'Compare the selected pack size and serving count before adding it to your order.'},
+  pre:{eyebrow:'PRE-WORKOUT',title:'For your training routine',copy:'See the selected flavour and original pack label. Check the printed directions before use.'},
+  creatine:{eyebrow:'CREATINE',title:'Product and pack facts',copy:'Selected creatine pack details and verified label information.'},
+  vitamins:{eyebrow:'MULTIVITAMIN',title:'Bottle and label details',copy:'View the original bottle, supplement facts and directions.'},
+  amino:{eyebrow:'AMINO SUPPLEMENT',title:'Formula and flavour',copy:'Selected Globe-Tech flavour, pack size and label information.'}
+ }[p.cat]||{eyebrow:'PRODUCT DETAILS',title:'Know this pack',copy:'Selected product details and original pack information.'};
  const optionButtons=options.map(({v,i})=>
   '<button type="button" class="mvn-pack-choice" data-mvn-pack="'+i+'" aria-pressed="'+(i===initialIndex)+'"><span>'+safe(v.label)+'</span><strong>'+money(v.price)+'</strong></button>'
  ).join('');
- const photoButtons=productPhotos(initialIndex).map((photo,i)=>
-  '<button type="button" class="mvn-photo-choice" data-mvn-photo="'+i+'" aria-label="View '+safe(photo.label||'pack photo')+'"><img src="'+safe(photo.src)+'" alt="" loading="lazy"></button>'
- ).join('');
+ const photoButtons='';
  root.innerHTML=
   window.mvnSafeHTML('<div class="mvn-detail-layout">'+
    '<section class="mvn-detail-gallery" aria-label="Product photographs">'+
-    '<div class="mvn-detail-stage detail-photo"></div>'+
+    '<div class="mvn-detail-stage mvn-product-story-stage" aria-live="polite"></div>'+
     '<div class="mvn-detail-thumbnails" aria-label="Available pack photos">'+photoButtons+'</div>'+
-    '<p class="mvn-detail-gallery-note">Photos display the selected pack only. Ask our team for current front and back label images.</p>'+
+    '<p class="mvn-detail-gallery-note">Explore four product views: pack, product profile, pack facts and label guidance.</p>'+
    '</section>'+
    '<section class="mvn-detail-content">'+
     '<span class="mvn-detail-brand">'+safe(p.brand||'Unicorn Pro Series')+'</span>'+
@@ -833,17 +846,30 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  const photoHost=root.querySelector('.mvn-detail-thumbnails');
  const update=()=>{
   const variant=p.variants[current],photos=productPhotos(current);
-  photoIndex=Math.min(photoIndex,Math.max(0,photos.length-1));
-  swapPhoto(stage,photos[photoIndex]?.src||coverImage(p,current),p.name+' — '+variant.label);
+  const primary=photos.find(photo=>/front|official/i.test(photo.label||''))||photos[0]||{src:coverImage(p,current),label:'Selected pack'};
+  const labelPhoto=photos.find(photo=>/fact|back|direction|label/i.test(photo.label||''));
+  const variantId=retailVariantIds[p.id]?.[current];
+  const rawFacts=packLabelFacts[variantId]||'';
+  const factItems=rawFacts.split('·').map(value=>value.trim()).filter(Boolean);
+  const chosenImage=primary?.src||'';
+  const packLabelImage=labelPhoto?.src||chosenImage;
+  const slides=[
+   {key:'pack',tag:'01 · OFFICIAL PACK',title:p.name,copy:variant.catalogLabel||variant.label,image:chosenImage,imageAlt:p.name+' '+variant.label+' product pack',facts:[]},
+   {key:'profile',tag:'02 · PRODUCT PROFILE',title:storyProfile.title,copy:p.desc||storyProfile.copy,image:chosenImage,imageAlt:p.name+' selected pack',facts:factItems.slice(0,2)},
+   {key:'facts',tag:'03 · SELECTED PACK',title:'Pack size, flavour & servings',copy:variant.catalogLabel||variant.label,image:packLabelImage,imageAlt:labelPhoto?.alt||p.name+' pack label',facts:factItems.length?factItems:['Pack details shown on the selected variant']},
+   {key:'label',tag:'04 · LABEL & DIRECTIONS',title:labelPhoto?'Original product label':'Check the product label',copy:labelPhoto?'View the supplied original label photo for product information.':'Ingredients, serving directions, allergens and precautions are printed on the current pack.',image:packLabelImage,imageAlt:labelPhoto?.alt||p.name+' original pack',facts:[]}
+  ];
+  photoIndex=Math.min(photoIndex,slides.length-1);
+  stage.innerHTML=window.mvnSafeHTML('<article class="mvn-product-story-card mvn-story-'+slides[photoIndex].key+'"><div class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slides[photoIndex].tag)+'</span><h3>'+safe(slides[photoIndex].title)+'</h3><p>'+safe(slides[photoIndex].copy)+'</p>'+(slides[photoIndex].facts.length?'<ul>'+slides[photoIndex].facts.map(fact=>'<li>'+safe(fact)+'</li>').join('')+'</ul>':'')+'</div><div class="mvn-product-story-visual">'+(slides[photoIndex].image?'<img src="'+safe(slides[photoIndex].image)+'" alt="'+safe(slides[photoIndex].imageAlt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(p.name)+'</div>')+'</div></article>');
   root.querySelector('#detail-price').innerHTML=window.mvnSafeHTML(priceMarkup(variant));
   const facts=root.querySelector('#detail-pack-facts');
   facts.textContent=packFacts(p,current);facts.hidden=!facts.textContent;
   root.querySelector('#mvn-detail-quantity').textContent=quantity;
   root.querySelector('#detail-add').textContent='ADD TO CART · '+money(variant.price*quantity);
   packButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.mvnPack)===current)));
-  photoHost.hidden=photos.length<2;
-  photoHost.innerHTML=window.mvnSafeHTML(photos.map((photo,i)=>
-   '<button type="button" class="mvn-photo-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View '+safe(photo.label||'product image')+'"><img src="'+safe(photo.src)+'" alt="" loading="lazy"></button>'
+  photoHost.hidden=false;
+  photoHost.innerHTML=window.mvnSafeHTML(slides.map((slide,i)=>
+   '<button type="button" class="mvn-story-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View '+safe(slide.tag.replace(/^\d+\s*·\s*/,''))+': '+safe(slide.title)+'"><b>0'+(i+1)+'</b><span>'+safe(slide.tag.replace(/^\d+\s*·\s*/,''))+'</span></button>'
   ).join(''));
   photoHost.querySelectorAll('[data-mvn-photo]').forEach(button=>button.onclick=()=>{photoIndex=Number(button.dataset.mvnPhoto);update()});
  };
