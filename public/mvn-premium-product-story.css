@@ -91,6 +91,11 @@ html body.mvn-site-theme.retail-home #productDialog .mvn-detail-checkout {
 html body.mvn-site-theme.retail-home #productDialog .mvn-detail-accordion {
   border-color:#e4e5e3!important;
 }
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage .mvn-product-story-visual img {
+  width:100%!important; height:100%!important; max-width:100%!important; max-height:100%!important;
+  padding:0!important; object-fit:contain!important; object-position:center!important;
+  filter:none!important; transform:none!important;
+}
 
 @media(max-width:760px) {
   html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage.mvn-product-story-stage { height:min(112vw,570px)!important; min-height:350px!important; max-height:570px!important; padding:8px!important; }
