@@ -801,44 +801,50 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  let current=initialIndex,quantity=1,photoIndex=0;
  const productPhotos=index=>{
   const variant=p.variants[index],primary=coverImage(p,index);
-  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product photo'}:photo).filter(photo=>photo?.src);
+  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Original product photo'}:photo).filter(photo=>photo?.src);
   if(primary&&!images.some(photo=>photo.src===primary))images.unshift({src:primary,label:'Original front pack'});
+  if(p.id==='catalog-globtech-crea-pump'){
+   const userPhoto={src:'assets/globtech-crea-pump-user-photo.jpg',label:'User supplied Crea Pump photo',alt:'User supplied photo of the Globe-Tech Crea Pump Pineapple Charge 300 g with Globe-Tech tumbler'};
+   if(!images.some(photo=>photo.src===userPhoto.src))images.push(userPhoto);
+  }
   const seen=new Set();
   return images.filter(photo=>{if(seen.has(photo.src))return false;seen.add(photo.src);return true}).slice(0,4);
  };
  const photoCopy=(photo,variant)=>{
   const label=String(photo.label||'').toLowerCase();
-  if(/fact|supplement|nutrition/.test(label))return 'Original nutrition-facts photo. Check the printed amounts and serving details.';
-  if(/back|direction|label/.test(label))return 'Original back-of-pack photo. Check the ingredients, directions and precautions on the label.';
+  if(/user supplied/.test(label))return 'Your supplied photo of this Crea Pump pack with the Globe-Tech tumbler.';
+  if(/fact|supplement|nutrition/.test(label))return 'Original label photo. Check the printed ingredient and serving details.';
+  if(/back|direction|label/.test(label))return 'Original back-of-pack photo. Check the ingredients and directions printed on this pack.';
   if(/front|official|pack/.test(label))return 'Selected pack: '+(variant.catalogLabel||variant.label)+'.';
-  return (variant.catalogLabel||variant.label)+'. Original product photo.';
+  return 'Original photo of the selected '+(variant.catalogLabel||variant.label)+'.';
  };
  const optionButtons=options.map(({v,i})=>'<button type="button" class="mvn-pack-choice" data-mvn-pack="'+i+'" aria-pressed="'+(i===initialIndex)+'"><span>'+safe(v.label)+'</span><strong>'+money(v.price)+'</strong></button>').join('');
  root.innerHTML=window.mvnSafeHTML('<div class="mvn-detail-layout"><section class="mvn-detail-gallery" aria-label="Product photographs"><div class="mvn-detail-stage mvn-product-story-stage" aria-live="polite"></div><div class="mvn-detail-thumbnails" aria-label="Original product photos"></div><p class="mvn-detail-gallery-note"></p></section><section class="mvn-detail-content"><span class="mvn-detail-brand">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p class="mvn-detail-description">'+safe(p.desc)+'</p><div class="mvn-detail-price price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><p class="pack-label-facts" id="detail-pack-facts"'+(packFacts(p,initialIndex)?'':' hidden')+'>'+safe(packFacts(p,initialIndex))+'</p><div class="mvn-detail-step"><b>01</b><span>SELECT FLAVOUR / PACK SIZE</span></div><div class="mvn-pack-choices" aria-label="Choose the exact product pack">'+optionButtons+'</div><div class="mvn-detail-step"><b>02</b><span>QUANTITY</span></div><div class="mvn-quantity-row"><div class="mvn-quantity" aria-label="Quantity"><button type="button" data-mvn-qty="-1" aria-label="Decrease quantity">−</button><output id="mvn-detail-quantity" aria-live="polite">1</output><button type="button" data-mvn-qty="1" aria-label="Increase quantity">+</button></div><span>Stock confirmed with our team before fulfilment</span></div><button type="button" class="mvn-detail-cart" id="detail-add">ADD TO CART · '+money(p.variants[initialIndex].price)+'</button><button type="button" class="mvn-detail-checkout" id="detail-buy">REVIEW ORDER DETAILS</button><p class="mvn-detail-order-note">Review your cart and send your order request on WhatsApp. Our team will confirm available payment options.</p><details class="mvn-detail-accordion"><summary>About this product</summary><p>'+safe(p.desc)+'</p></details><details class="mvn-detail-accordion"><summary>Pack labels and availability</summary><p>Our team confirms the selected flavour, size and current stock before accepting your order. Request the current product label if needed.</p></details></section></div>');
  const stage=root.querySelector('.mvn-detail-stage'),packButtons=[...root.querySelectorAll('[data-mvn-pack]')],photoHost=root.querySelector('.mvn-detail-thumbnails'),note=root.querySelector('.mvn-detail-gallery-note');
  const update=()=>{
   const variant=p.variants[current],photos=productPhotos(current);
-  const slides=photos.map(photo=>({tag:String(photo.label||'Original product photo').toUpperCase(),title:photo.label||'Original product photo',copy:photoCopy(photo,variant),image:photo.src,alt:photo.alt||p.name+' '+variant.label+' '+(photo.label||'original product photo')}));
-  if(!slides.length)slides.push({tag:'VERIFIED PACK PHOTO',title:'Product photo unavailable',copy:'A verified photo of this exact pack is not on file yet.',image:'',alt:p.name+' '+variant.label+' product photo unavailable'});
+  const slides=photos.map(photo=>({tag:String(photo.label||'Original product photo'),title:photo.label||'Original product photo',copy:photoCopy(photo,variant),image:photo.src,alt:photo.alt||p.name+' '+variant.label+' '+(photo.label||'original product photo')}));
+  if(!slides.length)slides.push({tag:'PACK PHOTO',title:'Photo not available',copy:'A verified photo of this exact pack is not on file yet.',image:'',alt:p.name+' '+variant.label+' product photo unavailable'});
   photoIndex=Math.min(photoIndex,slides.length-1);
   const slide=slides[photoIndex],facts=packFacts(p,current);
-  stage.innerHTML=window.mvnSafeHTML('<article class="mvn-product-story-card"><div class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slide.tag)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(slide.copy)+'</p>'+'</div><div class="mvn-product-story-visual">'+(slide.image?'<img src="'+safe(slide.image)+'" alt="'+safe(slide.alt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(slide.copy)+'</div>')+'</div></article>');
+  stage.innerHTML=window.mvnSafeHTML('<figure class="mvn-product-story-card"><div class="mvn-product-story-visual">'+(slide.image?'<img src="'+safe(slide.image)+'" alt="'+safe(slide.alt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(slide.copy)+'</div>')+'</div><figcaption class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slide.tag)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(slide.copy)+'</p></figcaption></figure>');
   root.querySelector('#detail-price').innerHTML=window.mvnSafeHTML(priceMarkup(variant));
   const factsNode=root.querySelector('#detail-pack-facts');factsNode.textContent=facts;factsNode.hidden=!facts;
   root.querySelector('#mvn-detail-quantity').textContent=quantity;root.querySelector('#detail-add').textContent='ADD TO CART · '+money(variant.price*quantity);
   packButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.mvnPack)===current)));
   photoHost.hidden=slides.length<2;
-  photoHost.innerHTML=window.mvnSafeHTML(slides.map((item,i)=>'<button type="button" class="mvn-story-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View photo '+(i+1)+': '+safe(item.title)+'"><b>0'+(i+1)+'</b><span>'+safe(item.title)+'</span></button>').join(''));
-  note.textContent=photos.length?photos.length+' distinct original photo'+(photos.length===1?'':'s')+' for this pack.':'A verified photo of this exact pack is not on file yet.';
+  photoHost.innerHTML=window.mvnSafeHTML(slides.map((item,i)=>'<button type="button" class="mvn-story-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View photo '+(i+1)+': '+safe(item.title)+'"><img src="'+safe(item.image)+'" alt="" loading="lazy"><span>'+safe(item.title)+'</span></button>').join(''));
+  note.textContent=photos.length?photos.length+' supplied photo'+(photos.length===1?'':'s')+' for this exact pack.':'A verified photo of this exact pack is not on file yet.';
   photoHost.querySelectorAll('[data-mvn-photo]').forEach(button=>button.onclick=()=>{photoIndex=Number(button.dataset.mvnPhoto);update()});
  };
  packButtons.forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.mvnPack);photoIndex=0;update()}));
  root.querySelectorAll('[data-mvn-qty]').forEach(button=>button.addEventListener('click',()=>{quantity=Math.max(1,Math.min(99,quantity+Number(button.dataset.mvnQty)));update()}));
  const addToOrder=review=>{const key=p.id+'|'+current;cart[key]=Math.min(999,(cart[key]||0)+quantity);persist();dlg.close();openBag();if(review)$('#customerName')?.focus()};
- root.querySelector('#detail-add').onclick=()=>addToOrder(false);root.querySelector('#detail-buy').onclick=()=>addToOrder(true);
- update();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+ root.querySelector('#detail-add').onclick=()=>addToOrder(false);
+ root.querySelector('#detail-buy').onclick=()=>addToOrder(true);
+ update();
+ if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
 }
-
 function showDetail(id,chosenIndex){
  const p=P.find(x=>x.id===id);if(!p)return;
  recent=[id,...recent.filter(value=>value!==id)].slice(0,4);try{localStorage.setItem("mvn-recent-v1",JSON.stringify(recent))}catch{}renderRecent();
