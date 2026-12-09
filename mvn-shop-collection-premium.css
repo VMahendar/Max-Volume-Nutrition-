@@ -326,6 +326,12 @@ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page
   max-width: none !important;
   margin: 0 !important;
 }
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop.mvn-compact-filters-ready .shopping-layout {
+  display: block !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+}
 html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-filters {
   display: none !important;
 }
@@ -350,6 +356,16 @@ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page
   box-shadow: none !important;
   padding: 0 0 14px !important;
   margin: 0 !important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop > .productbar > * {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop.mvn-compact-filters-ready .collection-results {
+  width: 100% !important;
+  max-width: none !important;
+  grid-column: 1 / -1 !important;
 }
 
 @media (max-width: 1100px) {
