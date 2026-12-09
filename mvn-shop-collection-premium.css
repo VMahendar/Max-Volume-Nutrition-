@@ -318,8 +318,42 @@ body.retail-home.mvn-full-shop .collection-results .card .add:hover {
 /* The mixed catalogue above includes every Globe-Tech pack; remove the older repeated pack strip. */
 body.retail-home.mvn-full-shop .gt-banner { display: none !important; }
 
+/* Clear the legacy left filter rail so the product collection owns the full row. */
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .shopping-layout {
+  display: block !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-filters {
+  display: none !important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results .grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop > .productbar {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 14px !important;
+  margin: 0 !important;
+}
+
 @media (max-width: 1100px) {
-  body.retail-home.mvn-full-shop .collection-results .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   body.retail-home.mvn-full-shop .mvn-shop-brand-story { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 }
 @media (max-width: 760px) {
@@ -333,7 +367,7 @@ body.retail-home.mvn-full-shop .gt-banner { display: none !important; }
   body.retail-home.mvn-full-shop .mvn-shop-story-copy { padding: 18px; }
   body.retail-home.mvn-full-shop .mvn-shop-story-copy h2 { font-size: clamp(22px, 5.8vw, 30px); }
   body.retail-home.mvn-full-shop .productbar { align-items: flex-start !important; }
-  body.retail-home.mvn-full-shop .collection-results .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
   body.retail-home.mvn-full-shop .collection-results .card .photo { aspect-ratio: .98 / 1 !important; padding: 10px !important; }
   body.retail-home.mvn-full-shop .collection-results .card .info { padding: 11px !important; }
   body.retail-home.mvn-full-shop .collection-results .card .info > p { min-height: 34px; font-size: 11px !important; }
