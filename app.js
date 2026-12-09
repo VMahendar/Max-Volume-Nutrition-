@@ -827,6 +827,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   if(!slides.length)slides.push({tag:'PACK PHOTO',title:'Photo not available',copy:'A verified photo of this exact pack is not on file yet.',image:'',alt:p.name+' '+variant.label+' product photo unavailable'});
   photoIndex=Math.min(photoIndex,slides.length-1);
   const slide=slides[photoIndex],facts=packFacts(p,current);
+  stage.classList.toggle('mvn-detail-stage--lifestyle-photo',/user supplied/i.test(slide.tag));
   stage.innerHTML=window.mvnSafeHTML('<figure class="mvn-product-story-card"><div class="mvn-product-story-visual">'+(slide.image?'<img src="'+safe(slide.image)+'" alt="'+safe(slide.alt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(slide.copy)+'</div>')+'</div><figcaption class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slide.tag)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(slide.copy)+'</p></figcaption></figure>');
   root.querySelector('#detail-price').innerHTML=window.mvnSafeHTML(priceMarkup(variant));
   const factsNode=root.querySelector('#detail-pack-facts');factsNode.textContent=facts;factsNode.hidden=!facts;
