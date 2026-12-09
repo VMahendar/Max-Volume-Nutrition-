@@ -820,8 +820,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   ],
   'catalog-globtech-creatine':[
    {src:'assets/globtech-creatine-performance-campaign.jpg',label:'Performance campaign',title:'Pure power, perfected',copy:'Your supplied Globe-Tech creatine performance campaign.'},
-   {src:'assets/globtech-creatine-facts.jpg',label:'Product information',title:'Creatine product details',copy:'Your supplied Globe-Tech creatine facts visual.'},
-   {src:'assets/globtech-creatine-milk-comparison.jpg',label:'Serving comparison',title:'Creatine and serving visual',copy:'Your supplied creatine serving comparison visual.'}
+   {src:'assets/globtech-creatine-campaign.jpg',label:'Product campaign',title:'Creatine Monohydrate',copy:'Supplied product campaign image. See the brochure nutrition section for the serving size.'}
   ],
   'catalog-globtech-crea-pump':[
    {src:'assets/globtech-crea-pump-user-photo.jpg',label:'Real product photo',title:'Crea Pump with cup',copy:'Your supplied real-world Crea Pump photo with the Globe-Tech cup.'},
@@ -836,12 +835,11 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  };
  const galleryExtras=index=>{
   if(p.id==='catalog-globtech-force-1')return index===0?[
-   {src:'assets/globtech-force1-pineapple-poster.jpg',label:'Pineapple Voltage campaign',title:'Pineapple Voltage',copy:'The supplied pineapple-flavour campaign visual.'},
-   {src:'assets/globtech-force1-pineapple-features.jpg',label:'Pineapple Voltage details',title:'Force 1 product information',copy:'The supplied Force 1 product-information visual.'},
    {src:'assets/globtech-force1-pineapple-performance.jpg',label:'Performance campaign',title:'Force 1 Pineapple Voltage',copy:'Your supplied Force 1 performance campaign visual.'}
   ]:[
    {src:'assets/globtech-force1-berry-campaign.jpg',label:'Red Fusion Berry campaign',title:'Red Fusion Berry',copy:'The supplied berry-flavour campaign visual.'},
-   {src:'assets/globtech-force1-berry-features.jpg',label:'Red Fusion Berry details',title:'Force 1 product information',copy:'The supplied Force 1 product-information visual.'},
+   {src:'assets/globtech-force1-pineapple-features.jpg',label:'Red Fusion Berry nutrition information',title:'Original berry brochure nutrition panel',copy:'Original supplied Red Fusion Berry nutrition panel. This file contains the berry pack, not pineapple.'},
+   {src:'assets/globtech-force1-berry-features.jpg',label:'Red Fusion Berry details',title:'Force 1 product information',copy:'The supplied berry product-information visual.'},
    {src:'assets/globtech-force1-with-shaker.jpg',label:'Real product photo',title:'Force 1 with shaker',copy:'Your supplied photo of the Red Fusion Berry tub with the Globe-Tech shaker.'}
   ];
   return galleryVisuals[p.id]||galleryVisuals[p.cat]||[];
