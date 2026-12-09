@@ -86,3 +86,21 @@ html body.mvn-site-theme.retail-home.mvn-full-shop .collection-results .card .ph
 /* Fill the bordered photo area more without altering or cropping the pack artwork. */
 .mvn-product-story-visual img { transform:scale(1.35)!important; }
 @media(max-width:760px) { .mvn-product-story-visual img { transform:scale(1.25)!important; } }
+
+
+/* Keep the supplied portrait lifestyle photo compact on phone product views. */
+@media(max-width:760px) {
+  html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage.mvn-product-story-stage.mvn-detail-stage--lifestyle-photo {
+    height:min(78vw,340px)!important; min-height:280px!important; max-height:340px!important;
+    padding:6px!important;
+  }
+  html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage--lifestyle-photo .mvn-product-story-visual {
+    min-height:0!important; padding:5px!important;
+  }
+  html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage--lifestyle-photo .mvn-product-story-visual img {
+    transform:none!important; object-fit:contain!important;
+  }
+  html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage--lifestyle-photo .mvn-product-story-copy {
+    padding:8px 10px 9px!important;
+  }
+}
