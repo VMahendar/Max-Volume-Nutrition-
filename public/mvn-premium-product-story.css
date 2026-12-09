@@ -140,3 +140,11 @@ html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage.mvn-produc
     border-radius:10px;
   }
 }
+
+/* Keep the pack dominant while the caption stays campaign-short. */
+.mvn-product-story-card { grid-template-columns:minmax(0,.72fr) minmax(180px,1.28fr); }
+.mvn-product-story-visual img { transform:scale(1.18)!important; }
+@media(max-width:760px) {
+  .mvn-product-story-card { grid-template-columns:minmax(0,.72fr) minmax(105px,1.28fr); }
+  .mvn-product-story-visual img { transform:scale(1.12)!important; }
+}
