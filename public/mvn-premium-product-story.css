@@ -1,0 +1,70 @@
+/* MVN premium product stories and campaign hero. Product pack artwork stays original. */
+html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage.mvn-product-story-stage {
+  min-height:390px!important; height:min(47vw,510px)!important; max-height:510px!important;
+  padding:0!important; overflow:hidden!important; border:1px solid #523b30!important;
+  border-radius:16px!important; background:#151311!important; display:block!important;
+}
+.mvn-product-story-card {
+  width:100%; height:100%; min-height:inherit; box-sizing:border-box;
+  display:grid; grid-template-columns:minmax(0,1.03fr) minmax(130px,.97fr);
+  align-items:center; overflow:hidden; position:relative;
+  padding:clamp(16px,2vw,28px); color:#f8f4ef;
+  background:radial-gradient(ellipse at 78% 52%,#35251e 0%,#1d1916 43%,#111111 100%);
+}
+.mvn-product-story-card::after {
+  content:""; position:absolute; inset:auto -8% -55% 45%; height:70%; pointer-events:none;
+  background:radial-gradient(ellipse,#a86e4a25 0%,transparent 68%);
+}
+.mvn-product-story-copy { min-width:0; position:relative; z-index:1; align-self:center; }
+.mvn-product-story-tag { display:block; margin:0 0 15px; color:#d7a07f; font-size:10px; line-height:1.4; font-weight:850; letter-spacing:.13em; }
+.mvn-product-story-copy h3 { margin:0 0 12px!important; color:#fff!important; font:850 clamp(23px,3vw,38px)/.99 Arial,Helvetica,sans-serif!important; letter-spacing:-.045em!important; }
+.mvn-product-story-copy p { max-width:33ch; margin:0!important; color:#d5d0ca!important; font-size:clamp(11px,1.1vw,14px)!important; line-height:1.55!important; }
+.mvn-product-story-copy ul { list-style:none; margin:14px 0 0!important; padding:0!important; display:grid; gap:7px; }
+.mvn-product-story-copy li { padding:6px 0 6px 11px; border-left:2px solid #c99573; color:#f4ece4; font-size:11px; line-height:1.35; font-weight:750; }
+.mvn-product-story-visual { position:relative; z-index:1; width:100%; height:100%; min-width:0; display:grid; place-items:center; }
+.mvn-product-story-visual img { display:block!important; width:100%!important; height:100%!important; max-width:100%!important; max-height:100%!important; object-fit:contain!important; object-position:center!important; padding:4px!important; background:transparent!important; filter:drop-shadow(0 16px 20px #0008)!important; }
+.mvn-story-facts .mvn-product-story-visual img,.mvn-story-label .mvn-product-story-visual img { filter:none!important; }
+.mvn-story-no-image { color:#fff; font-weight:800; text-align:center; }
+.mvn-detail-thumbnails { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px!important; margin:12px 0 2px!important; overflow:visible!important; }
+.mvn-detail-thumbnails .mvn-story-choice {
+  min-width:0; min-height:56px; padding:8px 9px!important; display:flex!important; align-items:center; gap:7px;
+  border:1px solid #ddd4ca!important; border-radius:9px!important; background:#fff!important;
+  color:#28231f!important; text-align:left; cursor:pointer;
+}
+.mvn-detail-thumbnails .mvn-story-choice[aria-current="true"] { border:2px solid #a8714a!important; background:#f5ede4!important; box-shadow:0 0 0 2px #b6865320; }
+.mvn-story-choice b { flex:none; color:#a8714a; font-size:10px; letter-spacing:.04em; }
+.mvn-story-choice span { min-width:0; color:#39312a; font-size:9px; line-height:1.2; font-weight:850; letter-spacing:.03em; }
+html body.mvn-site-theme.retail-home .mvn-detail-gallery-note { margin:9px 0 0!important; padding:0!important; color:#766e67!important; font-size:10px!important; }
+
+/* Dark campaign framing follows the premium product-led reference while retaining MVN colours. */
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-carousel {
+  border:1px solid #4c3b31!important; border-radius:18px!important; background:#111!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide:not([hidden]) {
+  background:radial-gradient(ellipse at 74% 52%,#35251e 0%,#1d1916 43%,#111 100%)!important;
+  border:1px solid #4b382d!important; border-radius:15px!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-title { color:#fff!important; }
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-title em { color:#d7a07f!important; }
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-stage {
+  background:transparent!important; border:1px solid #ffffff18!important; border-radius:14px!important;
+  box-shadow:0 18px 48px #0004!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-stage .mvn-campaign-pack img,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-stage .mvn-desktop-selected-pack { background:transparent!important; }
+
+@media(max-width:760px) {
+  html body.mvn-site-theme.retail-home #productDialog .mvn-detail-stage.mvn-product-story-stage { height:min(76vw,360px)!important; min-height:250px!important; max-height:360px!important; }
+  .mvn-product-story-card { grid-template-columns:minmax(0,1fr) minmax(108px,.8fr); padding:14px; }
+  .mvn-product-story-tag { margin-bottom:10px; font-size:9px; }
+  .mvn-product-story-copy h3 { font-size:clamp(20px,5.4vw,28px)!important; margin-bottom:8px!important; }
+  .mvn-product-story-copy p { font-size:11px!important; line-height:1.42!important; }
+  .mvn-product-story-copy ul { gap:5px; margin-top:9px!important; }
+  .mvn-product-story-copy li { padding:5px 0 5px 8px; font-size:9px; }
+  .mvn-detail-thumbnails { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px!important; }
+  .mvn-detail-thumbnails .mvn-story-choice { min-height:43px; padding:6px 8px!important; }
+  .mvn-story-choice span { font-size:9px; }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-carousel { padding:10px!important; }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide:not([hidden]) { border-radius:13px!important; }
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-stage { background:transparent!important; border-color:#ffffff16!important; }
+}
