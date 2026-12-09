@@ -82,3 +82,7 @@ html body.mvn-site-theme.retail-home.mvn-full-shop .collection-results .card .ph
   html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide:not([hidden]) { border-radius:10px!important; }
   html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-stage { background:#f7f7f5!important; border-color:#e2e2df!important; }
 }
+
+/* Fill the bordered photo area more without altering or cropping the pack artwork. */
+.mvn-product-story-visual img { transform:scale(1.35)!important; }
+@media(max-width:760px) { .mvn-product-story-visual img { transform:scale(1.25)!important; } }
