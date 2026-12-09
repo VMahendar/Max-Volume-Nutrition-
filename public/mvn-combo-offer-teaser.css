@@ -11,9 +11,10 @@
 .mvn-combo-teaser-copy h3{margin:.75rem 0 .35rem;color:#fff;font:800 clamp(1.15rem,2vw,1.65rem)/1.05 Arial,sans-serif}
 .mvn-combo-teaser-copy p{margin:0 0 .75rem;color:#c8c6c2;font:400 .9rem/1.4 Arial,sans-serif}
 .mvn-combo-teaser-copy a{display:inline-block;color:#f1c5a5;font:700 .84rem/1.35 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
-.mvn-combo-teaser-visual{display:grid;grid-template-columns:.8fr 1.2fr;align-items:end;min-width:0;min-height:11rem}
-.mvn-combo-teaser-visual img{display:block;width:100%;height:100%;max-height:14rem;object-fit:contain}
-.mvn-combo-teaser-visual .mvn-combo-product{max-height:12rem}
-.mvn-combo-teaser-visual .mvn-combo-shakers{max-height:14rem}
+.mvn-combo-teaser-visual{display:grid;grid-template-columns:1.2fr .8fr .85fr;align-items:end;gap:.2rem;min-width:0;min-height:11rem;background:transparent;border:0;box-shadow:none}
+.mvn-combo-teaser-visual img{display:block;width:100%;height:100%;max-height:13rem;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
+.mvn-combo-teaser-visual .mvn-combo-product{max-height:13rem}
+.mvn-combo-teaser-visual .mvn-combo-included{max-height:8.5rem}
+.mvn-combo-teaser-visual .mvn-combo-shakers{max-height:9.5rem}
 @media(max-width:760px){.mvn-combo-teaser-grid{grid-template-columns:1fr}.mvn-combo-teaser-card{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}}
-@media(max-width:420px){.mvn-combo-teaser{width:calc(100% - 1rem);padding:.9rem}.mvn-combo-teaser-card{padding:.7rem;gap:.35rem}.mvn-combo-teaser-visual{min-height:9rem}.mvn-combo-teaser-copy h3{font-size:1.1rem}.mvn-combo-teaser-copy p{font-size:.8rem}}
+@media(max-width:420px){.mvn-combo-teaser{width:calc(100% - 1rem);padding:.9rem}.mvn-combo-teaser-card{padding:.7rem;gap:.35rem}.mvn-combo-teaser-visual{min-height:9rem;grid-template-columns:1fr .72fr .72fr}.mvn-combo-teaser-visual .mvn-combo-product{max-height:10rem}.mvn-combo-teaser-visual .mvn-combo-included{max-height:6.3rem}.mvn-combo-teaser-visual .mvn-combo-shakers{max-height:7.2rem}.mvn-combo-teaser-copy h3{font-size:1.1rem}.mvn-combo-teaser-copy p{font-size:.8rem}}
