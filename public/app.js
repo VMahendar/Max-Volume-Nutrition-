@@ -9,7 +9,7 @@ const P=[
 {id:"vitamins",name:"Musclevite Multivitamin",cat:"vitamins",variants:[{label:"60 tablets",price:699,img:"assets/musclevite-front-20261116.webp",images:[{src:"assets/musclevite-front-20261116.webp",label:"Front of bottle",alt:"Unicorn Pro Series Musclevite Multivitamin 60 tablets front bottle"},{src:"assets/musclevite-facts-20261116.webp",label:"Supplement facts",alt:"Original Musclevite 60-tablet supplement facts panel"},{src:"assets/musclevite-back.webp",label:"Directions and batch label",alt:"Original Musclevite directions, batch and printed MRP label"}]}],desc:"Multivitamin and multimineral supplement. Each bottle contains 60 tablets.",img:""}
 ];
 
-P.push(...[{"id": "catalog-globtech-creatine", "name": "Creatine Monohydrate", "brand": "Globe-Tech Nutrition", "cat": "creatine", "desc": "Globe-Tech Creatine Monohydrate, Unflavored, 400 g. Refer to the current pack for ingredients and serving directions.", "img": "assets/globtech-creatine-monohydrate-official.webp", "variants": [{"label": "400 g · Unflavored", "price": 1999, "img": "assets/globtech-creatine-monohydrate-official.webp", "images": [{"src": "assets/globtech-creatine-monohydrate-official.webp", "label": "Official front pack", "alt": "Globe-Tech 400 g · Unflavored official product pack"}], "mrp": 2499}]},{"id": "catalog-globtech-crea-pump", "name": "Crea Pump", "brand": "Globe-Tech Nutrition", "cat": "creatine", "desc": "Globe-Tech Crea Pump, Pineapple Charge, 300 g. A creatine, amino and electrolyte formula. Confirm the current pack label before ordering.", "img": "assets/globtech-crea-pump-official.webp", "variants": [{"label": "300 g · Pineapple Charge", "price": 2499, "img": "assets/globtech-crea-pump-official.webp", "images": [{"src": "assets/globtech-crea-pump-official.webp", "label": "Official front pack", "alt": "Globe-Tech 300 g · Pineapple Charge official product pack"}], "mrp": 2999}]},{"id": "catalog-globtech-amino", "name": "Amino Lean Edge", "brand": "Globe-Tech Nutrition", "cat": "amino", "desc": "Globe-Tech Amino Lean Edge, Tropical Guava, 300 g. An amino acid and electrolyte supplement. Check the current pack for ingredients and directions.", "img": "assets/globtech-amino-lean-edge-official.webp", "variants": [{"label": "300 g · Tropical Guava", "price": 3299, "img": "assets/globtech-amino-lean-edge-official.webp", "images": [{"src": "assets/globtech-amino-lean-edge-official.webp", "label": "Official front pack", "alt": "Globe-Tech 300 g · Tropical Guava official product pack"}], "mrp": 3999}]},{"id": "catalog-globtech-force-1", "name": "Force 1 Pre-Workout", "brand": "Globe-Tech Nutrition", "cat": "pre", "desc": "Globe-Tech Force 1 pre-workout in Pineapple Voltage or Red Fusion Berry, 400 g. Check caffeine, ingredients and serving guidance on the current pack.", "img": "assets/globtech-f1-2-official.webp", "variants": [{"label": "400 g · Pineapple Voltage", "price": 3499, "img": "assets/globtech-f1-2-official.webp", "images": [{"src": "assets/globtech-f1-2-official.webp", "label": "Official front pack", "alt": "Globe-Tech 400 g · Pineapple Voltage official product pack"}], "mrp": 4199}, {"label": "400 g · Red Fusion Berry", "price": 3499, "img": "assets/globtech-force-1-red-official.webp", "images": [{"src": "assets/globtech-force-1-red-official.webp", "label": "Official front pack", "alt": "Globe-Tech 400 g · Red Fusion Berry official product pack"}], "mrp": 4199}]}]);
+P.push(...[{"id": "catalog-globtech-creatine", "name": "Creatine Monohydrate", "brand": "Globe-Tech Nutrition", "cat": "creatine", "desc": "Globe-Tech Creatine Monohydrate, Unflavored, 400 g. Refer to the current pack for ingredients and serving directions.", "img": "assets/globtech-creatine-monohydrate-official.webp", "variants": [{"label": "400 g · Unflavored", "price": 1999, "img": "assets/globtech-creatine-monohydrate-official.webp", "images": [{"src": "assets/globtech-creatine-monohydrate-official.webp", "label": "Official front pack", "alt": "Globe-Tech 400 g · Unflavored official product pack"}], "mrp": 2499}]},{"id": "catalog-globtech-crea-pump", "name": "Crea Pump", "brand": "Globe-Tech Nutrition", "cat": "creatine", "desc": "Globe-Tech Crea Pump, Pineapple Charge, 300 g. A creatine, amino and electrolyte formula. Confirm the current pack label before ordering.", "img": "assets/globtech-crea-pump-official.webp", "variants": [{"label": "300 g · Pineapple Charge", "price": 2499, "img": "assets/globtech-crea-pump-official.webp", "images": [{"src": "assets/globtech-crea-pump-official.webp", "label": "Official front pack", "alt": "Globe-Tech 300 g · Pineapple Charge official product pack"}, {"src": "assets/globtech-crea-pump-user-photo.jpg", "label": "Outdoor product photo", "alt": "Globe-Tech Crea Pump Pineapple Charge 300 g photographed beside a Globe-Tech tumbler"}], "mrp": 2999}]},{"id": "catalog-globtech-amino", "name": "Amino Lean Edge", "brand": "Globe-Tech Nutrition", "cat": "amino", "desc": "Globe-Tech Amino Lean Edge, Tropical Guava, 300 g. An amino acid and electrolyte supplement. Check the current pack for ingredients and directions.", "img": "assets/globtech-amino-lean-edge-official.webp", "variants": [{"label": "300 g · Tropical Guava", "price": 3299, "img": "assets/globtech-amino-lean-edge-official.webp", "images": [{"src": "assets/globtech-amino-lean-edge-official.webp", "label": "Official front pack", "alt": "Globe-Tech 300 g · Tropical Guava official product pack"}], "mrp": 3999}]},{"id": "catalog-globtech-force-1", "name": "Force 1 Pre-Workout", "brand": "Globe-Tech Nutrition", "cat": "pre", "desc": "Globe-Tech Force 1 pre-workout in Pineapple Voltage or Red Fusion Berry, 400 g. Check caffeine, ingredients and serving guidance on the current pack.", "img": "assets/globtech-f1-2-official.webp", "variants": [{"label": "400 g · Pineapple Voltage", "price": 3499, "img": "assets/globtech-f1-2-official.webp", "images": [{"src": "assets/globtech-f1-2-official.webp", "label": "Official front pack", "alt": "Globe-Tech 400 g · Pineapple Voltage official product pack"}], "mrp": 4199}, {"label": "400 g · Red Fusion Berry", "price": 3499, "img": "assets/globtech-force-1-red-official.webp", "images": [{"src": "assets/globtech-force-1-red-official.webp", "label": "Official front pack", "alt": "Globe-Tech 400 g · Red Fusion Berry official product pack"}], "mrp": 4199}]}]);
 
 /* The eight invoice-verified packs only; current stock remains subject to confirmation. */
 const retailVariantIds={whey:['whey-chocolate','whey-coffee'],mass:['mass-3kg','mass-5kg'],pre:['pre-watermelon'],creatine:['creatine-blueberry','creatine-cranberry'],vitamins:['musclevite-pack']};
@@ -30,7 +30,7 @@ async function refreshRetailPrices(){
   item.name=product.name;item.brand=product.brand;item.desc=product.description||product.subtitle||'';item.img=product.image||'';
   const previous=new Map(item.variants.map((v,i)=>[retailVariantIds[id]?.[i],v]));
   changed=true;
-  item.variants=packs.map(v=>({...previous.get(v.id),label:v.label,price:v.pricePaise===null?null:v.pricePaise/100,img:v.image||product.image||'',images:Array.isArray(v.images)?v.images:(previous.get(v.id)?.images||[]),...(Number.isSafeInteger(v.mrpPaise)?{mrp:v.mrpPaise/100}:{})}));retailVariantIds[id]=packs.map(v=>v.id);
+  item.variants=packs.map(v=>({...previous.get(v.id),label:v.label,price:v.pricePaise===null?null:v.pricePaise/100,img:v.image||product.image||'',images:Array.isArray(v.images)?[...v.images,...(previous.get(v.id)?.images||[]).filter(existing=>{const src=typeof existing==='string'?existing:existing?.src;return src&&!v.images.some(current=>((typeof current==='string'?current:current?.src)===src))})]:(previous.get(v.id)?.images||[]),...(Number.isSafeInteger(v.mrpPaise)?{mrp:v.mrpPaise/100}:{})}));retailVariantIds[id]=packs.map(v=>v.id);
  }
  const variants=new Map(data.products.flatMap(p=>p.variants||[]).map(v=>[v.id,v]));
  const updates=P.flatMap(p=>p.variants.map((v,index)=>{const current=variants.get(retailVariantIds[p.id][index]);if(!current||(current.pricePaise!==null&&(!Number.isSafeInteger(current.pricePaise)||current.pricePaise<=0)))throw Error('A selected pack needs price confirmation. Please contact our team.');return {v,current}}));
@@ -856,88 +856,42 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  let current=initialIndex,quantity=1,photoIndex=0;
  const productPhotos=index=>{
   const variant=p.variants[index],primary=coverImage(p,index);
-  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product view'}:photo).filter(photo=>photo?.src);
-  if(primary&&!images.some(photo=>photo.src===primary))images.unshift({src:primary,label:'Front'});
-  return images;
+  const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Product photo'}:photo).filter(photo=>photo?.src);
+  if(primary&&!images.some(photo=>photo.src===primary))images.unshift({src:primary,label:'Original front pack'});
+  const seen=new Set();
+  return images.filter(photo=>{if(seen.has(photo.src))return false;seen.add(photo.src);return true}).slice(0,4);
  };
- const storyProfile={
-  whey:{title:'Protein, at a glance',copy:'Selected flavour and pack details, with the label facts shown for this pack.'},
-  mass:{title:'Choose the right pack',copy:'Compare the selected pack size and serving count before adding it to your order.'},
-  pre:{title:'For your training routine',copy:'See the selected flavour and original pack label. Check the printed directions before use.'},
-  creatine:{title:'Product and pack facts',copy:'Selected creatine pack details and verified label information.'},
-  vitamins:{title:'Bottle and label details',copy:'View the original bottle, supplement facts and directions.'},
-  amino:{title:'Formula and flavour',copy:'Selected flavour, pack size and label information.'}
- }[p.cat]||{title:'Know this pack',copy:'Selected product details and original pack information.'};
- const optionButtons=options.map(({v,i})=>
-  '<button type="button" class="mvn-pack-choice" data-mvn-pack="'+i+'" aria-pressed="'+(i===initialIndex)+'"><span>'+safe(v.label)+'</span><strong>'+money(v.price)+'</strong></button>'
- ).join('');
- root.innerHTML=
-  window.mvnSafeHTML('<div class="mvn-detail-layout">'+
-   '<section class="mvn-detail-gallery" aria-label="Product photographs">'+
-    '<div class="mvn-detail-stage mvn-product-story-stage" aria-live="polite"></div>'+
-    '<div class="mvn-detail-thumbnails" aria-label="Product story views"></div>'+
-    '<p class="mvn-detail-gallery-note">Explore four views: original pack, product profile, selected pack details and label guidance.</p>'+
-   '</section>'+
-   '<section class="mvn-detail-content">'+
-    '<span class="mvn-detail-brand">'+safe(p.brand||'Unicorn Pro Series')+'</span>'+
-    '<h2>'+safe(p.name)+'</h2>'+
-    '<p class="mvn-detail-description">'+safe(p.desc)+'</p>'+
-    '<div class="mvn-detail-price price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div>'+
-    '<p class="pack-label-facts" id="detail-pack-facts"'+(packFacts(p,initialIndex)?'':' hidden')+'>'+safe(packFacts(p,initialIndex))+'</p>'+
-    '<div class="mvn-detail-step"><b>01</b><span>SELECT FLAVOUR / PACK SIZE</span></div>'+
-    '<div class="mvn-pack-choices" aria-label="Choose the exact product pack">'+optionButtons+'</div>'+
-    '<div class="mvn-detail-step"><b>02</b><span>QUANTITY</span></div>'+
-    '<div class="mvn-quantity-row"><div class="mvn-quantity" aria-label="Quantity"><button type="button" data-mvn-qty="-1" aria-label="Decrease quantity">−</button><output id="mvn-detail-quantity" aria-live="polite">1</output><button type="button" data-mvn-qty="1" aria-label="Increase quantity">+</button></div><span>Stock confirmed with our team before fulfilment</span></div>'+
-    '<button type="button" class="mvn-detail-cart" id="detail-add">ADD TO CART · '+money(p.variants[initialIndex].price)+'</button>'+
-    '<button type="button" class="mvn-detail-checkout" id="detail-buy">REVIEW ORDER DETAILS</button>'+
-    '<p class="mvn-detail-order-note">Review your cart and send your order request on WhatsApp. Our team will confirm available payment options.</p>'+
-    '<details class="mvn-detail-accordion"><summary>About this product</summary><p>'+safe(p.desc)+'</p></details>'+
-    '<details class="mvn-detail-accordion"><summary>Pack labels and availability</summary><p>Our team confirms the selected flavour, size and current stock before accepting your order. Request the current product label if needed.</p></details>'+
-   '</section>'+
-  '</div>');
- const stage=root.querySelector('.mvn-detail-stage');
- const packButtons=[...root.querySelectorAll('[data-mvn-pack]')];
- const photoHost=root.querySelector('.mvn-detail-thumbnails');
+ const photoCopy=(photo,variant)=>{
+  const label=String(photo.label||'').toLowerCase();
+  if(/fact|supplement|nutrition/.test(label))return 'Original pack information for this product. Read the printed ingredients and serving details directly from the label.';
+  if(/back|direction|label/.test(label))return 'Original back-of-pack view. Check the ingredients, directions and precautions printed on this selected pack.';
+  if(/front|official|pack/.test(label))return (variant.catalogLabel||variant.label)+'. '+(p.desc||'View the original product pack.');
+  return p.desc||'An additional original photo of the selected product.';
+ };
+ const optionButtons=options.map(({v,i})=>'<button type="button" class="mvn-pack-choice" data-mvn-pack="'+i+'" aria-pressed="'+(i===initialIndex)+'"><span>'+safe(v.label)+'</span><strong>'+money(v.price)+'</strong></button>').join('');
+ root.innerHTML=window.mvnSafeHTML('<div class="mvn-detail-layout"><section class="mvn-detail-gallery" aria-label="Product photographs"><div class="mvn-detail-stage mvn-product-story-stage" aria-live="polite"></div><div class="mvn-detail-thumbnails" aria-label="Original product photos"></div><p class="mvn-detail-gallery-note"></p></section><section class="mvn-detail-content"><span class="mvn-detail-brand">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p class="mvn-detail-description">'+safe(p.desc)+'</p><div class="mvn-detail-price price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><p class="pack-label-facts" id="detail-pack-facts"'+(packFacts(p,initialIndex)?'':' hidden')+'>'+safe(packFacts(p,initialIndex))+'</p><div class="mvn-detail-step"><b>01</b><span>SELECT FLAVOUR / PACK SIZE</span></div><div class="mvn-pack-choices" aria-label="Choose the exact product pack">'+optionButtons+'</div><div class="mvn-detail-step"><b>02</b><span>QUANTITY</span></div><div class="mvn-quantity-row"><div class="mvn-quantity" aria-label="Quantity"><button type="button" data-mvn-qty="-1" aria-label="Decrease quantity">−</button><output id="mvn-detail-quantity" aria-live="polite">1</output><button type="button" data-mvn-qty="1" aria-label="Increase quantity">+</button></div><span>Stock confirmed with our team before fulfilment</span></div><button type="button" class="mvn-detail-cart" id="detail-add">ADD TO CART · '+money(p.variants[initialIndex].price)+'</button><button type="button" class="mvn-detail-checkout" id="detail-buy">REVIEW ORDER DETAILS</button><p class="mvn-detail-order-note">Review your cart and send your order request on WhatsApp. Our team will confirm available payment options.</p><details class="mvn-detail-accordion"><summary>About this product</summary><p>'+safe(p.desc)+'</p></details><details class="mvn-detail-accordion"><summary>Pack labels and availability</summary><p>Our team confirms the selected flavour, size and current stock before accepting your order. Request the current product label if needed.</p></details></section></div>');
+ const stage=root.querySelector('.mvn-detail-stage'),packButtons=[...root.querySelectorAll('[data-mvn-pack]')],photoHost=root.querySelector('.mvn-detail-thumbnails'),note=root.querySelector('.mvn-detail-gallery-note');
  const update=()=>{
   const variant=p.variants[current],photos=productPhotos(current);
-  const primary=photos.find(photo=>/front|official/i.test(photo.label||''))||photos[0]||{src:coverImage(p,current),label:'Selected pack'};
-  const labelPhoto=photos.find(photo=>/fact|back|direction|label/i.test(photo.label||''));
-  const variantId=retailVariantIds[p.id]?.[current];
-  const factItems=(packLabelFacts[variantId]||'').split('·').map(value=>value.trim()).filter(Boolean);
-  const selectedImage=primary?.src||'';
-  const labelImage=labelPhoto?.src||selectedImage;
-  const slides=[
-   {key:'pack',tag:'01 · OFFICIAL PACK',title:p.name,copy:variant.catalogLabel||variant.label,image:selectedImage,alt:p.name+' '+variant.label+' product pack',facts:[]},
-   {key:'profile',tag:'02 · PRODUCT PROFILE',title:storyProfile.title,copy:p.desc||storyProfile.copy,image:selectedImage,alt:p.name+' selected pack',facts:factItems.slice(0,2)},
-   {key:'facts',tag:'03 · SELECTED PACK',title:'Pack size, flavour & servings',copy:variant.catalogLabel||variant.label,image:labelImage,alt:labelPhoto?.alt||p.name+' pack label',facts:factItems.length?factItems:['Pack details shown on the selected variant']},
-   {key:'label',tag:'04 · LABEL & DIRECTIONS',title:labelPhoto?'Original product label':'Check the product label',copy:labelPhoto?'View the supplied original label photo for product information.':'Ingredients, serving directions, allergens and precautions are printed on the current pack.',image:labelImage,alt:labelPhoto?.alt||p.name+' original pack',facts:[]}
-  ];
+  const slides=photos.map(photo=>({tag:String(photo.label||'Original product photo').toUpperCase(),title:photo.label||'Original product photo',copy:photoCopy(photo,variant),image:photo.src,alt:photo.alt||p.name+' '+variant.label+' '+(photo.label||'original product photo')}));
+  if(!slides.length)slides.push({tag:'VERIFIED PACK PHOTO',title:'Product photo unavailable',copy:'A verified photo of this exact pack is not on file yet.',image:'',alt:p.name+' '+variant.label+' product photo unavailable'});
   photoIndex=Math.min(photoIndex,slides.length-1);
-  stage.innerHTML=window.mvnSafeHTML('<article class="mvn-product-story-card mvn-story-'+slides[photoIndex].key+'"><div class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slides[photoIndex].tag)+'</span><h3>'+safe(slides[photoIndex].title)+'</h3><p>'+safe(slides[photoIndex].copy)+'</p>'+(slides[photoIndex].facts.length?'<ul>'+slides[photoIndex].facts.map(fact=>'<li>'+safe(fact)+'</li>').join('')+'</ul>':'')+'</div><div class="mvn-product-story-visual">'+(slides[photoIndex].image?'<img src="'+safe(slides[photoIndex].image)+'" alt="'+safe(slides[photoIndex].alt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(p.name)+'</div>')+'</div></article>');
+  const slide=slides[photoIndex],facts=packFacts(p,current);
+  stage.innerHTML=window.mvnSafeHTML('<article class="mvn-product-story-card"><div class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slide.tag)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(slide.copy)+'</p>'+(facts?'<ul><li>'+safe(facts)+'</li></ul>':'')+'</div><div class="mvn-product-story-visual">'+(slide.image?'<img src="'+safe(slide.image)+'" alt="'+safe(slide.alt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(slide.copy)+'</div>')+'</div></article>');
   root.querySelector('#detail-price').innerHTML=window.mvnSafeHTML(priceMarkup(variant));
-  const facts=root.querySelector('#detail-pack-facts');
-  facts.textContent=packFacts(p,current);facts.hidden=!facts.textContent;
-  root.querySelector('#mvn-detail-quantity').textContent=quantity;
-  root.querySelector('#detail-add').textContent='ADD TO CART · '+money(variant.price*quantity);
+  const factsNode=root.querySelector('#detail-pack-facts');factsNode.textContent=facts;factsNode.hidden=!facts;
+  root.querySelector('#mvn-detail-quantity').textContent=quantity;root.querySelector('#detail-add').textContent='ADD TO CART · '+money(variant.price*quantity);
   packButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.mvnPack)===current)));
-  photoHost.hidden=false;
-  photoHost.innerHTML=window.mvnSafeHTML(slides.map((slide,i)=>
-   '<button type="button" class="mvn-story-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View '+safe(slide.tag.replace(/^\d+\s*·\s*/,''))+': '+safe(slide.title)+'"><b>0'+(i+1)+'</b><span>'+safe(slide.tag.replace(/^\d+\s*·\s*/,''))+'</span></button>'
-  ).join(''));
+  photoHost.hidden=slides.length<2;
+  photoHost.innerHTML=window.mvnSafeHTML(slides.map((item,i)=>'<button type="button" class="mvn-story-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View photo '+(i+1)+': '+safe(item.title)+'"><b>0'+(i+1)+'</b><span>'+safe(item.title)+'</span></button>').join(''));
+  note.textContent=photos.length?photos.length+' distinct original photo'+(photos.length===1?'':'s')+' for this pack.':'A verified photo of this exact pack is not on file yet.';
   photoHost.querySelectorAll('[data-mvn-photo]').forEach(button=>button.onclick=()=>{photoIndex=Number(button.dataset.mvnPhoto);update()});
  };
  packButtons.forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.mvnPack);photoIndex=0;update()}));
  root.querySelectorAll('[data-mvn-qty]').forEach(button=>button.addEventListener('click',()=>{quantity=Math.max(1,Math.min(99,quantity+Number(button.dataset.mvnQty)));update()}));
- const addToOrder=(review)=>{
-  const key=p.id+'|'+current;
-  cart[key]=Math.min(999,(cart[key]||0)+quantity);
-  persist();dlg.close();openBag();
-  if(review)$('customerName')?.focus();
- };
- root.querySelector('#detail-add').onclick=()=>addToOrder(false);
- root.querySelector('#detail-buy').onclick=()=>addToOrder(true);
- update();
- if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+ const addToOrder=review=>{const key=p.id+'|'+current;cart[key]=Math.min(999,(cart[key]||0)+quantity);persist();dlg.close();openBag();if(review)$('#customerName')?.focus()};
+ root.querySelector('#detail-add').onclick=()=>addToOrder(false);root.querySelector('#detail-buy').onclick=()=>addToOrder(true);
+ update();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
 }
 
 function showDetail(id,chosenIndex){
