@@ -237,7 +237,7 @@ function shopCardPrice(p,index){
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return '<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
  (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
- (hasMrp?'<span class="discount-value shop-discount-pill" style="background:#e6f7eb!important;color:#087637!important">'+off+'% OFF · SAVE '+money(v.mrp-v.price)+'</span>':'')+'</div>'+retailOfferMarkup(v);
+ (hasMrp?'<span class="discount-value shop-discount-pill" style="background:#e6f7eb!important;color:#087637!important">'+off+'% off · SAVE '+money(v.mrp-v.price)+'</span>':'')+'</div>'+retailOfferMarkup(v);
 }
 function shopCardFacts(p,index){
  const facts=packFacts(p,index);
