@@ -503,6 +503,20 @@ body.retail-home.mvn-full-shop:not(.app-store) main#shop .collection-filters{
 <link rel="stylesheet" href="/mvn-shop-price-forward-20261124.css?v=1">
 <link rel="stylesheet" href="/mvn-clean-retail-20261124.css?v=6-red-discount">
 <link rel="stylesheet" href="/mvn-shop-collection-premium.css?v=20261209-collection-4">
+<style id="mvn-shop-grounded-packs-dec13">
+/* Display-only inset removes empty source margins, never the actual product. */
+@supports (object-view-box: inset(1%)) {
+ img[src*="globtech-creatine-monohydrate-official.webp"]{object-view-box:inset(27% 23% 11% 23%)}
+ img[src*="mvn-hero-whey-cutout-card.webp"]{object-view-box:inset(1% 16% 3% 16%)}
+ img[src*="unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp"]{object-view-box:inset(6% 2% 6% 2%)}
+ img[src*="sturdy-watermelon-front-card.webp"]{object-view-box:inset(5% 15% 4% 15%)}
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .mvn-shop-brand-story .mvn-shop-story-photo{min-height:0!important;height:clamp(200px,25vw,320px)!important;box-sizing:border-box;background:#fff!important;overflow:hidden!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .mvn-shop-brand-story .mvn-shop-story-photo img{min-height:0!important;max-height:100%!important;height:100%!important;width:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.mvn-compact-shop-card .photo{display:flex!important;align-items:flex-end!important;justify-content:center!important;width:100%!important;height:clamp(200px,20vw,265px)!important;max-height:none!important;min-height:0!important;box-sizing:border-box;padding:14px 18px 18px!important;background:#fff!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.mvn-compact-shop-card .photo>img:not([hidden]),html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.mvn-compact-shop-card .photo.gt-pack>img[src*="globtech-"][src*="-official.webp"]:not([hidden]){position:static!important;inset:auto!important;height:100%!important;width:100%!important;max-height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important;scale:none!important}
+@media(max-width:760px){html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.mvn-compact-shop-card .photo{height:clamp(150px,43vw,210px)!important;padding:10px 12px 12px!important}html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .mvn-shop-brand-story .mvn-shop-story-photo{height:210px!important}}
+</style>
 </head>
 <body class="mvn-preview-design retail-home mvn-fitness-refresh mvn-advance-layout mvn-supplement-theme mvn-full-shop mvn-site-theme" data-mvn-page="shop">
 <!-- Keep original MVN artwork; remove only its dark rectangle at display time. -->
