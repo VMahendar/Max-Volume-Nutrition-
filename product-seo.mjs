@@ -97,9 +97,11 @@ export function buildProductFragments(path,catalogue,approvedReviews=[],{selecte
     '<span class="nitro-pack-select">'+(current?'Selected pack':'View this pack')+'</span></a>'+
     '<a class="nitro-pack-enquire" href="https://wa.me/917708830513?text='+encodeURIComponent(enquiry)+'" target="_blank" rel="noopener noreferrer">Enquire about '+v.size+'</a></article>';
   }).join('')+'</div><p class="mvn-review-note">Both packs are shown without store backgrounds. Confirm current stock, nutritional panel and delivery before ordering.</p></section>':'';
- const pricing=isNitro?'':variants.length?
+ // Collapse identical public label/price pairs without changing inventory or variant IDs.
+ const retailDisplayVariants=[...new Map(variants.map(v=>[JSON.stringify([String(v.label).trim(),v.pricePaise]),v])).values()];
+ const pricing=isNitro?'':retailDisplayVariants.length?
   '<section class="mvn-live-retail" aria-label="Current retail prices"><h2>Current retail prices</h2>'+
-  '<div class="mvn-retail-variants">'+variants.map(v=>
+  '<div class="mvn-retail-variants">'+retailDisplayVariants.map(v=>
    '<div class="mvn-retail-variant"><span>'+escapeHtml(v.label)+'</span><strong>'+rupees(v.pricePaise)+'</strong></div>'
   ).join('')+'</div><p class="mvn-review-note">Retail customer prices only. Confirm current stock and delivery with our team; payment and automated shipping are not enabled.</p></section>':
   '<section class="mvn-live-retail"><h2>Current retail prices</h2><p>Please confirm the price and available variants with our team before placing an enquiry.</p></section>';
