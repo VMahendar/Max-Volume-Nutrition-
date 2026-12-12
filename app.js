@@ -749,7 +749,7 @@ function loadHomeReviews(cards,create){
    const data=await response.json();
    if(data.count>0&&data.average>=1&&data.average<=5){
     card.info.append(create('span','mvn-home-rating','★ '+data.average.toFixed(1)+' / 5 ('+data.count+')'));
-   }
+   }else if(data.count===0){card.info.append(create('span','mvn-home-rating','No reviews yet'));}
    const review=data.reviews?.find(item=>item.verifiedPurchase&&item.body);
    return review?{card,review}:null;
   }));
