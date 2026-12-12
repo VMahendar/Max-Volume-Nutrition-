@@ -1101,3 +1101,47 @@ html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvn
   paint-order:stroke fill!important;
   text-shadow:0 0 .35px currentColor!important;
 }
+
+
+/* MVN 2026-12-13: preserve full original product pack photography. */
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide-globtech .mvn-campaign-products[data-count="5"] .mvn-campaign-pack,
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide-globtech .mvn-campaign-products[data-count="5"] .mvn-campaign-pack:first-child {
+  aspect-ratio:auto!important;
+  padding:clamp(3px,.6vw,8px)!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] #mvnEditorial .mvn-campaign-slide-globtech .mvn-campaign-products[data-count="5"] .mvn-campaign-pack>img {
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+  max-width:100%!important;
+  max-height:100%!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-preview-best-grid .mvn-best-product-photo {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#fff!important;
+  box-sizing:border-box!important;
+  padding:clamp(12px,2vw,24px)!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-preview-best-grid .mvn-best-product-photo img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  margin:0!important;
+}
+html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-preview-best-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(12px,1.5vw,22px)!important;
+}
+@media(max-width:760px){
+  html body.mvn-site-theme.retail-home.mvn-orange-home[data-mvn-page="index"] .mvn-preview-best-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+}
