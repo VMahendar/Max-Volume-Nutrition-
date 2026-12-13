@@ -193,6 +193,21 @@ if(!setting('retail-mass-5kg-mrp6580-20261124'))tx(()=>{
  set('retail-mass-5kg-mrp6580-20261124',true);
 });
 
+// The 3 kg MRP duplicated the owner-confirmed 5 kg MRP; remove it pending label verification.
+if(!setting('retail-mass-3kg-mrp-pending-label-verification-20261213'))tx(()=>{
+ const row=db.prepare("SELECT data FROM products WHERE id='nitro-mass'").get();
+ if(row){
+  const p=JSON.parse(row.data),v=p.variants?.find(v=>v.id==='mass-3kg');
+  if(v&&Number.isSafeInteger(v.mrpPaise)){
+   const previousMrpPaise=v.mrpPaise;
+   delete v.mrpPaise;
+   db.prepare("UPDATE products SET data=? WHERE id='nitro-mass'").run(JSON.stringify(p));
+   audit('system','retail.price.mrp.clear','nitro-mass',{variantId:v.id,previousMrpPaise,reason:'duplicate MRP pending pack-label verification'});
+  }
+ }
+ set('retail-mass-3kg-mrp-pending-label-verification-20261213',true);
+});
+
 // Attach the owner's actual Watermelon pack photos to existing Render SQLite stores.
 // Only replace absent or retired placeholder media; do not touch prices, quantities or custom photos.
 if(!setting('sturdy-watermelon-photos-20261112'))tx(()=>{
