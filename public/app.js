@@ -230,7 +230,7 @@ function packFacts(p,index){const fact=packLabelFacts[retailVariantIds[p.id]?.[N
 /* Exact selected pack, current retail price, verified MRP and serving count. */
 function shopCardPrice(p,index){
  const v=p.variants[Number(index)];
- if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0){const servings=packFacts(p,index).match(/(\\d+) servings per pack/i);const amount=servings&&Number(servings[1])>0?Math.round(v.price/Number(servings[1])):null;return priceMarkup(v)+(amount!==null?'<span class=\"shop-per-serving\" style=\"display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#e6f7eb;color:#087637;font-weight:700\">'+money(amount)+'/serving</span>':'');}
+ if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0){const servings=packFacts(p,index).match(/(\d+) servings per pack/i);const amount=servings&&Number(servings[1])>0?Math.round(v.price/Number(servings[1])):null;return priceMarkup(v)+(amount!==null?'<span class="shop-per-serving" style="display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#e6f7eb;color:#087637;font-weight:700">'+money(amount)+'/serving</span>':'');}
  const hasMrp=Number.isFinite(v.mrp)&&v.mrp>v.price;
  const off=hasMrp?Math.round((v.mrp-v.price)*100/v.mrp):0;
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
