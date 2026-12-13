@@ -172,7 +172,7 @@
       {
         "id": "musclevite-pack",
         "label": "60 tablets",
-        "pricePaise": 69900,
+        "pricePaise": 40000,
         "stock": null,
         "prices": {
           "wholesale": 45000,
@@ -241,7 +241,7 @@
       {
         "id": "globtech-crea-pump-pineapple",
         "label": "300 g · Pineapple Charge",
-        "pricePaise": 249900,
+        "pricePaise": 180000,
         "stock": 24,
         "image": "assets/globtech-crea-pump-official.webp",
         "images": [
@@ -272,7 +272,7 @@
       {
         "id": "globtech-amino-guava",
         "label": "300 g · Tropical Guava",
-        "pricePaise": 329900,
+        "pricePaise": 260000,
         "stock": 24,
         "image": "assets/globtech-amino-lean-edge-official.webp",
         "images": [
@@ -303,7 +303,7 @@
       {
         "id": "globtech-force-pineapple",
         "label": "400 g · Pineapple Voltage",
-        "pricePaise": 349900,
+        "pricePaise": 260000,
         "stock": 24,
         "image": "assets/globtech-f1-2-official.webp",
         "images": [
@@ -323,7 +323,7 @@
       {
         "id": "globtech-force-berry",
         "label": "400 g · Red Fusion Berry",
-        "pricePaise": 349900,
+        "pricePaise": 260000,
         "stock": 24,
         "image": "assets/globtech-force-1-red-official.webp",
         "images": [

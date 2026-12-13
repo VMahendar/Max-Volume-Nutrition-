@@ -208,6 +208,21 @@ if(!setting('retail-mass-3kg-mrp-pending-label-verification-20261213'))tx(()=>{
  set('retail-mass-3kg-mrp-pending-label-verification-20261213',true);
 });
 
+// Owner-approved Christmas retail prices, 13 December 2026. One-time update;
+// preserve trade rates, MRP, inventory, customer records and future owner edits.
+if(!setting('mvn-retail-christmas-prices-20261213'))tx(()=>{
+ const prices={"globtech-crea-pump-pineapple":180000,"globtech-amino-guava":260000,"globtech-force-pineapple":260000,"globtech-force-berry":260000,"musclevite-pack":40000};
+ for(const row of db.prepare('SELECT id,data FROM products').all()){
+  const p=JSON.parse(row.data),updated=[];
+  for(const v of p.variants||[])if(Object.hasOwn(prices,v.id)&&v.pricePaise!==prices[v.id]){
+   updated.push({variantId:v.id,previousPricePaise:v.pricePaise,pricePaise:prices[v.id]});
+   v.pricePaise=prices[v.id];
+  }
+  if(updated.length){db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),row.id);audit('system','retail.price.update',row.id,{updated,reason:'owner-approved Christmas retail prices'});}
+ }
+ set('mvn-retail-christmas-prices-20261213',true);
+});
+
 // Attach the owner's actual Watermelon pack photos to existing Render SQLite stores.
 // Only replace absent or retired placeholder media; do not touch prices, quantities or custom photos.
 if(!setting('sturdy-watermelon-photos-20261112'))tx(()=>{
