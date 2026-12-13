@@ -667,15 +667,18 @@ if(['/', '/index.html'].includes(u.pathname)){
   const essentials=mediaCarousel.slides.find(slide=>slide.id==='globtech-essentials');
   const forceOne=mediaCarousel.slides.find(slide=>slide.id==='force-one');
   if(essentials){
-   const leadPack=essentials.images.find(photo=>photo.src==='assets/globtech-creatine-monohydrate-official.webp');
-   if(forceOne&&leadPack){
-    essentials.images=[leadPack];
-    essentials.name='Globe-Tech Imported Range';
-    essentials.eyebrow='CANADIAN BRAND · IMPORTED RANGE';
-    essentials.title='CANADIAN';
-    essentials.highlight='PERFORMANCE.';
-    essentials.description='Imported creatine, amino and pre-workout.';
-    essentials.button='SHOP GLOBE-TECH';
+   // Keep the current seasonal campaign visible on the first public slide.
+   const now=new Date();
+   if(now.getUTCMonth()===11&&now.getUTCDate()<=25){
+    const original=carouselMedia(defaultCarousel).slides.find(slide=>slide.id==='globtech-essentials');
+    if(original)essentials.images=original.images;
+    essentials.name='Globe-Tech Christmas Offers';
+    essentials.eyebrow='CHRISTMAS SPECIAL · CANADIAN BRAND';
+    essentials.title='CHRISTMAS';
+    essentials.highlight='SPECIAL.';
+    essentials.description='Limited-time Christmas offers. One free shaker with every Globe-Tech product.';
+    essentials.button='VIEW CHRISTMAS OFFERS';
+    essentials.href='/#mvn-christmas-offers';
    }
    const globtechIndex=mediaCarousel.slides.indexOf(essentials);
    if(globtechIndex>0)mediaCarousel.slides.unshift(mediaCarousel.slides.splice(globtechIndex,1)[0]);
