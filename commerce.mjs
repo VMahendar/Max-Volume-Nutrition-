@@ -238,6 +238,21 @@ if(!setting('mvn-retail-christmas-prices-20261213'))tx(()=>{
  set('mvn-retail-christmas-prices-20261213',true);
 });
 
+// Owner-approved Christmas 3 kg Nitro Mass offer, with the confirmed printed MRP.
+if(!setting('mvn-nitro-3kg-christmas-2100-20261213'))tx(()=>{
+ const row=db.prepare("SELECT data FROM products WHERE id='nitro-mass'").get();
+ if(row){
+  const p=JSON.parse(row.data),v=p.variants?.find(v=>v.id==='mass-3kg');
+  if(v&&(v.pricePaise!==210000||v.mrpPaise!==429900)){
+   const previous={pricePaise:v.pricePaise,mrpPaise:v.mrpPaise??null};
+   v.pricePaise=210000;v.mrpPaise=429900;
+   db.prepare("UPDATE products SET data=? WHERE id='nitro-mass'").run(JSON.stringify(p));
+   audit('system','retail.price.mrp.update','nitro-mass',{variantId:v.id,previous,pricePaise:210000,mrpPaise:429900,reason:'Christmas combo'});
+  }
+ }
+ set('mvn-nitro-3kg-christmas-2100-20261213',true);
+});
+
 // Attach the owner's actual Watermelon pack photos to existing Render SQLite stores.
 // Only replace absent or retired placeholder media; do not touch prices, quantities or custom photos.
 if(!setting('sturdy-watermelon-photos-20261112'))tx(()=>{

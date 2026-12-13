@@ -20,7 +20,11 @@ test('five starter banners use existing original pack photos and safe store link
 test('first banner is discoverable without script, with escaped text and responsive originals',()=>{
  const html=readFileSync('public/index.html','utf8');
  const config=carouselMedia(defaultCarousel);
- const result=optimizeHomeAssets(renderInitialCarousel(html,config));
+ const christmas=optimizeHomeAssets(renderInitialCarousel(html,config));
+ assert.match(christmas,/CHRISTMAS<\/span> <em>SPECIAL\.<\/em>/,'Glob-Tech Christmas campaign is first');
+ assert.match(christmas,/globtech-amino-lean-edge-official\.webp/);
+ const whey=structuredClone(config);whey.slides.sort((a,b)=>Number(b.id==='potency-whey')-Number(a.id==='potency-whey'));
+ const result=optimizeHomeAssets(renderInitialCarousel(html,whey));
  assert.match(result,/data-server-rendered="true"/);
  assert.match(result,/data-carousel-ready="true"/);
  assert.match(result,/Your daily<\/span> <em>protein\.<\/em>/,'Potency headline contains real whitespace and no separately positioned words');

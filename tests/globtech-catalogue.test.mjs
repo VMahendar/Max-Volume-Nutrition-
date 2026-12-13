@@ -14,10 +14,10 @@ test('Globe-Tech includes four product families and five exact packs without whe
  const force=products.find(p=>p.id==='globtech-force-1');
  assert.deepEqual(force.variants.map(v=>v.label),['400 g · Pineapple Voltage','400 g · Red Fusion Berry']);
  const approved={
-  'globtech-force-pineapple':[349900,419900],
-  'globtech-force-berry':[349900,419900],
-  'globtech-crea-pump-pineapple':[249900,299900],
-  'globtech-amino-guava':[329900,399900],
+  'globtech-force-pineapple':[260000,419900],
+  'globtech-force-berry':[260000,419900],
+  'globtech-crea-pump-pineapple':[180000,299900],
+  'globtech-amino-guava':[260000,399900],
   'globtech-creatine-unflavored':[199900,249900]
  };
  for(const v of products.flatMap(p=>p.variants)){
