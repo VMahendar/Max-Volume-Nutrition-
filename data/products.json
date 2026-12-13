@@ -74,6 +74,7 @@
         "id": "mass-3kg",
         "label": "3 kg · Double Rich Chocolate",
         "pricePaise": 259900,
+        "mrpPaise": 429900,
         "stock": null,
         "image": "assets/nitro-mass-3kg-double-rich-chocolate.webp",
         "prices": {
