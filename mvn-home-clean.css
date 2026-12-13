@@ -1,0 +1,95 @@
+/* MVN homepage only. Load after all existing homepage styles. */
+html body[data-mvn-page="index"] #mvn-clean-home {
+  --mvn-primary: #171717;
+  --mvn-ink: #171717;
+  --mvn-muted: #606060;
+  --mvn-border: #e4e4e4;
+  --mvn-red: #a51e35;
+  --mvn-green: #176b3b;
+  width: min(1280px, calc(100% - 40px));
+  margin: 16px auto 32px;
+  color: var(--mvn-ink);
+  font-family: inherit;
+  line-height: 1.45;
+}
+#mvn-clean-home *, #mvn-clean-home *::before, #mvn-clean-home *::after {box-sizing: border-box;}
+#mvn-clean-home [hidden], #mvn-support-float[hidden] {display:none!important;}
+#mvn-clean-home .mvn-clean-hero {
+  display:grid; grid-template-columns: 1.15fr 1fr; align-items:center;
+  min-height: 340px; gap:clamp(16px,4vw,56px);
+  padding:clamp(22px,5vw,64px); border:1px solid #e8e2dc; border-radius:16px;
+  background:linear-gradient(115deg,#faf7f2,#eee7df); overflow:hidden;
+}
+#mvn-clean-home .mvn-clean-eyebrow {font-size:13px;font-weight:800;letter-spacing:.07em;color:#8e2636;text-transform:uppercase;margin:0 0 10px;}
+#mvn-clean-home .mvn-clean-hero h1 {margin:0 0 14px;font-size:clamp(36px,5vw,64px);font-weight:900;letter-spacing:-.045em;line-height:1.05;color:#171717;}
+#mvn-clean-home .mvn-clean-hero p:not(.mvn-clean-eyebrow) {margin:0 0 20px;font-size:clamp(15px,1.7vw,19px);color:#454545;max-width:40ch;}
+#mvn-clean-home .mvn-clean-hero figure {margin:0;display:grid;justify-items:center;gap:8px;min-width:0;}
+#mvn-clean-home .mvn-clean-hero figure img {display:block;width:100%;height:clamp(200px,29vw,330px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 9px #0002);}
+#mvn-clean-home .mvn-clean-hero figcaption {font-size:13px;color:#555;text-align:center;}
+#mvn-clean-home .mvn-clean-btn {appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--mvn-primary);border-radius:7px;font:inherit;font-size:13px;font-weight:800;line-height:1.25;letter-spacing:.015em;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s;}
+#mvn-clean-home .mvn-clean-primary {background:var(--mvn-primary);color:#fff!important;}
+#mvn-clean-home .mvn-clean-primary:hover:not(:disabled) {background:#353535;}
+#mvn-clean-home .mvn-clean-secondary {background:#fff;color:var(--mvn-primary)!important;}
+#mvn-clean-home .mvn-clean-secondary:hover {background:#f3f3f3;}
+#mvn-clean-home .mvn-clean-btn:disabled {cursor:not-allowed;opacity:.58;}
+#mvn-clean-home :is(a,button,select):focus-visible,#mvn-support-float:focus-visible {outline:3px solid #9a343a;outline-offset:3px;}
+#mvn-clean-home .mvn-clean-trust {display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;border-bottom:1px solid var(--mvn-border);font-size:13px;}
+#mvn-clean-home .mvn-clean-trust a {color:#333;text-decoration:underline;text-underline-offset:3px;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-section {width:100%!important;max-width:none!important;margin:30px 0!important;padding:0!important;scroll-margin-top:100px;}
+#mvn-clean-home .mvn-clean-section-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+#mvn-clean-home .mvn-clean-section-head h2 {margin:0;color:var(--mvn-ink);font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:850;}
+#mvn-clean-home .mvn-clean-section-head p {margin:5px 0 0;color:var(--mvn-muted);font-size:14px;}
+#mvn-clean-home .mvn-clean-section-head .mvn-clean-btn {flex-shrink:0;}
+#mvn-clean-home .mvn-clean-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;}
+#mvn-clean-home .mvn-clean-combos {grid-template-columns:repeat(3,minmax(0,1fr));}
+#mvn-clean-home .mvn-clean-card {display:flex;flex-direction:column;min-width:0;min-height:100%;background:#fff;border:1px solid var(--mvn-border);border-radius:11px;overflow:hidden;}
+#mvn-clean-home .mvn-clean-media {display:flex;align-items:flex-end;justify-content:center;gap:3px;height:clamp(155px,17vw,220px);padding:14px 9px;background:#fff;border-bottom:1px solid #f0f0f0;overflow:hidden;}
+#mvn-clean-home .mvn-clean-media img,#mvn-clean-home .mvn-clean-media svg {display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;}
+#mvn-clean-home .mvn-clean-media .mvn-clean-main {flex:1 1 auto;min-width:0;height:100%;}
+#mvn-clean-home .mvn-clean-media .mvn-clean-gift-photo {flex:0 1 19%;min-width:0;height:66%;}
+#mvn-clean-home .mvn-clean-media .mvn-clean-gift-group {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;flex:0 1 42%;min-width:0;height:78%;}
+#mvn-clean-home .mvn-clean-media .mvn-clean-gift-group img,#mvn-clean-home .mvn-clean-media .mvn-clean-gift-group svg {min-height:0;}
+#mvn-clean-home .mvn-clean-card-body {display:flex;flex-direction:column;flex:1;padding:13px;gap:8px;}
+#mvn-clean-home .mvn-clean-brand {font-size:11px;line-height:1.3;font-weight:750;color:var(--mvn-muted);text-transform:uppercase;}
+#mvn-clean-home .mvn-clean-name {font-size:17px;line-height:1.25;font-weight:800;min-height:2.5em;margin:0;color:var(--mvn-ink);overflow-wrap:anywhere;}
+#mvn-clean-home .mvn-clean-pack {font-size:13px;line-height:1.35;min-height:2.7em;color:var(--mvn-muted);margin:0;overflow-wrap:anywhere;}
+#mvn-clean-home .mvn-clean-variant {width:100%;min-height:42px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#171717;padding:6px;font:inherit;font-size:13px;}
+#mvn-clean-home .mvn-clean-pricing {display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:72px;margin-top:auto;}
+#mvn-clean-home .mvn-clean-price-row {display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;}
+#mvn-clean-home .mvn-clean-price-row strong {font-size:clamp(21px,2.2vw,28px);line-height:1.1;color:var(--mvn-ink);font-weight:850;white-space:nowrap;}
+#mvn-clean-home .mvn-clean-price-row del {font-size:12px;color:#666;white-space:nowrap;}
+#mvn-clean-home .mvn-clean-savings {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;font-weight:750;min-height:24px;}
+#mvn-clean-home .mvn-clean-off {color:var(--mvn-red);}
+#mvn-clean-home .mvn-clean-save {color:var(--mvn-green);background:#edf6ef;border-radius:4px;padding:3px 6px;}
+#mvn-clean-home .mvn-clean-gift {font-size:12px;font-weight:750;color:var(--mvn-green);line-height:1.35;min-height:2.7em;overflow-wrap:anywhere;}
+#mvn-clean-home .mvn-clean-combos .mvn-clean-gift {min-height:4.1em;}
+#mvn-clean-home .mvn-clean-card .mvn-clean-btn {width:100%;margin-top:0;}
+#mvn-clean-home .mvn-clean-status {font-size:12px;line-height:1.35;color:var(--mvn-muted);min-height:2.7em;margin:0;overflow-wrap:anywhere;}
+#mvn-clean-home .mvn-clean-status[data-error="true"] {color:#a51e35;}
+#mvn-clean-home .mvn-clean-terms {font-size:13px;color:#606060;margin:10px 0 0;}
+#mvn-support-float {position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#176b3b;color:#fff!important;border:2px solid #fff;box-shadow:0 4px 14px #0003;text-decoration:none;}
+#mvn-support-float svg {width:29px;height:29px;}
+body.cart-open #mvn-support-float {display:none!important;}
+@media(max-width:1023px) {
+ #mvn-clean-home .mvn-clean-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+ #mvn-clean-home .mvn-clean-combos {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:760px) {
+ html body[data-mvn-page="index"] #mvn-clean-home {width:calc(100% - 24px);margin:12px auto 24px;}
+ #mvn-clean-home .mvn-clean-hero {grid-template-columns:1fr;min-height:0;padding:22px;gap:12px;}
+ #mvn-clean-home .mvn-clean-hero h1 {font-size:clamp(34px,8vw,44px);}
+ #mvn-clean-home .mvn-clean-hero figure img {height:190px;}
+ #mvn-clean-home .mvn-clean-hero .mvn-clean-btn {min-width:150px;}
+ #mvn-clean-home .mvn-clean-grid {gap:10px;}
+ #mvn-clean-home .mvn-clean-media {height:clamp(132px,38vw,190px);padding:10px 5px;}
+ #mvn-clean-home .mvn-clean-card-body {padding:10px;gap:6px;}
+ #mvn-clean-home .mvn-clean-name {font-size:15px;min-height:2.5em;}
+ #mvn-clean-home .mvn-clean-brand {font-size:10px;}
+ #mvn-clean-home .mvn-clean-pack,#mvn-clean-home .mvn-clean-variant {font-size:12px;}
+ #mvn-clean-home .mvn-clean-btn {font-size:12px;padding:9px 6px;}
+ #mvn-clean-home .mvn-clean-section-head {align-items:flex-start;}
+ #mvn-clean-home .mvn-clean-section-head .mvn-clean-btn {max-width:42%;}
+ #mvn-clean-home .mvn-clean-section-head p {font-size:13px;}
+ #mvn-support-float {bottom:calc(18px + env(safe-area-inset-bottom));}
+}
+@media(prefers-reduced-motion:reduce) {#mvn-clean-home * {transition:none!important;scroll-behavior:auto!important;}}

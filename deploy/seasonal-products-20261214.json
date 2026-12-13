@@ -1,0 +1,149 @@
+[
+  {
+    "id": "xmas26-globtech-creatine",
+    "name": "Creatine Monohydrate · Christmas Offer",
+    "brand": "Globe-Tech Nutrition",
+    "category": "creatine",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/globtech-creatine-monohydrate-official.webp",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-globtech-creatine",
+        "label": "400 g · Unflavored · Free shaker",
+        "pricePaise": 169900,
+        "mrpPaise": 249900,
+        "image": "assets/globtech-creatine-monohydrate-official.webp"
+      }
+    ]
+  },
+  {
+    "id": "xmas26-globtech-crea-pump",
+    "name": "Crea Pump · Christmas Offer",
+    "brand": "Globe-Tech Nutrition",
+    "category": "creatine",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/globtech-crea-pump-official.webp",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-globtech-crea-pump",
+        "label": "300 g · Pineapple Charge · Free shaker",
+        "pricePaise": 179900,
+        "mrpPaise": 299900,
+        "image": "assets/globtech-crea-pump-official.webp"
+      }
+    ]
+  },
+  {
+    "id": "xmas26-globtech-amino",
+    "name": "Amino Lean Edge · Christmas Offer",
+    "brand": "Globe-Tech Nutrition",
+    "category": "amino",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/globtech-amino-lean-edge-official.webp",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-globtech-amino",
+        "label": "300 g · Tropical Guava · Free shaker",
+        "pricePaise": 259900,
+        "mrpPaise": 399900,
+        "image": "assets/globtech-amino-lean-edge-official.webp"
+      }
+    ]
+  },
+  {
+    "id": "xmas26-force-1",
+    "name": "Force 1 Pre-Workout · Christmas Offer",
+    "brand": "Globe-Tech Nutrition",
+    "category": "pre",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/globtech-f1-2-official.webp",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-force-pineapple",
+        "label": "400 g · Pineapple Voltage · Free shaker",
+        "pricePaise": 259900,
+        "mrpPaise": 419900,
+        "image": "assets/globtech-f1-2-official.webp"
+      },
+      {
+        "id": "xmas26-force-berry",
+        "label": "400 g · Red Fusion Berry · Free shaker",
+        "pricePaise": 259900,
+        "mrpPaise": 419900,
+        "image": "assets/globtech-force-1-red-official.webp"
+      }
+    ]
+  },
+  {
+    "id": "xmas26-whey",
+    "name": "Potency Whey Combo · Christmas Offer",
+    "brand": "Unicorn Pro Series",
+    "category": "whey",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/mvn-hero-whey-cutout.png",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-whey-coffee-combo",
+        "label": "5 lb · Coffee · Free creatine 100 g + shaker + MB oats 50 g + MB protein bar (20 g protein)",
+        "pricePaise": 499900,
+        "mrpPaise": null,
+        "image": "assets/mvn-hero-whey-cutout.png"
+      }
+    ]
+  },
+  {
+    "id": "xmas26-mass-3kg",
+    "name": "Nitro Mass 3 kg Combo · Christmas Offer",
+    "brand": "Unicorn Pro Series",
+    "category": "mass",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-mass-3kg-combo",
+        "label": "3 kg · Double Rich Chocolate · Free Musclevite multivitamin + shaker",
+        "pricePaise": 209900,
+        "mrpPaise": 429900,
+        "image": "assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp"
+      }
+    ]
+  },
+  {
+    "id": "xmas26-mass-5kg",
+    "name": "Nitro Mass 5 kg Combo · Christmas Offer",
+    "brand": "Unicorn Pro Series",
+    "category": "mass",
+    "subtitle": "Christmas offer · Ends 31 December 2026 IST",
+    "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
+    "image": "assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp",
+    "hsn": null,
+    "gstRateBps": null,
+    "variants": [
+      {
+        "id": "xmas26-mass-5kg-combo",
+        "label": "5 kg · Double Rich Chocolate · Free MB protein bar + MB oats 50 g",
+        "pricePaise": 309900,
+        "mrpPaise": 658000,
+        "image": "assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp"
+      }
+    ]
+  }
+]
