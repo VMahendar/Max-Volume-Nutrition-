@@ -36,7 +36,7 @@ async function refreshRetailPrices(){
  const updates=P.flatMap(p=>p.variants.map((v,index)=>{const current=variants.get(retailVariantIds[p.id][index]);if(!current||(current.pricePaise!==null&&(!Number.isSafeInteger(current.pricePaise)||current.pricePaise<=0)))throw Error('A selected pack needs price confirmation. Please contact our team.');return {v,current}}));
  for(const {v,current} of updates){
   const price=current.pricePaise===null?null:current.pricePaise/100;
-  const mrp=Number.isSafeInteger(current.mrpPaise)&&current.mrpPaise>current.pricePaise?current.mrpPaise/100:null;
+  const mrp=Number.isSafeInteger(current.mrpPaise)&&current.mrpPaise>current.pricePaise?current.mrpPaise/100:(Number.isSafeInteger(v.mrp)&&v.mrp>price?v.mrp:null);
   if(v.price!==price||(v.mrp??null)!==mrp)changed=true;
   const stock=Number.isSafeInteger(current.stock)&&current.stock>=0?current.stock:null;
   if(v.stock!==stock||v.catalogLabel!==current.label)changed=true;
@@ -230,9 +230,9 @@ function packFacts(p,index){const fact=packLabelFacts[retailVariantIds[p.id]?.[N
 /* Exact selected pack, current retail price, verified MRP and serving count. */
 function shopCardPrice(p,index){
  const v=p.variants[Number(index)];
- if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0)return priceMarkup(v);
+ if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0){const servings=packFacts(p,index).match(/(\\d+) servings per pack/i);const amount=servings&&Number(servings[1])>0?Math.round(v.price/Number(servings[1])):null;return priceMarkup(v)+(amount!==null?'<span class=\"shop-per-serving\" style=\"display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#e6f7eb;color:#087637;font-weight:700\">'+money(amount)+'/serving</span>':'');}
  const hasMrp=Number.isFinite(v.mrp)&&v.mrp>v.price;
- const off=hasMrp?Math.floor((v.mrp-v.price)*100/v.mrp):0;
+ const off=hasMrp?Math.round((v.mrp-v.price)*100/v.mrp):0;
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return '<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
