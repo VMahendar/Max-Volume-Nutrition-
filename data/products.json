@@ -10,7 +10,7 @@
       {
         "id": "whey-chocolate",
         "label": "5 lb · Chocolate",
-        "pricePaise": 550000,
+        "pricePaise": 499900,
         "stock": null,
         "mrpPaise": 859900,
         "prices": {
@@ -23,7 +23,7 @@
       {
         "id": "whey-coffee",
         "label": "5 lb · Coffee",
-        "pricePaise": 550000,
+        "pricePaise": 499900,
         "stock": null,
         "mrpPaise": 859900,
         "prices": {
@@ -54,7 +54,7 @@
       {
         "id": "mass-5kg",
         "label": "5 kg bucket · Double Rich Chocolate",
-        "pricePaise": 349900,
+        "pricePaise": 309900,
         "mrpPaise": 658000,
         "stock": null,
         "image": "assets/Screenshot_2026_1103_003852.jpg",
@@ -73,7 +73,7 @@
       {
         "id": "mass-3kg",
         "label": "3 kg · Double Rich Chocolate",
-        "pricePaise": 210000,
+        "pricePaise": 209900,
         "mrpPaise": 429900,
         "stock": null,
         "image": "assets/nitro-mass-3kg-double-rich-chocolate.webp",
@@ -211,7 +211,7 @@
       {
         "id": "globtech-creatine-unflavored",
         "label": "400 g · Unflavored",
-        "pricePaise": 199900,
+        "pricePaise": 169900,
         "stock": 24,
         "image": "assets/globtech-creatine-monohydrate-official.webp",
         "images": [
@@ -242,7 +242,7 @@
       {
         "id": "globtech-crea-pump-pineapple",
         "label": "300 g · Pineapple Charge",
-        "pricePaise": 180000,
+        "pricePaise": 179900,
         "stock": 24,
         "image": "assets/globtech-crea-pump-official.webp",
         "images": [
@@ -273,7 +273,7 @@
       {
         "id": "globtech-amino-guava",
         "label": "300 g · Tropical Guava",
-        "pricePaise": 260000,
+        "pricePaise": 259900,
         "stock": 24,
         "image": "assets/globtech-amino-lean-edge-official.webp",
         "images": [
@@ -304,7 +304,7 @@
       {
         "id": "globtech-force-pineapple",
         "label": "400 g · Pineapple Voltage",
-        "pricePaise": 260000,
+        "pricePaise": 259900,
         "stock": 24,
         "image": "assets/globtech-f1-2-official.webp",
         "images": [
@@ -324,7 +324,7 @@
       {
         "id": "globtech-force-berry",
         "label": "400 g · Red Fusion Berry",
-        "pricePaise": 260000,
+        "pricePaise": 259900,
         "stock": 24,
         "image": "assets/globtech-force-1-red-official.webp",
         "images": [
