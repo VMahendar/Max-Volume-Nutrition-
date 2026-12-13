@@ -669,7 +669,7 @@ if(['/', '/index.html'].includes(u.pathname)){
   if(essentials){
    // Keep the current seasonal campaign visible on the first public slide.
    const now=new Date();
-   if(now.getUTCMonth()===11&&now.getUTCDate()<=25){
+   if(now.getTime()<Date.parse('2027-01-01T00:00:00+05:30')&&now.getTime()>=Date.parse('2026-12-01T00:00:00+05:30')){
     const original=carouselMedia(defaultCarousel).slides.find(slide=>slide.id==='globtech-essentials');
     if(original)essentials.images=original.images;
     essentials.name='Globe-Tech Christmas Offers';
@@ -687,6 +687,10 @@ if(['/', '/index.html'].includes(u.pathname)){
  const carouselJSON=JSON.stringify(mediaCarousel).replace(/</g,'\\u003c');
  let html=file.toString('utf8').replace('</body>',`<script nonce="${scriptNonce}" type="application/json" id="mvnCarouselState">${carouselJSON}</script><script nonce="${scriptNonce}" type="application/json" id="mvnHomepageDesign">${serialized}</script><script nonce="${scriptNonce}" src="/homepage-design.js?v=20261118-editor-1" defer></script></body>`);
  if(editing)html=html.replace('<body ','<body data-homepage-editor="true" ');
+ if(!editing&&u.searchParams.get('visual_builder')!=='1'&&u.searchParams.get('carousel_preview')!=='1'){
+  const time=Date.now(),start=Date.parse('2026-12-01T00:00:00+05:30'),end=Date.parse('2027-01-01T00:00:00+05:30');
+  html=html.replace('<body ','<body data-mvn-holiday="'+(time>=start&&time<end?'active':time>=end?'ended':'inactive')+'" ');
+ }
  if(!editing)html=optimizeHomeAssets(renderInitialCarousel(html,mediaCarousel));
  file=Buffer.from(html);
 }
