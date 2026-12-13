@@ -137,7 +137,7 @@ test('shop has one logo, one navigation header, and one visible shop heading',()
  assert.equal((beforeProducts.match(/class="original-brand-logo"/g)||[]).length,1,'exactly one brand image');
  assert.doesNotMatch(beforeProducts,/mvn-shop-hero-logo|mvn-shop-page-heading|SHOP <em>SUPPLEMENTS/,'remove duplicate hero and title');
  assert.doesNotMatch(beforeProducts,/mvn-header-wordmark|option2-site-nav|mvn-theme-categories|class="announce"/,'remove redundant old header elements');
- assert.equal((beforeProducts.match(/SHOP THE <strong>COLLECTION\.<\/strong>/g)||[]).length,1,'single collection title');
+ assert.equal((beforeProducts.match(/SHOP THE <strong>COLLECTION<\/strong>/g)||[]).length,1,'single collection title');
  assert.match(beforeProducts,/<h1 id="mvnShopPageTitle">/,'collection title is semantic page heading');
  for(const id of ['id="bag"','id="search"','id="q"'])assert.ok(beforeProducts.includes(id),'shopping control kept: '+id);
  assert.doesNotMatch(home,/mvnShopPageTitle/,'homepage not modified');
