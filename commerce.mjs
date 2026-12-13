@@ -208,6 +208,21 @@ if(!setting('retail-mass-3kg-mrp-pending-label-verification-20261213'))tx(()=>{
  set('retail-mass-3kg-mrp-pending-label-verification-20261213',true);
 });
 
+// Owner-confirmed Nitro Mass 3 kg MRP: INR 4,299.
+if(!setting('retail-mass-3kg-mrp4299-20261213'))tx(()=>{
+ const row=db.prepare("SELECT data FROM products WHERE id='nitro-mass'").get();
+ if(row){
+  const p=JSON.parse(row.data),v=p.variants?.find(v=>v.id==='mass-3kg');
+  if(v&&v.mrpPaise!==429900){
+   const previousMrpPaise=v.mrpPaise??null;
+   v.mrpPaise=429900;
+   db.prepare("UPDATE products SET data=? WHERE id='nitro-mass'").run(JSON.stringify(p));
+   audit('system','retail.price.mrp.update','nitro-mass',{variantId:v.id,previousMrpPaise,mrpPaise:429900});
+  }
+ }
+ set('retail-mass-3kg-mrp4299-20261213',true);
+});
+
 // Owner-approved Christmas retail prices, 13 December 2026. One-time update;
 // preserve trade rates, MRP, inventory, customer records and future owner edits.
 if(!setting('mvn-retail-christmas-prices-20261213'))tx(()=>{
