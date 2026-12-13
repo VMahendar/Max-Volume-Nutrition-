@@ -63,7 +63,7 @@ test('public retail offers use verified MRP and keep confidential wholesale pric
   const mass=source.find(p=>p.id==='nitro-mass').variants;
   assert.equal(mass.find(v=>v.id==='mass-5kg').mrpPaise,658000,'owner confirmed MRP: Rs 1316/kg × 5 kg');
   assert.equal(mass.find(v=>v.id==='mass-5kg').pricePaise,349900,'selling price remains unchanged');
-  assert.equal(mass.find(v=>v.id==='mass-3kg').mrpPaise,undefined,'never invent the 3 kg MRP');
+  assert.equal(mass.find(v=>v.id==='mass-3kg').mrpPaise,429900,'owner confirmed 3 kg MRP: Rs 4,299');
  }
  assert.ok(!app.includes('wholesale":'),'wholesale prices cannot ship in public JS');
 });
