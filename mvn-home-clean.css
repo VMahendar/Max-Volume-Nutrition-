@@ -93,3 +93,11 @@ body.cart-open #mvn-support-float {display:none!important;}
  #mvn-support-float {bottom:calc(18px + env(safe-area-inset-bottom));}
 }
 @media(prefers-reduced-motion:reduce) {#mvn-clean-home * {transition:none!important;scroll-behavior:auto!important;}}
+
+/* One original festive image. No cropping, fixed height or overlays on any viewport. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero.mvn-clean-festive {
+  display:block!important; min-height:0!important; height:auto!important; padding:0!important; gap:0!important;
+  border:0!important; border-radius:10px; background:#100a0b!important; overflow:hidden;
+}
+#mvn-clean-home .mvn-clean-festive-link {display:block!important;width:100%!important;padding:0!important;margin:0!important;line-height:0;}
+#mvn-clean-home .mvn-clean-festive-link img {display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3/2;object-fit:contain!important;object-position:center!important;object-view-box:none!important;transform:none!important;filter:none!important;margin:0!important;}

@@ -83,6 +83,21 @@
   const heroFigure=element('figure');
   heroFigure.append(photo('/assets/sturdy-watermelon-front-card.webp','Original Unicorn Pro Series Sturdy Pre-Workout Watermelon 250 g',true),element('figcaption','','Featured range: Sturdy Pre-Workout'));
   hero.append(heroCopy,heroFigure);root.append(hero);
+  // Owner-approved original artwork: one linked, uncropped responsive banner.
+  const festiveLink=element('a','mvn-clean-festive-link');
+  festiveLink.href='#mvn-christmas-offers';
+  const festiveArt=photo('/assets/mvn-christmas-crazy-deals-20261216.webp','Max Volume Nutrition · Unicorn Pro Series and Glob-Tech · Christmas Crazy Deals · Limited-time offers end 31 December · Shop the deals',true);
+  festiveArt.width=1536;festiveArt.height=1024;
+  festiveLink.append(festiveArt);
+  const restoreHero=()=>{festiveLink.remove();hero.classList.remove('mvn-clean-festive');heroCopy.hidden=false;heroFigure.hidden=false;hero.setAttribute('aria-labelledby','mvn-clean-hero-title');hero.removeAttribute('aria-label');};
+  if(active){
+    hero.classList.add('mvn-clean-festive');
+    heroCopy.hidden=true;heroFigure.hidden=true;
+    hero.removeAttribute('aria-labelledby');
+    hero.setAttribute('aria-label','Christmas Crazy Deals');
+    festiveArt.addEventListener('error',restoreHero,{once:true});
+    hero.append(festiveLink);
+  }
   const trust=element('nav','mvn-clean-trust');trust.setAttribute('aria-label','Shop with confidence');
   for(const [label,href] of [['Unicorn distributor certificate','/certificate.html'],['Globe-Tech distributor certificate','/globtech-certificate.html'],['Order support','/support.html']]){
     const a=element('a','',label);a.href=href;trust.append(a);
@@ -250,5 +265,5 @@
   const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(ns,'path');path.setAttribute('fill','currentColor');path.setAttribute('d','M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.5 14.8l-.3-.2-2.7.7.7-2.6-.2-.4A8.1 8.1 0 0 1 12 3.9Zm-3.3 4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.6l-.8-1.7Z');svg.append(path);floating.append(svg);document.body.append(floating);
   // Re-evaluate expiration if a visitor leaves the page open over midnight.
-  if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{byId('mvn-christmas-offers')?.remove();byId('unicorn-combo-offer')?.remove();heroCopy.querySelector('.mvn-clean-eyebrow').textContent='MAX VOLUME NUTRITION';heroCopy.querySelector('p:not(.mvn-clean-eyebrow)').textContent='Explore sports nutrition with clear prices and pack details.';const cta=heroCopy.querySelector('a');cta.href='/shop.html';cta.textContent='SHOP THE COLLECTION';},delay+1000);}
+  if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{byId('mvn-christmas-offers')?.remove();byId('unicorn-combo-offer')?.remove();heroCopy.querySelector('.mvn-clean-eyebrow').textContent='MAX VOLUME NUTRITION';heroCopy.querySelector('p:not(.mvn-clean-eyebrow)').textContent='Explore sports nutrition with clear prices and pack details.';restoreHero();const cta=heroCopy.querySelector('a');cta.href='/shop.html';cta.textContent='SHOP THE COLLECTION';},delay+1000);}
 })();
