@@ -27,7 +27,7 @@ test('homepage excludes demonstrably incorrect product photos and retains verifi
  const seed=JSON.parse(read('data/products.json'));
  const pub=JSON.parse(read('public/catalog.json'));
  assert.ok(!both.includes('static.wixstatic.com'),'no stale Wix-hosted hero or product photos');
- for(const name of ['potency-whey-coffee-5lb.webp','unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp']){
+ for(const name of ['mvn-owner-potency-whey-coffee-5lb.webp','unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp']){
   assert.ok(existsSync(new URL('../public/assets/'+name,import.meta.url)),name+' exists');
   assert.ok(both.includes('assets/'+name),name+' used');
  }
