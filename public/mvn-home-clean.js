@@ -86,7 +86,7 @@
   // Owner-approved original artwork: one linked, uncropped responsive banner.
   const festiveLink=element('a','mvn-clean-festive-link');
   festiveLink.href='#mvn-christmas-offers';
-  const festiveArt=photo('/assets/mvn-christmas-crazy-deals-20261216.webp','Max Volume Nutrition · Unicorn Pro Series and Glob-Tech · Christmas Crazy Deals · Limited-time offers end 31 December · Shop the deals',true);
+  const festiveArt=photo('/assets/mvn-christmas-no-logo-20261218.webp','Max Volume Nutrition · Unicorn Pro Series and Glob-Tech · Christmas Crazy Deals · Limited-time offers end 31 December · Shop the deals',true);
   festiveArt.width=1536;festiveArt.height=1024;
   festiveLink.append(festiveArt);
   const restoreHero=()=>{festiveLink.remove();hero.classList.remove('mvn-clean-festive');heroCopy.hidden=false;heroFigure.hidden=false;hero.setAttribute('aria-labelledby','mvn-clean-hero-title');hero.removeAttribute('aria-label');};
@@ -229,7 +229,7 @@
   }
   const best=section('mvnBestSellersClean','Best sellers','Explore more of the MVN collection.','/shop.html');
   const regularPhoto = (p,v) => {
-    const value=v.image||p.image;
+    const value=({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image||p.image;
     if(typeof value!=='string'||!/^\/?assets\/[a-z0-9_.\/-]+$/i.test(value)||value.includes('..'))return null;
     return photo(value.startsWith('/')?value:'/'+value,p.name+' · '+v.label);
   };
