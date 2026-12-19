@@ -68,9 +68,9 @@
     {family:'globtech-force-1',brand:'Globe-Tech Nutrition',name:'Force 1 Pre-Workout',pack:'400 g',price:259900,mrp:419900,gift:'Free shaker × 1',giftLabel:'free shaker',media:offerMedia(3),variants:[
       {sku:'xmas26-force-pineapple',base:'globtech-force-pineapple',pack:'400 g · Pineapple Voltage',image:'/assets/globtech-f1-2-official.webp'},
       {sku:'xmas26-force-berry',base:'globtech-force-berry',pack:'400 g · Red Fusion Berry',image:'/assets/globtech-force-1-red-official.webp'}]},
-    {family:'potency-whey',brand:'Unicorn Pro Series',name:'Potency Whey Combo',pack:'5 lb · Coffee · 70 servings',price:499900,base:'whey-coffee',sku:'xmas26-whey-coffee-combo',gift:'Free creatine 100 g + shaker + MB oats 50 g + MB protein bar (20 g protein)',giftLabel:'free creatine 100 g + shaker + mb oats 50 g + mb protein bar',media:comboMedia(0)},
-    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 3 kg Combo',pack:'Double Rich Chocolate',price:209900,mrp:429900,base:'mass-3kg',sku:'xmas26-mass-3kg-combo',gift:'Free Musclevite multivitamin + shaker',giftLabel:'free musclevite multivitamin + shaker',media:comboMedia(1)},
-    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 5 kg Combo',pack:'Double Rich Chocolate',price:309900,mrp:658000,base:'mass-5kg',sku:'xmas26-mass-5kg-combo',gift:'Free MB protein bar (20 g protein) + MB oats 50 g',giftLabel:'free mb protein bar + mb oats 50 g',media:comboMedia(2)}
+    {family:'potency-whey',brand:'Unicorn Pro Series',name:'Potency Whey Combo',pack:'5 lb · Coffee · 70 servings',price:460000,base:'whey-coffee',sku:'xmas26-whey-coffee-combo',gift:'Free creatine 100 g + shaker + MB oats 50 g + MB protein bar (20 g protein)',giftLabel:'free creatine 100 g + shaker + mb oats 50 g + mb protein bar',comboIndex:0,media:comboMedia(0)},
+    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 3 kg Combo',pack:'Double Rich Chocolate',price:209900,mrp:429900,base:'mass-3kg',sku:'xmas26-mass-3kg-combo',gift:'Free Musclevite multivitamin + shaker + MB oats 50 g + MB Choco Almond bar (20 g protein)',giftLabel:'free musclevite multivitamin + shaker + mb oats 50 g + mb choco almond bar (20 g protein)',comboIndex:1,scene:comboCards[1].querySelector('.mvn-mass-scene')},
+    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 5 kg Combo',pack:'Double Rich Chocolate',price:309900,mrp:658000,base:'mass-5kg',sku:'xmas26-mass-5kg-combo',gift:'Free MB protein bar (20 g protein) + MB oats 50 g',giftLabel:'free mb protein bar + mb oats 50 g',comboIndex:2,scene:comboCards[2].querySelector('.mvn-mass-scene')}
   ];
   const root=element('div'); root.id='mvn-clean-home';
   originalHero.before(root);
@@ -145,7 +145,6 @@
     const card=element('article','mvn-clean-card');
     const media=element('div','mvn-clean-media');
     if(item.gift) card.classList.add('mvn-clean-offer-card');
-    if(item.sku==='xmas26-mass-3kg-combo') card.classList.add('mvn-clean-mass-3kg');
     const [main,...gifts]=(item.media||[]).filter(Boolean);
     if(main){main.classList.add('mvn-clean-main');media.append(main);}
     media.dataset.giftCount=String(gifts.length);
@@ -167,9 +166,10 @@
     const giftsText=element('div','mvn-clean-gift',item.gift||'');
     if(!item.gift) giftsText.setAttribute('aria-hidden','true');
     const button=element('button','mvn-clean-btn mvn-clean-primary','ADD TO CART');button.type='button';button.disabled=true;
-    const availability=link('CHECK AVAILABILITY','/support.html');availability.hidden=true;
+    const orderLink=comboCards[item.comboIndex]?.querySelector('a[href^="https://wa.me/"]');
+    const availability=link(orderLink?'CHECK ON WHATSAPP':'CHECK AVAILABILITY',orderLink?.href || '/support.html');availability.hidden=true;
     const status=element('p','mvn-clean-status','Checking price and stock…');status.setAttribute('role','status');
-    body.append(priceBox,giftsText,button,availability,status);card.append(media,body);grid.append(card);
+    body.append(priceBox,giftsText,button,availability,status);card.append(item.scene || media,body);grid.append(card);
     let ready=false;
     const setStatus=(message,error=false)=>{status.textContent=message;status.hidden=!message;status.dataset.error=String(error);};
     const update=()=>{

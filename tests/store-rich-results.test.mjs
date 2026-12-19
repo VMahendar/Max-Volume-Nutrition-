@@ -11,7 +11,7 @@ test('homepage Store JSON-LD includes only verified business details for Rich Re
  assert.equal(store.name,'Max Volume Nutrition');
  assert.equal(store.url,'https://maxvolumenutriton.shop/');
  assert.equal(store.image,store.logo,'Image must be the existing original business logo');
- assert.equal(store.priceRange,'₹400–₹5,500','Only the current public retail price range');
+ assert.equal(store.priceRange,'₹400–₹4,600','Only the current public retail price range');
  assert.equal(store.address.postalCode,'603103');
  assert.equal(store.address.addressLocality,'Kelambakkam');
  assert.equal(store.address.addressCountry,'IN');

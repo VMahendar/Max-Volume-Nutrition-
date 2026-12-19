@@ -49,7 +49,7 @@ test('retired Whey imagery is hidden without changing prices, stock or custom im
   C.db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),p.id);
   C.db.prepare('UPDATE inventory SET on_hand=7 WHERE variant_id=?').run('whey-chocolate');
   const updated=C.catalogue(null).find(p=>p.id==='potency-whey');
-  assert.equal(updated.image,source);assert.equal(updated.variants[0].image,source);assert.equal(updated.variants[0].pricePaise,550000);assert.equal(updated.variants[0].stock,7);assert.equal(updated.variants[0].mrpPaise,859900);
+  assert.equal(updated.image,source);assert.equal(updated.variants[0].image,source);assert.equal(updated.variants[0].pricePaise,460000);assert.equal(updated.variants[0].stock,7);assert.equal(updated.variants[0].mrpPaise,859900);
   p.image='https://unicornproseries.com/wp-content/uploads/2026/05/Potency-Whey-600x501-1.png';
   p.variants[0].image=p.image;
   C.db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),p.id);
@@ -61,4 +61,18 @@ test('retired Whey imagery is hidden without changing prices, stock or custom im
   const hidden=C.catalogue(null).find(p=>p.id==='potency-whey');assert.equal(hidden.image,null);assert.equal(hidden.variants[0].image,null);
   assert.equal(C.db.prepare('SELECT COUNT(*) n FROM orders').get().n,0);
  }finally{C.db.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('both retail whey flavours quote ₹4,600 before delivery',()=>{
+ const dir=mkdtempSync(resolve(tmpdir(),'mvn-whey-quote-'));
+ const c=openCommerce(dir);
+ try{
+  const whey=c.catalogue(null).find(p=>p.id==='potency-whey');
+  for(const v of whey.variants){
+   v.stock=1;
+   const order=quote([{variantId:v.id,quantity:1}],[whey],0);
+   assert.equal(order.lines[0].unitPaise,460000);
+   assert.equal(order.totalPaise,460000);
+  }
+ }finally{c.db.close();rmSync(dir,{recursive:true,force:true});}
 });

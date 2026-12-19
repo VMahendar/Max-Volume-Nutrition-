@@ -265,7 +265,7 @@ try {
   assert.equal(whey.variants.find(v=>v.id==='whey-chocolate').pricePaise,385000,'private dealer Whey price');
   const retailer=await buyer.evaluate(async()=>(await (await fetch('/api/retail/catalog')).json()).products);
   const publicWhey=retailer.find(p=>p.id==='potency-whey').variants[0];
-  assert.equal(publicWhey.pricePaise,550000,'public Whey price remains retail');
+  assert.equal(publicWhey.pricePaise,460000,'public Whey price remains retail');
   assert.equal(Object.hasOwn(publicWhey,'prices'),false,'private tiers not leaked into public API');
   await buyer.locator('#logout').click();
   await buyer.locator('#anonymous').waitFor({state:'visible',timeout:12000});

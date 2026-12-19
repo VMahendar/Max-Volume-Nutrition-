@@ -58,7 +58,7 @@ test('public retail offers use verified MRP and keep confidential wholesale pric
  assert.ok(app.includes('class="discount-value"'));
  const whey=seed.find(p=>p.id==='potency-whey').variants;
  assert.deepEqual(whey.map(v=>v.mrpPaise),[859900,859900]);
- assert.deepEqual(whey.map(v=>v.pricePaise),[550000,550000]);
+ assert.deepEqual(whey.map(v=>v.pricePaise),[460000,460000]);
  for(const source of [seed,JSON.parse(read('data/products.json'))]){
   const mass=source.find(p=>p.id==='nitro-mass').variants;
   assert.equal(mass.find(v=>v.id==='mass-5kg').mrpPaise,658000,'owner confirmed MRP: Rs 1316/kg × 5 kg');

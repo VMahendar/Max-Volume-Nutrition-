@@ -253,6 +253,26 @@ if(!setting('mvn-nitro-3kg-christmas-2100-20261213'))tx(()=>{
  set('mvn-nitro-3kg-christmas-2100-20261213',true);
 });
 
+// Apply the new retail price once, including existing stores with a saved price.
+if(!setting('mvn-whey-4600-20261219'))tx(()=>{
+ for(const id of ['potency-whey','xmas26-whey']){
+  const row=db.prepare('SELECT data FROM products WHERE id=?').get(id);
+  if(!row)continue;
+  const product=JSON.parse(row.data),updated=[];
+  for(const variant of product.variants||[]){
+   if(!['whey-coffee','whey-chocolate','xmas26-whey-coffee-combo'].includes(variant.id))continue;
+   if(![490000,499900,550000].includes(variant.pricePaise))continue;
+   updated.push({variantId:variant.id,previousPricePaise:variant.pricePaise,pricePaise:460000});
+   variant.pricePaise=460000;
+  }
+  if(updated.length){
+   db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(product),id);
+   audit('system','retail.price.update',id,{updated});
+  }
+ }
+ set('mvn-whey-4600-20261219',true);
+});
+
 // Attach the owner's actual Watermelon pack photos to existing Render SQLite stores.
 // Only replace absent or retired placeholder media; do not touch prices, quantities or custom photos.
 if(!setting('sturdy-watermelon-photos-20261112'))tx(()=>{

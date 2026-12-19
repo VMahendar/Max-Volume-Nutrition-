@@ -100,7 +100,7 @@
       {
         "id": "xmas26-whey-coffee-combo",
         "label": "5 lb · Coffee · Free creatine 100 g + shaker + MB oats 50 g + MB protein bar (20 g protein)",
-        "pricePaise": 499900,
+        "pricePaise": 460000,
         "mrpPaise": null,
         "image": "assets/mvn-hero-whey-cutout.png"
       }
@@ -119,7 +119,7 @@
     "variants": [
       {
         "id": "xmas26-mass-3kg-combo",
-        "label": "3 kg · Double Rich Chocolate · Free Musclevite multivitamin + shaker",
+        "label": "3 kg · Double Rich Chocolate · Free Musclevite multivitamin + shaker + MB oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 209900,
         "mrpPaise": 429900,
         "image": "assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp"
