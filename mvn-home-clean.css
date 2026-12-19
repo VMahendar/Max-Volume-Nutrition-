@@ -328,3 +328,27 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero.mvn-clean-seaso
 #mvn-clean-home .mvn-clean-seasonal .mvn-clean-eyebrow {color:#fff;background:#8b2437;display:inline-block;padding:5px 10px;border-radius:4px}
 #mvn-clean-home .mvn-clean-seasonal .mvn-clean-primary {background:#f5ddb6;color:#201810!important;border-color:#f5ddb6}
 #mvn-clean-home .mvn-clean-seasonal figure img {object-fit:contain;border-radius:8px}
+
+/* Full whey bundle in the holiday hero using the same authentic pack photos. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero.mvn-clean-seasonal {
+  position:relative;
+  border:1px solid #916643;
+  background:
+    radial-gradient(circle at 4% 10%,#e1b260 0 2px,transparent 5px),
+    radial-gradient(circle at 96% 8%,#ffe0a2 0 2px,transparent 6px),
+    radial-gradient(ellipse at 85% 0%,#364530,transparent 42%),
+    radial-gradient(ellipse at 16% 100%,#502025,transparent 60%),
+    #181411;
+}
+#mvn-clean-home .mvn-clean-seasonal .mvn-clean-hero-scene {width:100%;min-width:0}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero-scene .mvn-clean-media {
+  height:clamp(250px,32vw,385px)!important;
+  border-radius:10px;
+  border:0;
+}
+#mvn-clean-home .mvn-clean-hero-scene .mvn-clean-offer-card {background:transparent;border:0}
+@media(max-width:760px){
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero-scene .mvn-clean-media {height:clamp(220px,67vw,320px)!important;min-height:0!important}
+ #mvn-clean-home .mvn-clean-seasonal {gap:14px;text-align:center}
+ #mvn-clean-home .mvn-clean-seasonal p {margin-inline:auto}
+}
