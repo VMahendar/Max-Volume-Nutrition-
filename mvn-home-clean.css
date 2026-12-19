@@ -151,3 +151,47 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label
  html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media,
  html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media[data-gift-count="4"]{grid-template-rows:clamp(150px,14vw,200px) 78px!important}
 }
+
+/* 2026-12-19: Nitro Mass 3 kg mobile composition.
+   Keep the tub, free shaker and free Musclevite visible in one compact stage. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-media{
+  grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr)!important;
+  grid-template-rows:clamp(170px,18vw,220px)!important;
+  column-gap:8px!important;
+  padding:10px!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-main{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:100%!important;
+  height:100%!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-gift-group{
+  grid-column:2!important;
+  grid-row:1!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;
+  height:100%!important;
+  gap:8px!important;
+  padding:2px!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-gift-group :is(img,svg){
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+}
+@media(max-width:760px){
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-media{
+   grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr)!important;
+   grid-template-rows:clamp(160px,46vw,205px)!important;
+   gap:5px!important;
+   padding:7px!important;
+ }
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-gift-group{
+   height:100%!important;
+   gap:5px!important;
+ }
+}
