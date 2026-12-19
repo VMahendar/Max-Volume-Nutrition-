@@ -304,3 +304,17 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-yellow-shaker{
   background-position:left center!important;
   filter:drop-shadow(0 5px 4px #0003)!important;
 }
+
+/* Blend white source-photo backgrounds into the shared studio surface. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-media{
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 88%,#e8e3db 0%,transparent 58%),linear-gradient(#fcfbf8 0 68%,#f4f0ea 100%)!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-media>.mvn-clean-main,
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-media>.mvn-clean-gift-group{
+  mix-blend-mode:multiply;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-media>.mvn-clean-main,
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-gift-group>:is(img,svg,.mvn-clean-yellow-shaker){
+  filter:none!important;
+}
