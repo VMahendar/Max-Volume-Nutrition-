@@ -141,3 +141,13 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media :is(img,svg){o
  html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-media[data-gift-count="4"] .mvn-clean-gift-group{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
  html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-media[data-gift-count="2"] .mvn-clean-gift-group{height:76px!important}
 }
+
+/* Keep SVG viewBox's exact original crop, without adjacent package bleed. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg{width:auto!important;height:100%!important;overflow:hidden!important;justify-self:center!important}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label="Original yellow Unicorn Pro Series shaker"]{aspect-ratio:545/1167!important}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label="One MuscleBlaze Choco Almond protein bar"]{aspect-ratio:308/723!important}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label="Original Glob-Tech shaker"]{aspect-ratio:192/535!important}
+@media(min-width:761px){
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media,
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media[data-gift-count="4"]{grid-template-rows:clamp(150px,14vw,200px) 78px!important}
+}
