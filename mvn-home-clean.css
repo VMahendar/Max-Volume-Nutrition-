@@ -288,3 +288,17 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-of
    height:44%!important;
  }
 }
+
+/* Render only the yellow half of the supplied two-shaker source. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-yellow-shaker{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  background-image:url('/assets/unicorn-pro-series-shakers-cutout.png')!important;
+  background-repeat:no-repeat!important;
+  background-size:200% 100%!important;
+  background-position:left center!important;
+  filter:drop-shadow(0 5px 4px #0003)!important;
+}
