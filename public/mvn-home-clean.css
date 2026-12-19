@@ -197,4 +197,4 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-
 }
 
 /* Crop the supplied multi-shaker source to the single original yellow shaker. */
-html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label="Original yellow Unicorn Pro Series shaker"]{aspect-ratio:270/1167!important}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label="Original yellow Unicorn Pro Series shaker"]{aspect-ratio:135/1167!important}
