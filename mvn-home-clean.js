@@ -141,6 +141,7 @@
     const card=element('article','mvn-clean-card');
     const media=element('div','mvn-clean-media');
     if(item.gift) card.classList.add('mvn-clean-offer-card');
+    if(item.sku==='xmas26-mass-3kg-combo') card.classList.add('mvn-clean-mass-3kg');
     const [main,...gifts]=(item.media||[]).filter(Boolean);
     if(main){main.classList.add('mvn-clean-main');media.append(main);}
     media.dataset.giftCount=String(gifts.length);
