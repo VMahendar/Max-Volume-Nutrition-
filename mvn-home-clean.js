@@ -140,8 +140,10 @@
   function drawCard(item,grid){
     const card=element('article','mvn-clean-card');
     const media=element('div','mvn-clean-media');
+    if(item.gift) card.classList.add('mvn-clean-offer-card');
     const [main,...gifts]=(item.media||[]).filter(Boolean);
     if(main){main.classList.add('mvn-clean-main');media.append(main);}
+    media.dataset.giftCount=String(gifts.length);
     if(gifts.length===1){gifts[0].classList.add('mvn-clean-gift-photo');media.append(gifts[0]);}
     else if(gifts.length){const group=element('div','mvn-clean-gift-group');group.append(...gifts);media.append(group);}
     const body=element('div','mvn-clean-card-body');
@@ -155,9 +157,6 @@
       select=element('select','mvn-clean-variant');select.setAttribute('aria-label',item.name+' flavour / pack');
       for(const option of options){const o=element('option','',option.pack);o.value=option.sku;select.append(o);}
       body.append(select);
-    } else {
-      // Reserve equivalent space across the grid for aligned price rows.
-      const space=element('div');space.style.minHeight='42px';space.setAttribute('aria-hidden','true');body.append(space);
     }
     const priceBox=element('div','mvn-clean-pricing');
     const giftsText=element('div','mvn-clean-gift',item.gift||'');
@@ -167,23 +166,24 @@
     const status=element('p','mvn-clean-status','Checking price and stock…');status.setAttribute('role','status');
     body.append(priceBox,giftsText,button,availability,status);card.append(media,body);grid.append(card);
     let ready=false;
-    const setStatus=(message,error=false)=>{status.textContent=message;status.dataset.error=String(error);};
+    const setStatus=(message,error=false)=>{status.textContent=message;status.hidden=!message;status.dataset.error=String(error);};
     const update=()=>{
       if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=current.pack;}
       if(current.image&&main?.tagName.toLowerCase()==='img'){main.removeAttribute('srcset');main.src=current.image;main.alt=item.name+' · '+current.pack;}
       const hit=selectedRecord(item,current);
       const price=item.gift?item.price:hit?.v.pricePaise;
-      const mrp=item.gift?item.mrp:hit?.v.mrpPaise;
+      // Only display a verified catalogue MRP for the exact whey pack.
+      const mrp=item.gift?(item.mrp ?? records.get(current.base)?.v.mrpPaise):hit?.v.mrpPaise;
       priceBox.replaceChildren();
       const row=element('div','mvn-clean-price-row');
       row.append(element('strong','',validPrice(price)?rupees(price):'Price to confirm'));
-      if(validPrice(price)&&validPrice(mrp)&&mrp>price)row.append(element('del','','MRP '+rupees(mrp)));
+      if(validPrice(price)&&validPrice(mrp)&&mrp>price)row.append(element('del','',(item.family==='potency-whey'?'Whey MRP ':'MRP ')+rupees(mrp)));
       priceBox.append(row);
       const saving=element('div','mvn-clean-savings');
       if(validPrice(price)&&validPrice(mrp)&&mrp>price){
         saving.append(element('span','mvn-clean-off',Math.floor((mrp-price)*100/mrp)+'% OFF'),element('span','mvn-clean-save','Save '+rupees(mrp-price)));
       }
-      priceBox.append(saving);
+      if(saving.childElementCount)priceBox.append(saving);
       const canBuy=!!hit&&Number.isSafeInteger(hit.v.stock)&&hit.v.stock>0;
       button.hidden=ready&&!canBuy&&hit?.v.stock!==0;
       availability.hidden=!button.hidden;
@@ -192,7 +192,7 @@
       if(!ready)setStatus('Checking price and stock…');
       else if(canBuy)setStatus('');
       else if(hit?.v.stock===0)setStatus('Currently out of stock.');
-      else setStatus(item.gift?'Offer price or gift stock needs confirmation.':'Current availability needs confirmation.');
+      else setStatus(item.gift?'Offer stock pending confirmation.':'Current availability needs confirmation.');
     };
     if(select)select.addEventListener('change',update);
     button.addEventListener('click',async()=>{
