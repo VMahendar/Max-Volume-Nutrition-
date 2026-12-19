@@ -228,6 +228,15 @@
   if(active){
     const combos=section('unicorn-combo-offer','Shop the combos','Unicorn Pro Series · Free gifts included',null,true);
     seasonal.slice(4).forEach(item=>drawCard(item,combos.grid));
+    const wheyStage=combos.grid.querySelector('.mvn-clean-media')?.cloneNode(true);
+    if(wheyStage){
+      const scene=element('div','mvn-clean-combos mvn-clean-hero-scene');
+      const frame=element('div','mvn-clean-offer-card');
+      for(const img of wheyStage.querySelectorAll('img')) img.loading='eager';
+      frame.append(wheyStage);
+      scene.append(frame);
+      heroFigure.replaceChildren(scene);
+    }
   }
   root.append(trust);
   const best=section('mvnBestSellersClean','Best sellers','Explore more of the MVN collection.','/shop.html');
