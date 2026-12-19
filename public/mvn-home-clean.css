@@ -318,3 +318,13 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-me
 html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-gift-group>:is(img,svg,.mvn-clean-yellow-shaker){
   filter:none!important;
 }
+
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero.mvn-clean-seasonal {
+  background: radial-gradient(ellipse at 77% 65%, #59412b, transparent 56%), linear-gradient(120deg,#151312,#29201b);
+  color:#fff;
+}
+#mvn-clean-home .mvn-clean-seasonal h1 {color:#f5ddb6}
+#mvn-clean-home .mvn-clean-seasonal p:not(.mvn-clean-eyebrow) {color:#f8eee2}
+#mvn-clean-home .mvn-clean-seasonal .mvn-clean-eyebrow {color:#fff;background:#8b2437;display:inline-block;padding:5px 10px;border-radius:4px}
+#mvn-clean-home .mvn-clean-seasonal .mvn-clean-primary {background:#f5ddb6;color:#201810!important;border-color:#f5ddb6}
+#mvn-clean-home .mvn-clean-seasonal figure img {object-fit:contain;border-radius:8px}
