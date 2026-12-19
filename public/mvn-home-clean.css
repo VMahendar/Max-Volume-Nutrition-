@@ -198,3 +198,93 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-mass-3kg .mvn-clean-
 
 /* Crop the supplied multi-shaker source to the single original yellow shaker. */
 html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-media svg[aria-label="Original yellow Unicorn Pro Series shaker"]{aspect-ratio:135/1167!important}
+
+/* 2026-12-19: unified combo composition based on the owner's reference.
+   Main original pack remains dominant; original free gifts overlap in front. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media{
+  position:relative!important;
+  display:block!important;
+  height:clamp(225px,23vw,290px)!important;
+  min-height:225px!important;
+  padding:10px!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(circle at 50% 42%,#fff 0 46%,#f5f3f0 76%,#ece8e2 100%)!important;
+  border-bottom:1px solid #e8e4df!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-main{
+  position:absolute!important;
+  z-index:1!important;
+  left:16%!important;
+  top:7%!important;
+  width:68%!important;
+  height:76%!important;
+  max-width:68%!important;
+  max-height:76%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:drop-shadow(0 8px 7px #0002)!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-gift-group{
+  position:absolute!important;
+  z-index:2!important;
+  left:4%!important;
+  right:4%!important;
+  bottom:5%!important;
+  width:92%!important;
+  height:42%!important;
+  display:grid!important;
+  grid-template-rows:1fr!important;
+  align-items:end!important;
+  justify-items:center!important;
+  gap:4px!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media[data-gift-count="4"]>.mvn-clean-gift-group{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media[data-gift-count="2"]>.mvn-clean-gift-group{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  left:13%!important;
+  right:13%!important;
+  width:74%!important;
+  height:46%!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-gift-group>:is(img,svg){
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  filter:drop-shadow(0 5px 4px #0003)!important;
+}
+@media(max-width:760px){
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media{
+   height:clamp(190px,58vw,245px)!important;
+   min-height:190px!important;
+   padding:6px!important;
+ }
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-main{
+   left:12%!important;
+   top:5%!important;
+   width:76%!important;
+   height:75%!important;
+   max-width:76%!important;
+   max-height:75%!important;
+ }
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-gift-group{
+   bottom:4%!important;
+   height:40%!important;
+ }
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media[data-gift-count="2"]>.mvn-clean-gift-group{
+   left:8%!important;
+   right:8%!important;
+   width:84%!important;
+   height:44%!important;
+ }
+}
