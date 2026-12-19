@@ -40,7 +40,7 @@
       copy.loading='lazy'; copy.decoding='async'; copy.removeAttribute('fetchpriority');
     }
     if (copy.tagName.toLowerCase()==='svg' && /yellow Unicorn Pro Series shaker/i.test(copy.getAttribute('aria-label')||'')) {
-      copy.setAttribute('viewBox','115 0 270 1167');
+      copy.setAttribute('viewBox','115 0 135 1167');
       copy.setAttribute('preserveAspectRatio','xMidYMid meet');
     }
     return copy;
