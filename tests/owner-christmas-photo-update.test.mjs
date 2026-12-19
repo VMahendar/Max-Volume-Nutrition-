@@ -17,7 +17,10 @@ test('owner-approved Christmas photos are byte-exact and correctly assigned',()=
   assert.equal(createHash('sha256').update(readFileSync('public/assets/'+name)).digest('hex'),sha);
   assert.ok(combo.includes('/assets/'+name),name+' appears in the original combo photo stage');
  }
- assert.ok(js.includes('/assets/mvn-christmas-no-logo-20261218.webp'));
+ assert.ok(js.includes("active?'Christmas Special'"));
+ assert.ok(js.includes("active?'#unicorn-combo-offer'"));
+ assert.ok(js.includes('const whey=seasonal[4].media[0]?.cloneNode(true)'));
+ assert.doesNotMatch(js,/section\('mvn-christmas-offers'/);
  assert.ok(html.includes('src="mvn-app-header-logo.webp"'));
  assert.ok(combo.includes('FREE MB BAR × 1'));
  assert.ok(combo.includes('Blueberry 100 g'));
