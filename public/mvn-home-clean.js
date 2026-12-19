@@ -70,7 +70,7 @@
       {sku:'xmas26-force-berry',base:'globtech-force-berry',pack:'400 g · Red Fusion Berry',image:'/assets/globtech-force-1-red-official.webp'}]},
     {family:'potency-whey',brand:'Unicorn Pro Series',name:'Potency Whey Combo',pack:'5 lb · Coffee · 70 servings',price:460000,base:'whey-coffee',sku:'xmas26-whey-coffee-combo',gift:'Free creatine 100 g + shaker + MB oats 50 g + MB protein bar (20 g protein)',giftLabel:'free creatine 100 g + shaker + mb oats 50 g + mb protein bar',comboIndex:0,media:comboMedia(0)},
     {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 3 kg Combo',pack:'Double Rich Chocolate',price:209900,mrp:429900,base:'mass-3kg',sku:'xmas26-mass-3kg-combo',gift:'Free Musclevite multivitamin + shaker + MB oats 50 g + MB Choco Almond bar (20 g protein)',giftLabel:'free musclevite multivitamin + shaker + mb oats 50 g + mb choco almond bar (20 g protein)',comboIndex:1,scene:comboCards[1].querySelector('.mvn-mass-scene')},
-    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 5 kg Combo',pack:'Double Rich Chocolate',price:309900,mrp:658000,base:'mass-5kg',sku:'xmas26-mass-5kg-combo',gift:'Free MB protein bar (20 g protein) + MB oats 50 g',giftLabel:'free mb protein bar + mb oats 50 g',comboIndex:2,scene:comboCards[2].querySelector('.mvn-mass-scene')}
+    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass 5 kg Combo',pack:'Double Rich Chocolate',price:309900,mrp:658000,base:'mass-5kg',sku:'xmas26-mass-5kg-combo',gift:'Free shaker + MB protein bar (20 g protein) + MB oats 50 g',giftLabel:'free shaker + mb protein bar + mb oats 50 g',comboIndex:2,scene:comboCards[2].querySelector('.mvn-mass-scene')}
   ];
   const root=element('div'); root.id='mvn-clean-home';
   originalHero.before(root);
