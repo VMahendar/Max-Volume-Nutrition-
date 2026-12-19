@@ -292,7 +292,9 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-of
 /* Render only the yellow half of the supplied two-shaker source. */
 html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-yellow-shaker{
   display:block!important;
-  width:100%!important;
+  width:auto!important;
+  max-width:100%!important;
+  aspect-ratio:674 / 1167!important;
   height:100%!important;
   min-width:0!important;
   min-height:0!important;
