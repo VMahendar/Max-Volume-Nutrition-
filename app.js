@@ -803,16 +803,11 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   const variant=p.variants[index],primary=coverImage(p,index);
   const images=(Array.isArray(variant?.images)?variant.images:[]).map(photo=>typeof photo==='string'?{src:photo,label:'Original product photo'}:photo).filter(photo=>photo?.src);
   if(primary&&!images.some(photo=>photo.src===primary))images.unshift({src:primary,label:'Original front pack'});
-  if(p.id==='catalog-globtech-crea-pump'){
-   const userPhoto={src:'assets/globtech-crea-pump-user-photo.jpg',label:'User supplied Crea Pump photo',alt:'User supplied photo of the Globe-Tech Crea Pump Pineapple Charge 300 g with Globe-Tech tumbler'};
-   if(!images.some(photo=>photo.src===userPhoto.src))images.push(userPhoto);
-  }
   const seen=new Set();
   return images.filter(photo=>{if(seen.has(photo.src))return false;seen.add(photo.src);return true}).slice(0,4);
  };
  const photoCopy=(photo,variant)=>{
   const label=String(photo.label||'').toLowerCase();
-  if(/user supplied/.test(label))return 'Your supplied photo of this Crea Pump pack with the Globe-Tech tumbler.';
   if(/fact|supplement|nutrition/.test(label))return 'Original label photo. Check the printed ingredient and serving details.';
   if(/back|direction|label/.test(label))return 'Original back-of-pack photo. Check the ingredients and directions printed on this pack.';
   if(/front|official|pack/.test(label))return 'Selected pack: '+(variant.catalogLabel||variant.label)+'.';
@@ -827,7 +822,6 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   if(!slides.length)slides.push({tag:'PACK PHOTO',title:'Photo not available',copy:'A verified photo of this exact pack is not on file yet.',image:'',alt:p.name+' '+variant.label+' product photo unavailable'});
   photoIndex=Math.min(photoIndex,slides.length-1);
   const slide=slides[photoIndex],facts=packFacts(p,current);
-  stage.classList.toggle('mvn-detail-stage--lifestyle-photo',/user supplied/i.test(slide.tag));
   stage.innerHTML=window.mvnSafeHTML('<figure class="mvn-product-story-card"><div class="mvn-product-story-visual">'+(slide.image?'<img src="'+safe(slide.image)+'" alt="'+safe(slide.alt)+'" loading="eager">':'<div class="mvn-story-no-image">'+safe(slide.copy)+'</div>')+'</div><figcaption class="mvn-product-story-copy"><span class="mvn-product-story-tag">'+safe(slide.tag)+'</span><h3>'+safe(p.name)+'</h3><p>'+safe(slide.copy)+'</p></figcaption></figure>');
   root.querySelector('#detail-price').innerHTML=window.mvnSafeHTML(priceMarkup(variant));
   const factsNode=root.querySelector('#detail-pack-facts');factsNode.textContent=facts;factsNode.hidden=!facts;
@@ -835,7 +829,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   packButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.mvnPack)===current)));
   photoHost.hidden=slides.length<2;
   photoHost.innerHTML=window.mvnSafeHTML(slides.map((item,i)=>'<button type="button" class="mvn-story-choice" data-mvn-photo="'+i+'" aria-current="'+(i===photoIndex)+'" aria-label="View photo '+(i+1)+': '+safe(item.title)+'"><img src="'+safe(item.image)+'" alt="" loading="lazy"><span>'+safe(item.title)+'</span></button>').join(''));
-  note.textContent=photos.length?photos.length+' supplied photo'+(photos.length===1?'':'s')+' for this exact pack.':'A verified photo of this exact pack is not on file yet.';
+  note.textContent=slides.length>1?'Choose a photo to view another pack angle.':(!slides[0]?.image?'A verified photo of this exact pack is not on file yet.':'');
   photoHost.querySelectorAll('[data-mvn-photo]').forEach(button=>button.onclick=()=>{photoIndex=Number(button.dataset.mvnPhoto);update()});
  };
  packButtons.forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.mvnPack);photoIndex=0;update()}));
