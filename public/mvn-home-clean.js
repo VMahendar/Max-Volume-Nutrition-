@@ -82,33 +82,31 @@
   const hero=element('section','mvn-clean-hero');
   hero.setAttribute('aria-labelledby','mvn-clean-hero-title');
   const heroCopy=element('div');
-  const h1=element('h1','', 'Fuel your training.');h1.id='mvn-clean-hero-title';
-  heroCopy.append(element('p','mvn-clean-eyebrow',active?'CHRISTMAS & NEW YEAR 2026':'MAX VOLUME NUTRITION'),h1,
+  const h1=element('h1','', active?'Christmas Special':'Fuel your training.');h1.id='mvn-clean-hero-title';
+  heroCopy.append(element('p','mvn-clean-eyebrow',active?'LIMITED OFFER':'MAX VOLUME NUTRITION'),h1,
     element('p','',active?'Shop selected festive offers and free gifts through 31 December.':'Explore sports nutrition with clear prices and pack details.'),
-    link(active?'SHOP OFFERS':'SHOP THE COLLECTION',active?'#mvn-christmas-offers':'/shop.html',true));
+    link(active?'SHOP COMBOS':'SHOP THE COLLECTION',active?'#unicorn-combo-offer':'/shop.html',true));
   const heroFigure=element('figure');
   heroFigure.append(photo('/assets/sturdy-watermelon-front-card.webp','Original Unicorn Pro Series Sturdy Pre-Workout Watermelon 250 g',true),element('figcaption','','Featured range: Sturdy Pre-Workout'));
   hero.append(heroCopy,heroFigure);root.append(hero);
-  // Owner-approved original artwork: one linked, uncropped responsive banner.
-  const festiveLink=element('a','mvn-clean-festive-link');
-  festiveLink.href='#mvn-christmas-offers';
-  const festiveArt=photo('/assets/mvn-christmas-no-logo-20261218.webp','Max Volume Nutrition · Unicorn Pro Series and Glob-Tech · Christmas Crazy Deals · Limited-time offers end 31 December · Shop the deals',true);
-  festiveArt.width=1536;festiveArt.height=1024;
-  festiveLink.append(festiveArt);
-  const restoreHero=()=>{festiveLink.remove();hero.classList.remove('mvn-clean-festive');heroCopy.hidden=false;heroFigure.hidden=false;hero.setAttribute('aria-labelledby','mvn-clean-hero-title');hero.removeAttribute('aria-label');};
+  const standardFigure=heroFigure.firstElementChild;
   if(active){
-    hero.classList.add('mvn-clean-festive');
-    heroCopy.hidden=true;heroFigure.hidden=true;
-    hero.removeAttribute('aria-labelledby');
-    hero.setAttribute('aria-label','Christmas Crazy Deals');
-    festiveArt.addEventListener('error',restoreHero,{once:true});
-    hero.append(festiveLink);
+    hero.classList.add('mvn-clean-seasonal');
+    const whey=seasonal[4].media[0]?.cloneNode(true);
+    if(whey){
+      whey.loading='eager';
+      heroFigure.replaceChildren(whey);
+    }
   }
+  const restoreHero=()=>{
+    hero.classList.remove('mvn-clean-seasonal');
+    h1.textContent='Fuel your training.';
+    heroFigure.replaceChildren(standardFigure);
+  };
   const trust=element('nav','mvn-clean-trust');trust.setAttribute('aria-label','Shop with confidence');
   for(const [label,href] of [['Unicorn distributor certificate','/certificate.html'],['Globe-Tech distributor certificate','/globtech-certificate.html'],['Order support','/support.html']]){
     const a=element('a','',label);a.href=href;trust.append(a);
   }
-  root.append(trust);
   const section = (id,title,description,viewAll,combos=false) => {
     const s=element('section','mvn-clean-section');s.id=id;
     const heading=element('div','mvn-clean-section-head');const text=element('div');
@@ -228,12 +226,10 @@
     cardRefreshers.push(()=>{ready=true;update();});update();
   }
   if(active){
-    const offers=section('mvn-christmas-offers','Christmas offers','Globe-Tech · Free shaker with each eligible offer · Ends 31 December 2026');
-    seasonal.slice(0,4).forEach(item=>drawCard(item,offers.grid));
-    offers.s.append(element('p','mvn-clean-terms','Retail offers only. Product and gift availability must be confirmed before payment.'));
-    const combos=section('unicorn-combo-offer','Christmas combo offers','Unicorn Pro Series · Free gifts included · Ends 31 December 2026',null,true);
+    const combos=section('unicorn-combo-offer','Shop the combos','Unicorn Pro Series · Free gifts included',null,true);
     seasonal.slice(4).forEach(item=>drawCard(item,combos.grid));
   }
+  root.append(trust);
   const best=section('mvnBestSellersClean','Best sellers','Explore more of the MVN collection.','/shop.html');
   const regularPhoto = (p,v) => {
     const value=({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image||p.image;
