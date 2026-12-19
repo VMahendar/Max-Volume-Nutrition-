@@ -226,17 +226,11 @@
     cardRefreshers.push(()=>{ready=true;update();});update();
   }
   if(active){
-    const combos=section('unicorn-combo-offer','Shop the combos','Unicorn Pro Series · Free gifts included',null,true);
-    seasonal.slice(4).forEach(item=>drawCard(item,combos.grid));
-    const wheyStage=combos.grid.querySelector('.mvn-clean-media')?.cloneNode(true);
-    if(wheyStage){
-      const scene=element('div','mvn-clean-combos mvn-clean-hero-scene');
-      const frame=element('div','mvn-clean-offer-card');
-      for(const img of wheyStage.querySelectorAll('img')) img.loading='eager';
-      frame.append(wheyStage);
-      scene.append(frame);
-      heroFigure.replaceChildren(scene);
-    }
+    const campaign=element('div');
+    campaign.id='mvn-seasonal-display';
+    campaign.append(byId('christmas-design').content.cloneNode(true));
+    root.before(campaign);
+    hero.remove();
   }
   root.append(trust);
   const best=section('mvnBestSellersClean','Best sellers','Explore more of the MVN collection.','/shop.html');
@@ -277,5 +271,5 @@
   const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(ns,'path');path.setAttribute('fill','currentColor');path.setAttribute('d','M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.5 14.8l-.3-.2-2.7.7.7-2.6-.2-.4A8.1 8.1 0 0 1 12 3.9Zm-3.3 4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.6l-.8-1.7Z');svg.append(path);floating.append(svg);document.body.append(floating);
   // Re-evaluate expiration if a visitor leaves the page open over midnight.
-  if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{byId('mvn-christmas-offers')?.remove();byId('unicorn-combo-offer')?.remove();heroCopy.querySelector('.mvn-clean-eyebrow').textContent='MAX VOLUME NUTRITION';heroCopy.querySelector('p:not(.mvn-clean-eyebrow)').textContent='Explore sports nutrition with clear prices and pack details.';restoreHero();const cta=heroCopy.querySelector('a');cta.href='/shop.html';cta.textContent='SHOP THE COLLECTION';},delay+1000);}
+  if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{byId('mvn-seasonal-display')?.remove();root.prepend(hero);byId('mvn-christmas-offers')?.remove();byId('unicorn-combo-offer')?.remove();heroCopy.querySelector('.mvn-clean-eyebrow').textContent='MAX VOLUME NUTRITION';heroCopy.querySelector('p:not(.mvn-clean-eyebrow)').textContent='Explore sports nutrition with clear prices and pack details.';restoreHero();const cta=heroCopy.querySelector('a');cta.href='/shop.html';cta.textContent='SHOP THE COLLECTION';},delay+1000);}
 })();
