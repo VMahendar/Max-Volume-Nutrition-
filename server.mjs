@@ -169,7 +169,9 @@ if(/^\/assets\/homepage\/[a-f0-9]{64}\.(?:png|jpg|webp)$/.test(u.pathname)&&['GE
  const image=db.prepare('SELECT type,content FROM homepage_images WHERE path=?').get(u.pathname.slice(1));
  if(!image)fail(404,'Image not found.');
  res.writeHead(200,{'Content-Type':image.type,'Cache-Control':'public, max-age=31536000, immutable'});
- return res.end(req.method==='HEAD'?undefined:normalizeImageDensity(image.content));
+ // Original upload URLs are content-addressed and immutable. DPI is a distinct
+ // delivery variant so owner downloads still match the stored original hash.
+ return res.end(req.method==='HEAD'?undefined:(u.searchParams.get('dpi')==='300'&&process.env.STAGING_MODE!=='true'?normalizeImageDensity(image.content):image.content));
 }
 if(u.searchParams.get('visual_builder')==='1'){
  if(!canonicalBuilderPage(u.pathname))fail(404,'This page is not supported in the visual builder.');
@@ -751,6 +753,9 @@ if(process.env.STAGING_MODE!=='true'){
 if(process.env.STAGING_MODE!=='true'){
  if(['.png','.jpg','.jpeg','.webp'].includes(extension))file=normalizeImageDensity(file);
  else if(['.html','.svg'].includes(extension)&&file.includes('data:image/'))file=Buffer.from(normalizeEmbeddedMedia(file.toString('utf8')));
+ if(extension==='.html'&&!u.searchParams.has('homepage_editor')&&!u.searchParams.has('visual_builder')&&!u.searchParams.has('carousel_preview')&&file.includes('assets/homepage/')){
+  file=Buffer.from(file.toString('utf8').replace(/(\/?assets\/homepage\/[a-f0-9]{64}\.(?:png|jpg|webp))(?![?a-zA-Z0-9.])/g,'$1?dpi=300'));
+ }
 }
 let payload=file;
 if(['.css','.js','.svg','.json','.xml'].includes(extension)&&file.length>1024&&

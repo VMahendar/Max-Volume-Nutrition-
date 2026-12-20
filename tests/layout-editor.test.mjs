@@ -1,3 +1,4 @@
+import {normalizeImageDensity} from '../deploy/image-density.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -44,6 +45,7 @@ test('owner editor authenticates, saves private drafts, publishes safely and per
   const content=readFileSync('public/icons/app-192.png');
   result=await request('/api/admin/homepage-images',{content:content.toString('base64')},cookie);assert.equal(result.status,201);const image=(await result.json()).path;
   const served=await request('/'+image);assert.equal(served.headers.get('content-type'),'image/png');assert.deepEqual(Buffer.from(await served.arrayBuffer()),content);
+  const densityVariant=await request('/'+image+'?dpi=300');assert.deepEqual(Buffer.from(await densityVariant.arrayBuffer()),normalizeImageDensity(content));
   assert.equal((await request('/api/admin/homepage-images',{content:Buffer.from('<svg>not an image</svg>').toString('base64')},cookie)).status,400);
   assert.equal((await request('/api/admin/homepage-design',{action:'save',design:{...empty,fields:{bannerImage:image}}},cookie)).status,200);
   assert.equal((await request('/api/admin/homepage-design',{action:'save',design:{...empty,fields:{bannerImage:'../secret.png'}}},cookie)).status,400);
