@@ -1,7 +1,7 @@
 // MVN 300 DPI metadata standard. Pixel data stays intact; no re-encoding or
 // upscaling of original product labels, photographs, logos or certificates.
-import {readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
-import {join,resolve,relative} from 'node:path';
+import {readFileSync,readdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
 const DPI=300, PPM=Math.round(DPI/0.0254), PNG=Buffer.from([137,80,78,71,13,10,26,10]), EXIF=Buffer.from('Exif\0\0','binary');
 const crcTable=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0});
 function crc32(b){let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
@@ -57,11 +57,13 @@ function webpDensity(b){
  const body=Buffer.concat(chunks.map(x=>webpChunk(x.type,x.data))),header=Buffer.alloc(12);header.write('RIFF');header.writeUInt32LE(body.length+4,4);header.write('WEBP',8);return Buffer.concat([header,body])
 }
 export function normalizeImageDensity(input){const b=Buffer.isBuffer(input)?input:Buffer.from(input);try{if(b.subarray(0,8).equals(PNG))return pngDensity(b);if(b[0]===255&&b[1]===216)return jpegDensity(b);if(b.length>=12&&b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP')return webpDensity(b)}catch(e){console.warn('MVN image density: kept original bytes:',e.message)}return b}
+// Normalize response copies; never mutate the approved source assets.
+export function normalizeEmbeddedMedia(text){return text.replace(/data:image\/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/]+={0,2})/gi,(full,data)=>{const bytes=Buffer.from(data,'base64'),next=normalizeImageDensity(bytes);return next.equals(bytes)?full:full.slice(0,full.indexOf(',')+1)+next.toString('base64')});}
 export function normalizePublicMedia(publicDir=resolve('public')){
- let checked=0,updated=0,embedded=0,unsupported=0;
+ let checked=0,requiresMetadata=0,embedded=0,unsupported=0;
  const walk=dir=>{for(const entry of readdirSync(dir,{withFileTypes:true})){const path=join(dir,entry.name);if(entry.isDirectory()){walk(path);continue}if(!entry.isFile())continue;
- if(/\.(png|jpe?g|webp)$/i.test(path)){checked++;const old=readFileSync(path),next=normalizeImageDensity(old);if(!next.equals(old)){writeFileSync(path,next);updated++}}
+ if(/\.(png|jpe?g|webp)$/i.test(path)){checked++;const old=readFileSync(path),next=normalizeImageDensity(old);if(!next.equals(old))requiresMetadata++}
  else if(/\.(avif|gif|ico)$/i.test(path))unsupported++;
- else if(/\.(html|svg)$/i.test(path)){const old=readFileSync(path,'utf8'),next=old.replace(/data:image\/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/]+={0,2})/gi,(full,data)=>{const bytes=Buffer.from(data,'base64'),n=normalizeImageDensity(bytes);if(n.equals(bytes))return full;embedded++;return full.slice(0,full.indexOf(',')+1)+n.toString('base64')});if(next!==old){writeFileSync(path,next);const mirror=resolve(publicDir,'..',relative(publicDir,path));if(existsSync(mirror)&&readFileSync(mirror,'utf8')===old)writeFileSync(mirror,next)}}
- }};walk(publicDir);console.log('MVN media: checked '+checked+' PNG/JPEG/WebP; updated '+updated+'; embedded '+embedded+'; other raster formats unchanged '+unsupported);return {checked,updated,embedded,unsupported}
+ else if(/\.(html|svg)$/i.test(path)){const old=readFileSync(path,'utf8');if(normalizeEmbeddedMedia(old)!==old)embedded++}
+ }};walk(publicDir);console.log('MVN media audit: checked '+checked+' PNG/JPEG/WebP assets; '+requiresMetadata+' receive metadata at delivery; '+embedded+' embedded media documents; '+unsupported+' other raster formats unchanged. All source files preserved.');return {checked,requiresMetadata,embedded,unsupported};
 }

@@ -1,11 +1,13 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {resolve} from 'node:path';import {spawn} from 'node:child_process';import {createHmac} from 'node:crypto';
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {resolve} from 'node:path';import {spawn} from 'node:child_process';import {createHmac} from 'node:crypto';import {normalizeImageDensity} from '../deploy/image-density.mjs';
 test('HTTP checkout reserves inventory, verifies payment, and accepts duplicate webhooks',async()=>{
 const dir=mkdtempSync(resolve(tmpdir(),'mvn-test-'));mkdirSync(resolve(dir,'data'));mkdirSync(resolve(dir,'public'));
+const photo=readFileSync(resolve('public/assets/mvn-christmas/winter.png'));writeFileSync(resolve(dir,'public/quality-test.png'),photo);
 writeFileSync(resolve(dir,'data/products.json'),JSON.stringify([{name:'Test Product',variants:[{id:'a',label:'Chocolate',pricePaise:10000,stock:1}]}]));
 writeFileSync(resolve(dir,'data/store.json'),JSON.stringify({address:'Test business address',supportEmail:'test@example.com',serviceStates:['Tamil Nadu'],shippingPaise:500}));
 const port=34871,origin='http://localhost:'+port;
 const child=spawn(process.execPath,['--import',resolve('tests/mock-provider.mjs'),resolve('server.mjs')],{cwd:dir,env:{...process.env,PORT:String(port),PUBLIC_ORIGIN:origin,PAYMENTS_ENABLED:'true',POLICIES_APPROVED:'true',RAZORPAY_KEY_ID:'rzp_test_fixture',RAZORPAY_TESTED:'true',RAZORPAY_KEY_SECRET:'fixture-secret',RAZORPAY_WEBHOOK_SECRET:'fixture-webhook',DATA_DIR:resolve(dir,'runtime')},stdio:['ignore','pipe','pipe']});
 try{await new Promise((ok,no)=>{const timer=setTimeout(()=>no(Error('Server startup timeout')),5000);child.stdout.once('data',()=>{clearTimeout(timer);ok();});child.once('exit',()=>no(Error('Server exited')));});
+const servedPhoto=await fetch(origin+'/quality-test.png');assert.equal(servedPhoto.status,200);assert.deepEqual(Buffer.from(await servedPhoto.arrayBuffer()),normalizeImageDensity(photo));assert.deepEqual(readFileSync(resolve(dir,'public/quality-test.png')),photo,'source bytes remain intact');
 for(const method of ['GET','HEAD']){
  const paused=await fetch(origin+'/mobile-app.html?source=google',{method,redirect:'manual'});
  assert.equal(paused.status,302);
