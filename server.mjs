@@ -1,6 +1,7 @@
 import {orderMessageReady,startOrderMessageScheduler} from './order-status-messages.mjs';
 import {responseSecurity,nonceTemplateScripts} from './security-headers.mjs';
 import './deploy/prepare-product-media.mjs';
+import {normalizeImageDensity} from './deploy/image-density.mjs';
 import {defaultCarousel,validateCarousel,carouselMedia,renderInitialCarousel,optimizeHomeAssets} from './homepage-carousel.mjs';
 import {validateHomepageDesign,homepageOrder} from './homepage-design.mjs';
 import {validateVisualBuilder,canonicalBuilderPage} from './site-builder.mjs';
@@ -168,7 +169,7 @@ if(/^\/assets\/homepage\/[a-f0-9]{64}\.(?:png|jpg|webp)$/.test(u.pathname)&&['GE
  const image=db.prepare('SELECT type,content FROM homepage_images WHERE path=?').get(u.pathname.slice(1));
  if(!image)fail(404,'Image not found.');
  res.writeHead(200,{'Content-Type':image.type,'Cache-Control':'public, max-age=31536000, immutable'});
- return res.end(req.method==='HEAD'?undefined:image.content);
+ return res.end(req.method==='HEAD'?undefined:normalizeImageDensity(image.content));
 }
 if(u.searchParams.get('visual_builder')==='1'){
  if(!canonicalBuilderPage(u.pathname))fail(404,'This page is not supported in the visual builder.');
@@ -185,7 +186,7 @@ if(['/', '/index.html'].includes(u.pathname)&&u.searchParams.get('homepage_edito
  res.setHeader('X-Robots-Tag','noindex,nofollow');
 }
 if(/^\/assets\/updates\/[a-z0-9-]+\.jpg$/.test(u.pathname)&&['GET','HEAD'].includes(req.method)){
- const image=db.prepare('SELECT content FROM store_update_images WHERE path=?').get(u.pathname.slice(1));if(!image)fail(404,'Image not found.');res.writeHead(200,{'Content-Type':'image/jpeg'});return res.end(req.method==='HEAD'?undefined:image.content);
+ const image=db.prepare('SELECT content FROM store_update_images WHERE path=?').get(u.pathname.slice(1));if(!image)fail(404,'Image not found.');res.writeHead(200,{'Content-Type':'image/jpeg'});return res.end(req.method==='HEAD'?undefined:normalizeImageDensity(image.content));
 }
 if(u.pathname.startsWith('/api/')){
 const forwarded=String(req.headers['x-forwarded-for']||'').split(',').at(-1).trim();const ip=process.env.TRUST_PROXY==='true'&&isIP(forwarded)?forwarded:req.socket.remoteAddress;if(!rate('general:'+ip,240))fail(429,'Please try again in a minute.');if(['POST','DELETE'].includes(req.method)&&!['/api/webhook','/api/marketing/unsubscribe','/api/whatsapp/store-updates','/api/reviews/whatsapp-webhook'].includes(u.pathname)&&req.headers.origin!==origin)fail(403,'Request origin not allowed.');const user=C.session(req),path=u.pathname;

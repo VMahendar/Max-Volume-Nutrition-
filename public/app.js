@@ -172,7 +172,7 @@ function swapPhoto(host,src,name){
  if(!img){img=document.createElement("img");img.loading="lazy";img.alt=name;host.insertBefore(img,placeholder)}
  img.onerror=()=>{img.hidden=true;placeholder.hidden=false;hideFailedPackPhoto(img)};
  img.onload=()=>{img.hidden=false;placeholder.hidden=true};
- img.hidden=false;placeholder.hidden=true;img.src=src;
+ img.hidden=false;placeholder.hidden=true;img.removeAttribute("srcset");img.src=src;
 }
 function bestRetailOffer(v){
  const subtotal=Math.round(v.price*100);let best=null;
@@ -249,7 +249,7 @@ function shopCardFacts(p,index){
 }
 
 function card(p){
-const featured=displayVariant(p);const originalCover=coverImage(p,featured);const cover=failedPackPhotos.has(originalCover)?'':originalCover;const thumbnail=smallCardImages[cover]||cover;const pic=cover?'<img loading="lazy" decoding="async" src="'+safe(thumbnail)+'" alt="'+safe(p.name)+'"><div class="placeholder" hidden><b>'+safe(p.name)+'</b>Photo coming soon</div>':'<div class="placeholder"><b>'+safe(p.name)+'</b>Correct pack photo being verified</div>';
+const featured=displayVariant(p);const originalCover=coverImage(p,featured);const cover=failedPackPhotos.has(originalCover)?'':originalCover;const thumbnail=smallCardImages[cover]||cover;const pic=cover?'<img loading="lazy" decoding="async" src="'+safe(thumbnail)+'"'+(thumbnail!==cover?' srcset="'+safe(thumbnail)+' 1x, '+safe(cover)+' 2x"':'')+' alt="'+safe(p.name)+'"><div class="placeholder" hidden><b>'+safe(p.name)+'</b>Photo coming soon</div>':'<div class="placeholder"><b>'+safe(p.name)+'</b>Correct pack photo being verified</div>';
 return '<article class="card"><div class="photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+pic+'</div><div class="info"><small>'+safe(p.brand||'Unicorn Pro Series')+'</small><h3>'+(seoProductDetailUrls[p.id]?'<a href="'+safe(seoProductDetailUrls[p.id])+'">'+safe(p.name)+'</a>':safe(p.name))+'</h3><p>'+safe(p.desc)+'</p><label class="variant-label" for="v-'+p.id+'">FLAVOUR / PACK SIZE</label><select id="v-'+p.id+'" class="variant">'+finderOptionsFor(p).map(({v,i})=>'<option value="'+i+'"'+(i===featured?' selected':'')+'>'+safe(v.label)+'</option>').join("")+'</select><div class="price" id="price-'+p.id+'">'+shopCardPrice(p,featured)+'</div>'+(finder?'<p class="finder-stock">'+finderStockLabel(p.variants[featured])+'</p>':'')+'<p class="pack-label-facts">'+shopCardFacts(p,featured)+'</p><button class="details-link" type="button" data-detail="'+p.id+'">VIEW PRODUCT DETAILS →</button><button class="add" data-id="'+p.id+'"'+(p.variants[featured].price===null?' hidden':'')+'>ADD TO CART</button><a class="quote-action" href="'+safe(enquiryURL(p,p.variants[featured]))+'" target="_blank" rel="noopener noreferrer"'+(isFullShop&&!document.body.classList.contains('app-store')||p.variants[featured].price===null?'':' hidden')+'>'+(isFullShop&&!document.body.classList.contains('app-store')?'WHATSAPP TO ORDER ↗':'ASK FOR PRICE ON WHATSAPP ↗')+'</a></div></article>';
 }
 

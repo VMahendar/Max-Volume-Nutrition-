@@ -73,3 +73,7 @@ if(existsSync(backSource)){
  mkdirSync(dirname(studioTarget),{recursive:true});
  if(!existsSync(studioTarget)||readFileSync(studioTarget,'utf8')!==studioSvg)writeFileSync(studioTarget,studioSvg);
 }
+
+// Normalize metadata on all local public assets after materializing originals.
+import {normalizePublicMedia} from './image-density.mjs';
+normalizePublicMedia();
