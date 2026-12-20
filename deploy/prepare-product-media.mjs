@@ -3,6 +3,7 @@
 // transport their exact bytes; generated files remain same-origin site assets.
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
+import {normalizeImageDensity} from './image-density.mjs';
 const media=[
  ...Object.entries(JSON.parse(readFileSync(new URL('../data/homepage-responsive-media.json',import.meta.url),'utf8'))).map(([,photo])=>{
   const compact=photo.srcset.split(' ')[0];
@@ -40,9 +41,10 @@ for(const [source,target] of media){
  const webp=image.toString('ascii',0,4)==='RIFF'&&image.toString('ascii',8,12)==='WEBP';
  const avif=image.toString('ascii',4,8)==='ftyp'&&image.toString('ascii',8,12)==='avif';
  if(!webp&&!avif)throw Error('Invalid source product image: '+source);
- if(existsSync(to)&&readFileSync(to).equals(image))continue;
+ const normalized=normalizeImageDensity(image);
+ if(existsSync(to)&&readFileSync(to).equals(normalized))continue;
  mkdirSync(dirname(to),{recursive:true});
- writeFileSync(to,image);
+ writeFileSync(to,normalized);
 }
 
 
@@ -55,7 +57,7 @@ for(const [source,target] of media){
 const backSource=resolve('data/image-assets/sturdy-watermelon-back.webp.b64');
 const studioTarget=resolve('public/assets/sturdy-watermelon-back-studio.svg');
 if(existsSync(backSource)){
- const pixels=readFileSync(backSource,'utf8').trim();
+ const pixels=normalizeImageDensity(Buffer.from(readFileSync(backSource,'utf8').trim(),'base64')).toString('base64');
  const studioSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="Original Sturdy Pre-Workout back label photographed on a softly lit studio surface">
 <defs>
  <radialGradient id="ambient"><stop offset="0" stop-color="#d8d1c7" stop-opacity=".35"/><stop offset="1" stop-color="#d8d1c7" stop-opacity="0"/></radialGradient>
@@ -74,6 +76,4 @@ if(existsSync(backSource)){
  if(!existsSync(studioTarget)||readFileSync(studioTarget,'utf8')!==studioSvg)writeFileSync(studioTarget,studioSvg);
 }
 
-// Normalize metadata on all local public assets after materializing originals.
-import {normalizePublicMedia} from './image-density.mjs';
-normalizePublicMedia();
+
