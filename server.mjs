@@ -746,8 +746,12 @@ if(process.env.STAGING_MODE!=='true'){
 }
 // Compress text assets; never recompress existing WebP, AVIF, PNG or JPEG.
 // The Vary header keeps CDN/browser variants separate and correctly reusable.
-if(['.png','.jpg','.jpeg','.webp'].includes(extension))file=normalizeImageDensity(file);
-else if(['.html','.svg'].includes(extension)&&file.includes('data:image/'))file=Buffer.from(normalizeEmbeddedMedia(file.toString('utf8')));
+// Private staging is an exact source preview. Production delivers the 300 DPI
+// metadata standard; originals remain byte-exact for owner verification.
+if(process.env.STAGING_MODE!=='true'){
+ if(['.png','.jpg','.jpeg','.webp'].includes(extension))file=normalizeImageDensity(file);
+ else if(['.html','.svg'].includes(extension)&&file.includes('data:image/'))file=Buffer.from(normalizeEmbeddedMedia(file.toString('utf8')));
+}
 let payload=file;
 if(['.css','.js','.svg','.json','.xml'].includes(extension)&&file.length>1024&&
    ['GET','HEAD'].includes(req.method)){
