@@ -397,6 +397,27 @@ if(!setting('unicorn-creatine-100g-20261221'))tx(()=>{
  audit('system','catalogue.pack.correct','pro-creatine',{newVariants:creatine100Ids,retiredVariants:previous.filter(v=>!creatine100Ids.includes(v.id)).map(v=>v.id),stock:'confirm quantity'});
  set('unicorn-creatine-100g-20261221',true);
 });
+// Apply the owner's December 21 retail and gift correction once. Do not alter
+// inventory, trade tiers, historical order payloads or other prices.
+if(!setting('mvn-approved-retail-gifts-20261221'))tx(()=>{
+ const row=db.prepare("SELECT data FROM products WHERE id='pro-creatine'").get();
+ if(row){
+  const p=JSON.parse(row.data);
+  for(const v of p.variants)if(creatine100Ids.includes(v.id)){v.pricePaise=44900;delete v.mrpPaise;}
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),'pro-creatine');
+ }
+ for(const approved of JSON.parse(readFileSync(new URL('./deploy/seasonal-products-20261214.json',import.meta.url),'utf8'))){
+  const row=db.prepare('SELECT data FROM products WHERE id=?').get(approved.id);if(!row)continue;
+  const p=JSON.parse(row.data);
+  for(const v of p.variants){const newVariant=approved.variants.find(x=>x.id===v.id);if(!newVariant)continue;
+   v.label=newVariant.label;v.gifts=newVariant.gifts;
+   if(v.id==='xmas26-whey-coffee-combo'){v.image=newVariant.image;p.image=approved.image;}
+  }
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),p.id);
+ }
+ audit('system','catalogue.retail-gifts.correct','retail',{creatinePricePaise:44900,inventory:'unchanged'});
+ set('mvn-approved-retail-gifts-20261221',true);
+});
 // Update saved carousel art without wiping owner layout/other settings.
 if(!setting('creatine-100g-carousel-20261221'))tx(()=>{
  for(const key of ['homepageCarouselPublishedV1','homepageCarouselDraftV1']){

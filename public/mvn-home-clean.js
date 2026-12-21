@@ -137,7 +137,7 @@
     const hit=records.get(selected.sku);
     if(!hit||!validPrice(hit.v.pricePaise))return null;
     if(item.gift){
-      if(Date.now()>=END||hit.v.pricePaise!==item.price||!norm(hit.v.label).includes(norm(item.giftLabel)))return null;
+      if(Date.now()>=END||!hit.v.id.startsWith('xmas26-')||!Array.isArray(hit.v.gifts)||!hit.v.gifts.length)return null;
     }
     return hit;
   }
@@ -145,7 +145,7 @@
     const card=element('article','mvn-clean-card');
     const media=element('div','mvn-clean-media');
     if(item.gift) card.classList.add('mvn-clean-offer-card');
-    const [main,...gifts]=(item.media||[]).filter(Boolean);
+    let [main,...gifts]=(item.media||[]).filter(Boolean);
     if(main){main.classList.add('mvn-clean-main');media.append(main);}
     media.dataset.giftCount=String(gifts.length);
     if(gifts.length===1){gifts[0].classList.add('mvn-clean-gift-photo');media.append(gifts[0]);}
@@ -169,13 +169,23 @@
     const orderLink=comboCards[item.comboIndex]?.querySelector('a[href^="https://wa.me/"]');
     const availability=link(orderLink?'CHECK ON WHATSAPP':'CHECK AVAILABILITY',orderLink?.href || '/support.html');availability.hidden=true;
     const status=element('p','mvn-clean-status','Checking price and stock…');status.setAttribute('role','status');
-    body.append(priceBox,giftsText,button,availability,status);card.append(item.scene || media,body);grid.append(card);
+    body.append(priceBox,giftsText,button,availability,status);card.append(media,body);grid.append(card);
     let ready=false;
     const setStatus=(message,error=false)=>{status.textContent=message;status.hidden=!message;status.dataset.error=String(error);};
     const update=()=>{
       if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=current.pack;}
       if(current.image&&main?.tagName.toLowerCase()==='img'){main.removeAttribute('srcset');main.src=current.image;main.alt=item.name+' · '+current.pack;}
       const hit=selectedRecord(item,current);
+      if(item.gift&&hit){
+        const source=hit.v.image||hit.p.image;
+        if(source){main=photo('/'+source.replace(/^\//,''),item.name+' · '+current.pack);main.classList.add('mvn-clean-main');}
+        const verifiedGifts=hit.v.gifts.map(g=>photo('/'+g.image.replace(/^\//,''),g.name));
+        const group=element('div','mvn-clean-gift-group');
+        for(const image of verifiedGifts){const figure=element('figure');figure.append(image);group.append(figure);}
+        media.replaceChildren(...(main?[main]:[]),group);
+        media.dataset.giftCount=String(verifiedGifts.length);
+        giftsText.textContent=hit.v.gifts.length+' free gift'+(hit.v.gifts.length===1?'':'s')+' · '+hit.v.gifts.map(g=>g.name).join(' + ');
+      }
       const price=hit?.v.pricePaise;
       // Only display a verified catalogue MRP for the exact whey pack.
       const mrp=hit?.v.mrpPaise;
@@ -232,7 +242,8 @@
     const gift=(src,alt)=>photo(src,alt);
     for(const item of seasonal){
       const grid=item.comboIndex!==undefined?combos.grid:campaign.grid;
-      if(item.family.startsWith('globtech-')){const original=item.media[0];item.media=[original,gift('/assets/mvn-globtech-owner-shaker-hd-300.webp','Original Globe-Tech shaker')].filter(Boolean);}
+      // Pending catalogue: no offer imagery or gifts until verified by API.
+      item.media=[];
       
       drawCard(item,grid);
     }

@@ -12,10 +12,16 @@
     "variants": [
       {
         "id": "xmas26-globtech-creatine",
-        "label": "400 g · Unflavored · Free shaker",
+        "label": "400 g · Unflavored · Free Globe-Tech shaker",
         "pricePaise": 169900,
         "mrpPaise": 249900,
-        "image": "assets/globtech-creatine-monohydrate-official.webp"
+        "image": "assets/globtech-creatine-monohydrate-official.webp",
+        "gifts": [
+          {
+            "name": "Globe-Tech shaker",
+            "image": "assets/mvn-globtech-owner-shaker-hd-300.webp"
+          }
+        ]
       }
     ]
   },
@@ -32,10 +38,24 @@
     "variants": [
       {
         "id": "xmas26-globtech-crea-pump",
-        "label": "300 g · Pineapple Charge · Free shaker",
+        "label": "300 g · Pineapple Charge · Free Globe-Tech shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 179900,
         "mrpPaise": 299900,
-        "image": "assets/globtech-crea-pump-official.webp"
+        "image": "assets/globtech-crea-pump-official.webp",
+        "gifts": [
+          {
+            "name": "Globe-Tech shaker",
+            "image": "assets/mvn-globtech-owner-shaker-hd-300.webp"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       }
     ]
   },
@@ -52,10 +72,24 @@
     "variants": [
       {
         "id": "xmas26-globtech-amino",
-        "label": "300 g · Tropical Guava · Free shaker",
+        "label": "300 g · Tropical Guava · Free Globe-Tech shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 259900,
         "mrpPaise": 399900,
-        "image": "assets/globtech-amino-lean-edge-official.webp"
+        "image": "assets/globtech-amino-lean-edge-official.webp",
+        "gifts": [
+          {
+            "name": "Globe-Tech shaker",
+            "image": "assets/mvn-globtech-owner-shaker-hd-300.webp"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       }
     ]
   },
@@ -72,17 +106,45 @@
     "variants": [
       {
         "id": "xmas26-force-pineapple",
-        "label": "400 g · Pineapple Voltage · Free shaker",
+        "label": "400 g · Pineapple Voltage · Free Globe-Tech shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 259900,
         "mrpPaise": 419900,
-        "image": "assets/globtech-f1-2-official.webp"
+        "image": "assets/globtech-f1-2-official.webp",
+        "gifts": [
+          {
+            "name": "Globe-Tech shaker",
+            "image": "assets/mvn-globtech-owner-shaker-hd-300.webp"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       },
       {
         "id": "xmas26-force-berry",
-        "label": "400 g · Red Fusion Berry · Free shaker",
+        "label": "400 g · Red Fusion Berry · Free Globe-Tech shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 259900,
         "mrpPaise": 419900,
-        "image": "assets/globtech-force-1-red-official.webp"
+        "image": "assets/globtech-force-1-red-official.webp",
+        "gifts": [
+          {
+            "name": "Globe-Tech shaker",
+            "image": "assets/mvn-globtech-owner-shaker-hd-300.webp"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       }
     ]
   },
@@ -93,16 +155,34 @@
     "category": "whey",
     "subtitle": "Christmas offer · Ends 31 December 2026 IST",
     "description": "Retail seasonal offer. See the variant label for the included gifts. Subject to confirmed stock and delivery availability.",
-    "image": "assets/mvn-hero-whey-cutout.png",
+    "image": "assets/mvn-owner-potency-whey-coffee-5lb.webp",
     "hsn": null,
     "gstRateBps": null,
     "variants": [
       {
         "id": "xmas26-whey-coffee-combo",
-        "label": "5 lb · Coffee · Free creatine 100 g + shaker + MB oats 50 g + MB protein bar (20 g protein)",
+        "label": "5 lb · Coffee · Free Pro Creatine 100 g + Unicorn Pro Series shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 460000,
         "mrpPaise": null,
-        "image": "assets/mvn-hero-whey-cutout.png"
+        "image": "assets/mvn-owner-potency-whey-coffee-5lb.webp",
+        "gifts": [
+          {
+            "name": "Pro Creatine 100 g",
+            "image": "assets/mvn-owner-pro-creatine-blueberry-100g.png"
+          },
+          {
+            "name": "Unicorn Pro Series shaker",
+            "image": "assets/unicorn-pro-series-shakers-cutout.png"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       }
     ]
   },
@@ -119,10 +199,28 @@
     "variants": [
       {
         "id": "xmas26-mass-3kg-combo",
-        "label": "3 kg · Double Rich Chocolate · Free Musclevite multivitamin + shaker + MB oats 50 g + MB Choco Almond bar (20 g protein)",
+        "label": "3 kg · Double Rich Chocolate · Free Musclevite multivitamin + Unicorn Pro Series shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 209900,
         "mrpPaise": 429900,
-        "image": "assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp"
+        "image": "assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp",
+        "gifts": [
+          {
+            "name": "Musclevite multivitamin",
+            "image": "assets/mvn-owner-musclevite-60-tabs.webp"
+          },
+          {
+            "name": "Unicorn Pro Series shaker",
+            "image": "assets/unicorn-pro-series-shakers-cutout.png"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       }
     ]
   },
@@ -139,10 +237,28 @@
     "variants": [
       {
         "id": "xmas26-mass-5kg-combo",
-        "label": "5 kg · Double Rich Chocolate · Free shaker + MB protein bar + MB oats 50 g",
+        "label": "5 kg · Double Rich Chocolate · Free Musclevite multivitamin + Unicorn Pro Series shaker + MB High Protein Oats 50 g + MB Choco Almond bar (20 g protein)",
         "pricePaise": 309900,
         "mrpPaise": 658000,
-        "image": "assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp"
+        "image": "assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp",
+        "gifts": [
+          {
+            "name": "Musclevite multivitamin",
+            "image": "assets/mvn-owner-musclevite-60-tabs.webp"
+          },
+          {
+            "name": "Unicorn Pro Series shaker",
+            "image": "assets/unicorn-pro-series-shakers-cutout.png"
+          },
+          {
+            "name": "MB High Protein Oats 50 g",
+            "image": "assets/mvn-owner-mb-oats-50g.webp"
+          },
+          {
+            "name": "MB Choco Almond bar (20 g protein)",
+            "image": "assets/mvn-owner-mb-bar-choco-almond.webp"
+          }
+        ]
       }
     ]
   }

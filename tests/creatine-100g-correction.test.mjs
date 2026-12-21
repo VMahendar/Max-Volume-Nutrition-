@@ -14,11 +14,12 @@ test('retire stale 250 g SKUs without transferring inventory, MRP or historic or
   c.db.prepare("UPDATE products SET data=? WHERE id='pro-creatine'").run(JSON.stringify(p));
   for(const id of sku){c.db.prepare('DELETE FROM inventory WHERE variant_id=?').run(id);c.db.prepare('INSERT INTO inventory(variant_id,on_hand) VALUES(?,?)').run(id.replace('-100g',''),12);}
   c.db.prepare("DELETE FROM settings WHERE key='unicorn-creatine-100g-20261221'").run();
+  c.db.prepare("DELETE FROM settings WHERE key='mvn-approved-retail-gifts-20261221'").run();
   c.db.close();c=openCommerce(dir);
   const result=c.catalogue(null).find(p=>p.id==='pro-creatine');
   assert.deepEqual(result.variants.map(v=>v.id),sku);
   assert.deepEqual(result.variants.map(v=>v.label),['100 g · Blueberry','100 g · Cranberry']);
-  assert.deepEqual(result.variants.map(v=>v.stock),[null,null]);assert.deepEqual(result.variants.map(v=>v.pricePaise),[89900,89900]);
+  assert.deepEqual(result.variants.map(v=>v.stock),[null,null]);assert.deepEqual(result.variants.map(v=>v.pricePaise),[44900,44900]);
   assert.equal(result.variants[0].image,'assets/mvn-owner-pro-creatine-blueberry-100g.png');
   assert.equal(result.variants[1].image,null);assert.ok(result.variants.every(v=>!v.mrpPaise));
   assert.equal(c.db.prepare("SELECT on_hand FROM inventory WHERE variant_id='creatine-blueberry'").get().on_hand,12,'retain historical rows');

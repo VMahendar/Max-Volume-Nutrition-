@@ -352,3 +352,25 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero-scene .mvn-clea
  #mvn-clean-home .mvn-clean-seasonal {gap:14px;text-align:center}
  #mvn-clean-home .mvn-clean-seasonal p {margin-inline:auto}
 }
+
+/* Owner-approved unified product cards: no clipped or layered pack artwork. */
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-grid,
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media,
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media {display:grid!important;position:relative!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:clamp(135px,14vw,215px) 76px!important;aspect-ratio:auto!important;height:auto!important;padding:12px!important;gap:10px!important;background:#fff!important;overflow:visible!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-main,
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-main {position:static!important;transform:none!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;filter:none!important;mix-blend-mode:normal!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-gift-group,
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media>.mvn-clean-gift-group{position:static!important;transform:none!important;width:100%!important;height:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;padding:6px!important;gap:6px!important;background:#f5f3f0!important;border-radius:8px!important;mix-blend-mode:normal!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-gift-group figure{margin:0!important;min-height:0!important;min-width:0!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-gift-group figure img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-gift{color:#35312c!important;background:#f4f1eb!important;border-color:#ded4c5!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-card {border:1px solid #e0dcd5!important;border-radius:10px!important;box-shadow:none!important;background:white!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-primary{background:#222!important;color:#fff!important;border-color:#222!important;}
+@media(max-width:767px){
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-grid,
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-offer-card .mvn-clean-media,
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media{grid-template-rows:132px 58px!important;padding:8px!important;gap:5px!important;}
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos .mvn-clean-offer-card .mvn-clean-media[data-gift-count]>.mvn-clean-gift-group{position:static!important;width:100%!important;height:100%!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;}

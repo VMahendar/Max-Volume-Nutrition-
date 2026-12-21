@@ -11,7 +11,7 @@ test('homepage best sellers matches shop cards and original product photography'
  const section=home.match(/<section class="mvn-preview-best mvn-home-featured"[\s\S]*?<\/section>/)?.[0];
  assert.ok(section,'Best Sellers section present');
  assert.equal((section.match(/class="mvn-best-product"/g)||[]).length,4);
- for(const src of ['mvn-hero-whey-cutout-card.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','sturdy-watermelon-front-card.webp','globtech-creatine-monohydrate-official.webp']){
+ for(const src of ['mvn-owner-potency-whey-coffee-5lb.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','sturdy-watermelon-front-card.webp','globtech-creatine-monohydrate-official.webp']){
   assert.ok(section.includes(src),'homepage Best Sellers uses '+src);
   assert.ok((shop+readFileSync('public/app.js','utf8')).includes(src),'Shop All uses '+src);
  }
@@ -19,5 +19,5 @@ test('homepage best sellers matches shop cards and original product photography'
  assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/object-fit:contain/);
- assert.match(home,/assets\/mvn-hero-whey-cutout-card\.webp/,'approved hero pack is used');
+ assert.match(home,/assets\/mvn-owner-potency-whey-coffee-5lb\.webp/,'approved hero pack is used');
 });

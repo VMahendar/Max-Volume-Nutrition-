@@ -5,7 +5,7 @@ const P=[
 {id:"whey",name:"Potency Whey",cat:"whey",size:"5 lbs",featuredIndex:1,variants:[{label:"Chocolate · 5 lbs",price:4600,mrp:8599,img:null},{label:"Coffee · 5 lbs",price:4600,mrp:8599,img:"assets/mvn-owner-potency-whey-coffee-5lb.webp"}],desc:"Premium whey protein for daily training and recovery.",img:""},
 {id:"mass",name:"Nitro Mass",cat:"mass",featuredIndex:1,variants:[{label:"3 kg · Double Rich Chocolate",price:2100,mrp:4299,img:"assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp"},{label:"5 kg · Bucket",price:3499,mrp:6580,img:"assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp"}],desc:"Mass gainer available in two pack sizes.",img:""},
 {id:"pre",name:"Sturdy Pre-Workout",cat:"pre",variants:[{label:"Watermelon · 250 g",price:1800,mrp:2199,img:"assets/sturdy-watermelon-front.webp",images:[{src:"assets/sturdy-watermelon-front.webp",label:"Front"},{src:"assets/sturdy-watermelon-back.webp",label:"Original back label"}]}],desc:"Pre-workout formula for your training routine.",img:""},
-{id:"creatine100g",name:"Pro Creatine",cat:"creatine",featuredIndex:0,variants:[{label:"Blueberry · 100 g",price:899,img:"assets/mvn-owner-pro-creatine-blueberry-100g.png"},{label:"Cranberry · 100 g",price:899,img:null}],desc:"Unicorn Pro Series Pro Creatine 100 g. Choose your exact flavour.",img:null},
+{id:"creatine100g",name:"Pro Creatine",cat:"creatine",featuredIndex:0,variants:[{label:"Blueberry · 100 g",price:449,img:"assets/mvn-owner-pro-creatine-blueberry-100g.png"},{label:"Cranberry · 100 g",price:449,img:null}],desc:"Unicorn Pro Series Pro Creatine 100 g. Choose your exact flavour.",img:null},
 {id:"vitamins",name:"Musclevite Multivitamin",cat:"vitamins",variants:[{label:"60 tablets",price:400,img:"assets/mvn-owner-musclevite-60-tabs.webp",images:[{src:"assets/mvn-owner-musclevite-60-tabs.webp",label:"Front of bottle",alt:"Unicorn Pro Series Musclevite Multivitamin 60 tablets front bottle"},{src:"assets/musclevite-facts-20261116.webp",label:"Supplement facts",alt:"Original Musclevite 60-tablet supplement facts panel"},{src:"assets/musclevite-back.webp",label:"Directions and batch label",alt:"Original Musclevite directions, batch and printed MRP label"}]}],desc:"Multivitamin and multimineral supplement. Each bottle contains 60 tablets.",img:""}
 ];
 
@@ -43,7 +43,7 @@ async function refreshRetailPrices(){
   if(v.price!==price||(v.mrp??null)!==mrp)changed=true;
   const stock=Number.isSafeInteger(current.stock)&&current.stock>=0?current.stock:null;
   if(v.stock!==stock||v.catalogLabel!==current.label)changed=true;
-  v.stock=stock;v.catalogLabel=current.label||v.label;
+  v.stock=stock;v.catalogLabel=current.label||v.label;v.gifts=Array.isArray(current.gifts)?current.gifts:[];
   v.price=price;delete v.mrp;if(mrp!==null)v.mrp=mrp;
  }
  return changed;
@@ -242,6 +242,11 @@ function packFacts(p,index){const fact=packLabelFacts[retailVariantIds[p.id]?.[N
 
 /* Exact selected pack, current retail price, verified MRP and serving count. */
 function isChristmasPack(p,v){return Date.now()<Date.parse('2027-01-01T00:00:00+05:30')&&p.id?.startsWith('catalog-xmas26-')&&/free /i.test(v.label||'');}
+function giftListMarkup(v,quantity=1){
+ const gifts=Array.isArray(v.gifts)?v.gifts:[];
+ if(!gifts.length)return '';
+ return '<div class="mvn-included-gifts"><b>Included free gifts</b><ul>'+gifts.map(g=>'<li><img src="'+safe(g.image)+'" alt="'+safe(g.name)+'" width="48" height="48"><span>'+safe(g.name)+(quantity>1?' × '+quantity:'')+'</span><strong>FREE ₹0</strong></li>').join('')+'</ul></div>';
+}
 function shopCardPrice(p,index){
  const v=p.variants[Number(index)];
  if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0){const servings=packFacts(p,index).match(/(\d+) servings per pack/i);const amount=servings&&Number(servings[1])>0?Math.round(v.price/Number(servings[1])):null;return priceMarkup(v)+(amount!==null?'<span class="shop-per-serving" style="display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#e6f7eb;color:#087637;font-weight:700">'+money(amount)+'/serving</span>':'');}
@@ -251,7 +256,7 @@ function shopCardPrice(p,index){
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return (isChristmasPack(p,v)?'<span class="mvn-seasonal-deal">LIMITED-TIME CHRISTMAS OFFER</span>':'')+'<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
  (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
- (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>':'')+retailOfferMarkup(v);
+ (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>'+giftListMarkup(v):'')+retailOfferMarkup(v);
 }
 function shopCardFacts(p,index){
  const facts=packFacts(p,index);
@@ -490,7 +495,7 @@ for(const [k,qty] of Object.entries(cart)){
  const image=coverImage(p,k.split('|')[1]);
  const photo=image?'<img class="cart-pack-photo" src="'+safe(image)+'" alt="" width="64" height="64" style="flex:none;object-fit:contain">':'';
  html+='<div class="row"><div style="display:flex;align-items:center;gap:12px">'+photo+
-  '<div><b>'+safe(p.name)+'</b><small>'+safe(v.label)+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Stock and gifts confirmed by our team':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+
+  '<div><b>'+safe(p.name)+'</b><small>'+safe(v.label)+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Stock and gifts confirmed by our team':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
   '<div class="qty"><button data-minus="'+k+'" aria-label="Decrease quantity">−</button><span>'+qty+
   '</span><button data-plus="'+k+'" aria-label="Increase quantity"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button><strong>'+money(v.price*qty)+'</strong></div></div>';
 }
