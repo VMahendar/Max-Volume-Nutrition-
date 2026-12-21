@@ -176,9 +176,9 @@
       if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=current.pack;}
       if(current.image&&main?.tagName.toLowerCase()==='img'){main.removeAttribute('srcset');main.src=current.image;main.alt=item.name+' · '+current.pack;}
       const hit=selectedRecord(item,current);
-      const price=item.gift?item.price:hit?.v.pricePaise;
+      const price=hit?.v.pricePaise;
       // Only display a verified catalogue MRP for the exact whey pack.
-      const mrp=item.gift?(item.mrp ?? records.get(current.base)?.v.mrpPaise):hit?.v.mrpPaise;
+      const mrp=hit?.v.mrpPaise;
       priceBox.replaceChildren();
       const row=element('div','mvn-clean-price-row');
       row.append(element('strong','',validPrice(price)?rupees(price):'Price to confirm'));
@@ -186,16 +186,17 @@
       priceBox.append(row);
       const saving=element('div','mvn-clean-savings');
       if(validPrice(price)&&validPrice(mrp)&&mrp>price){
-        saving.append(element('span','mvn-clean-off',Math.floor((mrp-price)*100/mrp)+'% OFF'),element('span','mvn-clean-save','Save '+rupees(mrp-price)));
+        saving.append(element('span','mvn-clean-off',Math.round((mrp-price)*100/mrp)+'% OFF'),element('span','mvn-clean-save','Save '+rupees(mrp-price)));
       }
       if(saving.childElementCount)priceBox.append(saving);
-      const canBuy=!!hit&&Number.isSafeInteger(hit.v.stock)&&hit.v.stock>0;
+      giftsText.hidden=!hit||!item.gift;
+      const canBuy=!!hit&&(hit.v.stock===null||hit.v.stock>0);
       button.hidden=ready&&!canBuy&&hit?.v.stock!==0;
       availability.hidden=!button.hidden;
       button.disabled=!canBuy;
       button.textContent=ready&&hit?.v.stock===0?'OUT OF STOCK':'ADD TO CART';
       if(!ready)setStatus('Checking price and stock…');
-      else if(canBuy)setStatus('');
+      else if(canBuy)setStatus(hit.v.stock===null?'Stock and included gifts confirmed before acceptance.':'In stock');
       else if(hit?.v.stock===0)setStatus('Currently out of stock.');
       else setStatus(item.gift?'Offer stock pending confirmation.':'Current availability needs confirmation.');
     };
@@ -209,12 +210,12 @@
       try{
         indexCatalog(await getCatalog());
         const fresh=selectedRecord(item,current);
-        if(!fresh||!(fresh.v.stock>0)||fresh.v.pricePaise!==initial.v.pricePaise)throw Error('Price or availability changed. Please review the card.');
+        if(!fresh||fresh.v.stock===0||fresh.v.pricePaise!==initial.v.pricePaise)throw Error('Price or availability changed. Please review the card.');
         // Existing app.js listener validates again, updates mvn-cart-v2, and opens its drawer.
         // A completion timeout prevents a stuck UI if the original listener was removed.
         const message=await new Promise(resolve=>{
           const timeout=setTimeout(()=>resolve('Cart could not be confirmed. Check your cart before trying again.'),20000);
-          document.dispatchEvent(new CustomEvent('mvn:finder-add',{detail:{variantId:wanted,pricePaise:fresh.v.pricePaise,complete:error=>{clearTimeout(timeout);resolve(error||'');}}}));
+          document.dispatchEvent(new CustomEvent('mvn:finder-add',{detail:{variantId:wanted,pricePaise:fresh.v.pricePaise,allowUnknown:true,complete:error=>{clearTimeout(timeout);resolve(error||'');}}}));
         });
         completed=!message;
         if(message)throw Error(message);
@@ -226,11 +227,15 @@
     cardRefreshers.push(()=>{ready=true;update();});update();
   }
   if(active){
-    const campaign=element('div');
-    campaign.id='mvn-seasonal-display';
-    campaign.append(byId('christmas-design').content.cloneNode(true));
-    root.before(campaign);
-    hero.remove();
+    const campaign=section('mvn-christmas-offers','Globe-Tech offers','Free shaker with each eligible pack · through 31 December.','/shop.html?brand=globtech');
+    const combos=section('unicorn-combo-offer','Combo offers','Original supplement packs and included gifts · through 31 December.','/shop.html?brand=unicorn',true);
+    const gift=(src,alt)=>photo(src,alt);
+    for(const item of seasonal){
+      const grid=item.comboIndex!==undefined?combos.grid:campaign.grid;
+      if(item.family.startsWith('globtech-')){const original=item.media[0];item.media=[original,gift('/assets/mvn-globtech-owner-shaker-hd-300.webp','Original Globe-Tech shaker')].filter(Boolean);}
+      
+      drawCard(item,grid);
+    }
   }
   root.append(trust);
   const best=section('mvnBestSellersClean','Best sellers','Explore more of the MVN collection.','/shop.html');
@@ -240,8 +245,8 @@
     return photo(value.startsWith('/')?value:'/'+value,p.name+' · '+v.label);
   };
   const renderBest=()=>{
-    const excluded=new Set(active?['potency-whey','nitro-mass','globtech-creatine','globtech-crea-pump','globtech-amino','globtech-force-1','sturdy-pre']:['sturdy-pre']);
-    const excludedNames=new Set(active?['potency whey','nitro mass','nitro mass gainer','creatine monohydrate','crea pump','amino lean edge','force 1 pre-workout','sturdy pre-workout']:['sturdy pre-workout']);
+    const excluded=new Set(active?['potency-whey','nitro-mass','globtech-creatine','globtech-crea-pump','globtech-amino','globtech-force-1']:[]);
+    const excludedNames=new Set(active?['potency whey','nitro mass','nitro mass gainer','creatine monohydrate','crea pump','amino lean edge','force 1 pre-workout']:[]);
     const seen=new Set();
     for(const p of catalog){
       if(excluded.has(p.id)||excludedNames.has(norm(p.name))||p.id.startsWith('xmas26-')||/combo|christmas/i.test(p.name))continue;
@@ -271,5 +276,6 @@
   const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(ns,'path');path.setAttribute('fill','currentColor');path.setAttribute('d','M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.5 14.8l-.3-.2-2.7.7.7-2.6-.2-.4A8.1 8.1 0 0 1 12 3.9Zm-3.3 4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.6l-.8-1.7Z');svg.append(path);floating.append(svg);document.body.append(floating);
   // Re-evaluate expiration if a visitor leaves the page open over midnight.
-  if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{byId('mvn-seasonal-display')?.remove();root.prepend(hero);byId('mvn-christmas-offers')?.remove();byId('unicorn-combo-offer')?.remove();heroCopy.querySelector('.mvn-clean-eyebrow').textContent='MAX VOLUME NUTRITION';heroCopy.querySelector('p:not(.mvn-clean-eyebrow)').textContent='Explore sports nutrition with clear prices and pack details.';restoreHero();const cta=heroCopy.querySelector('a');cta.href='/shop.html';cta.textContent='SHOP THE COLLECTION';},delay+1000);}
+  if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{byId('mvn-seasonal-display')?.remove();if(!hero.isConnected)root.prepend(hero);byId('mvn-christmas-offers')?.remove();byId('unicorn-combo-offer')?.remove();heroCopy.querySelector('.mvn-clean-eyebrow').textContent='MAX VOLUME NUTRITION';heroCopy.querySelector('p:not(.mvn-clean-eyebrow)').textContent='Explore sports nutrition with clear prices and pack details.';restoreHero();const cta=heroCopy.querySelector('a');cta.href='/shop.html';cta.textContent='SHOP THE COLLECTION';},delay+1000);}
 })();
+

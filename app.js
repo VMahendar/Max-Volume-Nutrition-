@@ -2,7 +2,7 @@
    Prices are customer-facing INR amounts. Wholesale prices must NEVER be embedded in public JS. */
 const PHONE="917708830513";
 const P=[
-{id:"whey",name:"Potency Whey",cat:"whey",size:"5 lbs",featuredIndex:1,variants:[{label:"Chocolate · 5 lbs",price:5500,mrp:8599,img:null},{label:"Coffee · 5 lbs",price:5500,mrp:8599,img:"assets/mvn-owner-potency-whey-coffee-5lb.webp"}],desc:"Premium whey protein for daily training and recovery.",img:""},
+{id:"whey",name:"Potency Whey",cat:"whey",size:"5 lbs",featuredIndex:1,variants:[{label:"Chocolate · 5 lbs",price:4600,mrp:8599,img:null},{label:"Coffee · 5 lbs",price:4600,mrp:8599,img:"assets/mvn-owner-potency-whey-coffee-5lb.webp"}],desc:"Premium whey protein for daily training and recovery.",img:""},
 {id:"mass",name:"Nitro Mass",cat:"mass",featuredIndex:1,variants:[{label:"3 kg · Double Rich Chocolate",price:2100,mrp:4299,img:"assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp"},{label:"5 kg · Bucket",price:3499,mrp:6580,img:"assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp"}],desc:"Mass gainer available in two pack sizes.",img:""},
 {id:"pre",name:"Sturdy Pre-Workout",cat:"pre",variants:[{label:"Watermelon · 250 g",price:1800,mrp:2199,img:"assets/sturdy-watermelon-front.webp",images:[{src:"assets/sturdy-watermelon-front.webp",label:"Front"},{src:"assets/sturdy-watermelon-back.webp",label:"Original back label"}]}],desc:"Pre-workout formula for your training routine.",img:""},
 {id:"creatine",name:"Pro Creatine",cat:"creatine",featuredIndex:0,variants:[{label:"Blueberry · 250 g",price:899,mrp:1499,img:"assets/mvn-creatine-blueberry-official-250g.webp"},{label:"Cranberry · 250 g",price:899,mrp:1499,img:"assets/pro-creatine.png"}],desc:"Creatine supplement in two flavour options.",img:""},
@@ -27,22 +27,23 @@ async function refreshRetailPrices(){
   const packs=(product.variants||[]).filter(v=>v.pricePaise===null||(Number.isSafeInteger(v.pricePaise)&&v.pricePaise>0));
   if(!packs.length||packs.every(v=>mappedIds.has(v.id)))continue;
   const id='catalog-'+product.id;if(!/^[a-z0-9-]+$/.test(id))continue;
-  let item=P.find(p=>p.id===id);if(!item){item={id,name:product.name,brand:product.brand,cat:['whey','mass','pre','creatine','vitamins','amino'].includes(product.category)?product.category:'other',desc:product.description||product.subtitle||'',img:product.image||'',variants:[]};P.push(item);changed=true;}
+  let item=P.find(p=>p.id===id);if(!item){item={id,name:product.name,brand:product.brand,cat:({'protein':'whey','mass gainer':'mass','pre-workout':'pre','multivitamin':'vitamins','vitamins':'vitamins','whey':'whey','mass':'mass','pre':'pre','creatine':'creatine','amino':'amino'})[String(product.category).toLowerCase()]||'other',desc:product.description||product.subtitle||'',img:product.image||'',variants:[]};P.push(item);changed=true;}
   if(item.name!==product.name||item.brand!==product.brand||item.desc!==(product.description||product.subtitle||'')||item.img!==(product.image||''))changed=true;
   item.name=product.name;item.brand=product.brand;item.desc=product.description||product.subtitle||'';item.img=product.image||'';
   const previous=new Map(item.variants.map((v,i)=>[retailVariantIds[id]?.[i],v]));
   changed=true;
-  item.variants=packs.map(v=>({...previous.get(v.id),label:v.label,price:v.pricePaise===null?null:v.pricePaise/100,img:v.image||product.image||'',...(Number.isSafeInteger(v.mrpPaise)?{mrp:v.mrpPaise/100}:{})}));retailVariantIds[id]=packs.map(v=>v.id);
+  const ids=[...(retailVariantIds[id]||[])];for(const v of packs)if(!ids.includes(v.id))ids.push(v.id);
+  item.variants=ids.map(variantId=>{const v=packs.find(x=>x.id===variantId);return v?{...previous.get(v.id),label:v.label,price:v.pricePaise===null?null:v.pricePaise/100,img:v.image||(packs.length===1?product.image:'')||'',images:v.images||[],...(Number.isSafeInteger(v.mrpPaise)?{mrp:v.mrpPaise/100}:{})}:{...previous.get(variantId),label:previous.get(variantId)?.label||'Unavailable',price:null,stock:0};});retailVariantIds[id]=ids;
  }
  const variants=new Map(data.products.flatMap(p=>p.variants||[]).map(v=>[v.id,v]));
- const updates=P.flatMap(p=>p.variants.map((v,index)=>{const current=variants.get(retailVariantIds[p.id][index]);if(!current||(current.pricePaise!==null&&(!Number.isSafeInteger(current.pricePaise)||current.pricePaise<=0)))throw Error('A selected pack needs price confirmation. Please contact our team.');return {v,current}}));
+ const updates=P.flatMap(p=>p.variants.map((v,index)=>{const current=variants.get(retailVariantIds[p.id][index]);if(!current||(current.pricePaise!==null&&(!Number.isSafeInteger(current.pricePaise)||current.pricePaise<=0)))return {v,current:{pricePaise:null,stock:0,label:v.label}};return {v,current}}));
  for(const {v,current} of updates){
   const price=current.pricePaise===null?null:current.pricePaise/100;
-  const mrp=Number.isSafeInteger(current.mrpPaise)&&current.mrpPaise>current.pricePaise?current.mrpPaise/100:(Number.isSafeInteger(v.mrp)&&v.mrp>price?v.mrp:null);
+  const mrp=Number.isSafeInteger(current.mrpPaise)&&current.mrpPaise>current.pricePaise?current.mrpPaise/100:null;
   if(v.price!==price||(v.mrp??null)!==mrp)changed=true;
   const stock=Number.isSafeInteger(current.stock)&&current.stock>=0?current.stock:null;
   if(v.stock!==stock||v.catalogLabel!==current.label)changed=true;
-  v.stock=stock;v.catalogLabel=current.label;
+  v.stock=stock;v.catalogLabel=current.label||v.label;
   v.price=price;delete v.mrp;if(mrp!==null)v.mrp=mrp;
  }
  return changed;
@@ -129,7 +130,7 @@ const failedPackPhotos=new Set();
 function visiblePackOptions(p){
  // A missing or broken photograph must not hide a real, priced supplement.
  // Keep exact-size/flavour product photos optional; never substitute another pack.
- return p.variants.map((v,i)=>({v,i})).filter(({v})=>v.price===null||(Number.isFinite(v.price)&&v.price>0));
+ return p.variants.map((v,i)=>({v,i})).filter(({v})=>v.price===null?(!p.id.startsWith("catalog-xmas26-")&&v.stock!==0):(Number.isFinite(v.price)&&v.price>0));
 }
 function displayVariant(p){
  const options=visiblePackOptions(p),matching=finderOptionsFor(p).filter(({v})=>matchesPrice(v));
@@ -163,6 +164,17 @@ try{const v=JSON.parse(localStorage.getItem("mvn-cart-v2")||"{}");if(v&&typeof v
 function getItem(k){if(!/^[a-z0-9-]+\|[0-9]+$/.test(k))return null;const [id,i]=k.split("|");const p=P.find(x=>x.id===id),v=p&&p.variants[Number(i)];return p&&v&&Number.isFinite(v.price)&&v.price>0?{p,v}:null}
 cart=Object.fromEntries(Object.entries(cart).filter(([k,v])=>/^[a-z0-9-]+\|[0-9]+$/.test(k)&&Number.isSafeInteger(v)&&v>0&&v<=999));
 function persist(){try{localStorage.setItem("mvn-cart-v2",JSON.stringify(cart))}catch{}drawCart()}
+function packCartQuantity(variantId){return Object.entries(cart).reduce((sum,[key,qty])=>{const [id,i]=key.split('|');return sum+(retailVariantIds[id]?.[Number(i)]===variantId?qty:0)},0)}
+function cartLimit(v){return Number.isSafeInteger(v.stock)?Math.min(100,Math.max(0,v.stock)):100}
+async function addVerifiedPack(variantId,quantity=1,expectedPrice){
+ await refreshRetailPrices();
+ const pack=purchasedPack(variantId);
+ if(!pack||!Number.isFinite(pack.v.price)||pack.v.price<=0)throw Error('This pack is unavailable. Please select another pack.');
+ if(expectedPrice!==undefined&&Math.round(pack.v.price*100)!==expectedPrice)throw Error('Price updated. Please review the current price and try again.');
+ if(!Number.isSafeInteger(quantity)||quantity<1||packCartQuantity(variantId)+quantity>cartLimit(pack.v))throw Error('Requested quantity exceeds available stock or the 100-pack enquiry limit.');
+ const key=pack.p.id+'|'+pack.i;cart[key]=(cart[key]||0)+quantity;
+ persist();render();openBag();return pack;
+}
 function coverImage(p,i){const v=p.variants[Number(i)];return v&&Object.prototype.hasOwnProperty.call(v,"img")?(v.img||""):(p.img||"")}
 function swapPhoto(host,src,name){
  if(!host)return;
@@ -230,7 +242,7 @@ function globtechNutritionMarkup(p,index){
 function packFacts(p,index){const fact=packLabelFacts[retailVariantIds[p.id]?.[Number(index)]];return fact?"Pack label: "+fact:"";}
 
 /* Exact selected pack, current retail price, verified MRP and serving count. */
-function isChristmasPack(p,v){return p.brand==='Globe-Tech Nutrition'||(p.id==='mass'&&/^3 kg/i.test(v.label));}
+function isChristmasPack(p,v){return Date.now()<Date.parse('2027-01-01T00:00:00+05:30')&&p.id?.startsWith('catalog-xmas26-')&&/free /i.test(v.label||'');}
 function shopCardPrice(p,index){
  const v=p.variants[Number(index)];
  if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0){const servings=packFacts(p,index).match(/(\d+) servings per pack/i);const amount=servings&&Number(servings[1])>0?Math.round(v.price/Number(servings[1])):null;return priceMarkup(v)+(amount!==null?'<span class="shop-per-serving" style="display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#e6f7eb;color:#087637;font-weight:700">'+money(amount)+'/serving</span>':'');}
@@ -240,7 +252,7 @@ function shopCardPrice(p,index){
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return (isChristmasPack(p,v)?'<span class="mvn-seasonal-deal">LIMITED-TIME CHRISTMAS OFFER</span>':'')+'<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
  (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
- (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+(p.brand==='Globe-Tech Nutrition'?'FREE SHAKER':'FREE MULTIVITAMIN + SHAKER')+'</span>':'')+retailOfferMarkup(v);
+ (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>':'')+retailOfferMarkup(v);
 }
 function shopCardFacts(p,index){
  const facts=packFacts(p,index);
@@ -250,7 +262,7 @@ function shopCardFacts(p,index){
 
 function card(p){
 const featured=displayVariant(p);const originalCover=coverImage(p,featured);const cover=failedPackPhotos.has(originalCover)?'':originalCover;const thumbnail=smallCardImages[cover]||cover;const pic=cover?'<img loading="lazy" decoding="async" src="'+safe(thumbnail)+'"'+(thumbnail!==cover?' srcset="'+safe(thumbnail)+' 1x, '+safe(cover)+' 2x"':'')+' alt="'+safe(p.name)+'"><div class="placeholder" hidden><b>'+safe(p.name)+'</b>Photo coming soon</div>':'<div class="placeholder"><b>'+safe(p.name)+'</b>Correct pack photo being verified</div>';
-return '<article class="card"><div class="photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+pic+'</div><div class="info"><small>'+safe(p.brand||'Unicorn Pro Series')+'</small><h3>'+(seoProductDetailUrls[p.id]?'<a href="'+safe(seoProductDetailUrls[p.id])+'">'+safe(p.name)+'</a>':safe(p.name))+'</h3><p>'+safe(p.desc)+'</p><label class="variant-label" for="v-'+p.id+'">FLAVOUR / PACK SIZE</label><select id="v-'+p.id+'" class="variant">'+finderOptionsFor(p).map(({v,i})=>'<option value="'+i+'"'+(i===featured?' selected':'')+'>'+safe(v.label)+'</option>').join("")+'</select><div class="price" id="price-'+p.id+'">'+shopCardPrice(p,featured)+'</div>'+(finder?'<p class="finder-stock">'+finderStockLabel(p.variants[featured])+'</p>':'')+'<p class="pack-label-facts">'+shopCardFacts(p,featured)+'</p><button class="details-link" type="button" data-detail="'+p.id+'">VIEW PRODUCT DETAILS →</button><button class="add" data-id="'+p.id+'"'+(p.variants[featured].price===null?' hidden':'')+'>ADD TO CART</button><a class="quote-action" href="'+safe(enquiryURL(p,p.variants[featured]))+'" target="_blank" rel="noopener noreferrer"'+(isFullShop&&!document.body.classList.contains('app-store')||p.variants[featured].price===null?'':' hidden')+'>'+(isFullShop&&!document.body.classList.contains('app-store')?'WHATSAPP TO ORDER ↗':'ASK FOR PRICE ON WHATSAPP ↗')+'</a></div></article>';
+return '<article class="card"><div class="photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+pic+'</div><div class="info"><small>'+safe(p.brand||'Unicorn Pro Series')+'</small><h3>'+(seoProductDetailUrls[p.id]?'<a href="'+safe(seoProductDetailUrls[p.id])+'">'+safe(p.name)+'</a>':safe(p.name))+'</h3><p>'+safe(p.desc)+'</p><label class="variant-label" for="v-'+p.id+'">FLAVOUR / PACK SIZE</label><select id="v-'+p.id+'" class="variant">'+finderOptionsFor(p).map(({v,i})=>'<option value="'+i+'"'+(i===featured?' selected':'')+'>'+safe(v.label)+'</option>').join("")+'</select><div class="price" id="price-'+p.id+'">'+shopCardPrice(p,featured)+'</div>'+'<p class="finder-stock">'+(finderStockLabel(p.variants[featured])||'Confirm availability')+'</p>'+'<p class="pack-label-facts">'+shopCardFacts(p,featured)+'</p><button class="details-link" type="button" data-detail="'+p.id+'">VIEW PRODUCT DETAILS →</button><button class="add" data-id="'+p.id+'"'+(p.variants[featured].price===null?' hidden':'')+(p.variants[featured].stock===0?' disabled':'')+'>'+ (p.variants[featured].stock===0?'OUT OF STOCK':'ADD TO CART')+'</button><a class="quote-action" href="'+safe(enquiryURL(p,p.variants[featured]))+'" target="_blank" rel="noopener noreferrer"'+(p.variants[featured].price===null?'':' hidden')+'>'+'ASK FOR PRICE ON WHATSAPP ↗'+'</a></div></article>';
 }
 
 function installCategoryShortcuts(){
@@ -306,7 +318,7 @@ function renderPurchasedPacks(){
   : cards.map(item=>item.markup).join('');
  section.querySelector('#mvn-purchased-grid').innerHTML=window.mvnSafeHTML(html||'<p class="mvn-empty-packs">No purchased variants match this filter.</p>');
  document.body.classList.toggle('app-catalog-ready',all.length>0);
- section.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const pack=purchasedPack(b.dataset.add);if(!pack||pack.v.price===null)return;const key=pack.p.id+'|'+pack.i;cart[key]=Math.min(999,(cart[key]||0)+1);persist();openBag()});
+ section.querySelectorAll('[data-add]').forEach(b=>b.onclick=async()=>{const pack=purchasedPack(b.dataset.add);if(!pack||pack.v.price===null)return;b.disabled=true;try{await addVerifiedPack(b.dataset.add,1,Math.round(pack.v.price*100))}catch(error){alert(error.message);b.disabled=false}});
  section.querySelectorAll('[data-details]').forEach(b=>b.onclick=()=>{const pack=purchasedPack(b.dataset.details);if(pack)showDetail(pack.p.id,pack.i)});
  section.querySelectorAll('.mvn-purchased-photo img').forEach(img=>img.addEventListener('error',()=>hideFailedPackPhoto(img)));
 }
@@ -360,12 +372,7 @@ function renderAppProduct(){
   renderAppProduct();
   stage.querySelector('[aria-pressed="true"]')?.focus();
  });
- stage.querySelector(".app-product-add").onclick=()=>{
-  const cartKey=p.id+"|"+i;
-  cart[cartKey]=Math.min(999,(cart[cartKey]||0)+1);
-  persist();
-  openBag();
- };
+ stage.querySelector(".app-product-add").onclick=async()=>{try{await addVerifiedPack(retailVariantIds[p.id][i],1,Math.round(v.price*100))}catch(error){alert(error.message)}};
  stage.querySelector(".app-product-details").onclick=()=>showDetail(p.id,i);
 }
 
@@ -401,7 +408,7 @@ function renderSpotlight(){
  $('mvnSpotlightVariants').querySelectorAll('[data-mvn-variant]').forEach(button=>button.onclick=()=>{spotlightVariant=Number(button.dataset.mvnVariant);spotlightQty=1;renderSpotlight()});
  $('mvnSpotlightMinus').onclick=()=>{spotlightQty=Math.max(1,spotlightQty-1);renderSpotlight()};
  $('mvnSpotlightPlus').onclick=()=>{spotlightQty=Math.min(99,spotlightQty+1);renderSpotlight()};
- $('mvnSpotlightAdd').onclick=()=>{const key=p.id+'|'+item.i;cart[key]=Math.min(999,(cart[key]||0)+spotlightQty);persist();openBag()};
+ $('mvnSpotlightAdd').onclick=async()=>{try{await addVerifiedPack(retailVariantIds[p.id][item.i],spotlightQty,Math.round(v.price*100))}catch(error){alert(error.message)}};
  $('mvnSpotlightDetails').onclick=()=>showDetail(p.id,item.i);
 }
 
@@ -464,10 +471,13 @@ document.querySelectorAll("[data-cat]").forEach(button=>{const active=button.dat
 const filters=$("activeFilters");if(filters){filters.replaceChildren();for(const [label,clear] of [[q?"Search: "+q:"",()=>{q="";$("q").value="";}],[priceRange!=="all"?priceLabels[priceRange]:"",()=>{priceRange="all";$("priceRange").value="all";}]]){if(!label)continue;const button=document.createElement("button");button.type="button";button.textContent=label+" ×";button.setAttribute("aria-label","Clear "+label);button.onclick=()=>{clear();render()};filters.append(button)}filters.hidden=!filters.childElementCount;}
  document.querySelectorAll(".photo img").forEach(img=>img.addEventListener("error",()=>hideFailedPackPhoto(img)));
 $("resultText").textContent=items.length+" product range"+(items.length===1?"":"s")+" · choose pack and flavour";
-document.querySelectorAll(".variant").forEach(s=>s.addEventListener("change",()=>{const p=P.find(x=>x.id===s.id.slice(2));$("price-"+p.id).innerHTML=window.mvnSafeHTML(shopCardPrice(p,s.value));const facts=s.closest(".card").querySelector(".pack-label-facts");if(facts)facts.innerHTML=window.mvnSafeHTML(shopCardFacts(p,s.value));swapPhoto(s.closest(".card").querySelector(".photo"),coverImage(p,s.value),p.name);const v=p.variants[Number(s.value)],card=s.closest(".card");const availability=card.querySelector(".finder-stock");if(availability)availability.textContent=finderStockLabel(v);card.querySelector(".add").hidden=v.price===null;const quote=card.querySelector(".quote-action");quote.hidden=!(isFullShop&&!document.body.classList.contains('app-store'))&&v.price!==null;quote.href=enquiryURL(p,v)}));
+document.querySelectorAll(".variant").forEach(s=>s.addEventListener("change",()=>{const p=P.find(x=>x.id===s.id.slice(2));$("price-"+p.id).innerHTML=window.mvnSafeHTML(shopCardPrice(p,s.value));const facts=s.closest(".card").querySelector(".pack-label-facts");if(facts)facts.innerHTML=window.mvnSafeHTML(shopCardFacts(p,s.value));swapPhoto(s.closest(".card").querySelector(".photo"),coverImage(p,s.value),p.name);const v=p.variants[Number(s.value)],card=s.closest(".card");const availability=card.querySelector(".finder-stock");if(availability)availability.textContent=finderStockLabel(v);const add=card.querySelector('.add');add.hidden=v.price===null;add.disabled=v.stock===0;add.textContent=v.stock===0?'OUT OF STOCK':'ADD TO CART';const quote=card.querySelector(".quote-action");quote.hidden=v.price!==null;quote.href=enquiryURL(p,v)}));
 compactShopCards();
 document.querySelectorAll(".details-link").forEach(b=>b.addEventListener("click",()=>showDetail(b.dataset.detail,Number($("v-"+b.dataset.detail).value))));
-document.querySelectorAll(".add").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.id+"|"+$("v-"+b.dataset.id).value;if(!getItem(k))return;cart[k]=Math.min(999,(cart[k]||0)+1);persist();openBag()}));
+document.querySelectorAll("#grid button.add").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.id,i=Number($("v-"+id).value),v=P.find(p=>p.id===id)?.variants[i];if(!v)return;b.disabled=true;
+ const status=b.closest('.card').querySelector('.finder-stock');
+ try{await addVerifiedPack(retailVariantIds[id][i],1,Math.round(v.price*100));}catch(error){if(status)status.textContent=error.message;b.disabled=v.stock===0;}}));
+ document.dispatchEvent(new Event("mvn:catalog-render"));
 }
 function setCat(c){if(!Object.hasOwn(categoryNames,c))return;cat=c;document.querySelectorAll(".cats [data-cat],.mvn-quick-track [data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat===c));render();$("shop").scrollIntoView({behavior:"smooth"})}
 function totals(){let n=0,subtotal=0;for(const [k,qty] of Object.entries(cart)){const item=getItem(k);if(!item)continue;const quantity=Math.min(999,Math.max(0,Number(qty)||0));n+=quantity;subtotal+=item.v.price*quantity;}const discount=appliedOffer?.signature===cartSignature()&&appliedOffer.campaign.code===$("offerCode").value.trim().toUpperCase()&&Date.parse(appliedOffer.campaign.endsAt)>Date.now()?appliedOffer.discountPaise/100:0;return{n,subtotal,discount,total:subtotal-discount}}
@@ -476,14 +486,14 @@ const {n,subtotal,discount,total}=totals();$("count").textContent=n;if($("floati
 let html=n?"":'<p class="empty-cart">Your cart is empty. Choose your supplements to get started.</p>';
 for(const [k,qty] of Object.entries(cart)){
  const item=getItem(k);
- if(!item)continue;
+ if(!item){html+='<div class="row"><div><b>Unavailable pack</b><small>Remove this pack or reconnect to refresh the catalogue.</small></div><button type="button" data-remove-invalid="'+safe(k)+'">Remove</button></div>';continue;}
  const {p,v}=item;
  const image=coverImage(p,k.split('|')[1]);
  const photo=image?'<img class="cart-pack-photo" src="'+safe(image)+'" alt="" width="64" height="64" style="flex:none;object-fit:contain">':'';
  html+='<div class="row"><div style="display:flex;align-items:center;gap:12px">'+photo+
-  '<div><b>'+safe(p.name)+'</b><small>'+safe(v.label)+' · '+money(v.price)+'</small></div></div>'+
+  '<div><b>'+safe(p.name)+'</b><small>'+safe(v.label)+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Stock and gifts confirmed by our team':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+
   '<div class="qty"><button data-minus="'+k+'" aria-label="Decrease quantity">−</button><span>'+qty+
-  '</span><button data-plus="'+k+'" aria-label="Increase quantity">+</button><strong>'+money(v.price*qty)+'</strong></div></div>';
+  '</span><button data-plus="'+k+'" aria-label="Increase quantity"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button><strong>'+money(v.price*qty)+'</strong></div></div>';
 }
 const items=$("items");
 items.innerHTML=window.mvnSafeHTML(html);
@@ -492,9 +502,10 @@ for(const img of items.querySelectorAll(".cart-pack-photo")){
  if(img.complete&&!img.naturalWidth)img.remove();
 }
 $("cart-totals").innerHTML=window.mvnSafeHTML(n?'<div><span>Subtotal</span><b>'+money(subtotal)+'</b></div>'+(discount?'<div><span>Offer savings</span><b>−'+money(discount)+'</b></div><div><span>Products total</span><b>'+money(total)+'</b></div>':''):"");
-$("send").disabled=!n;
+$("send").disabled=!n||Object.entries(cart).some(([k,qty])=>{const item=getItem(k);return item&&qty>cartLimit(item.v)});
+document.querySelectorAll("[data-remove-invalid]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.removeInvalid];persist()});
 document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{const k=b.dataset.minus;cart[k]-=1;if(cart[k]<=0)delete cart[k];persist()});
-document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{const k=b.dataset.plus;cart[k]=Math.min(999,cart[k]+1);persist()});
+document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{const k=b.dataset.plus;const item=getItem(k);if(item&&cart[k]<cartLimit(item.v)){cart[k]++;persist()}});
 }
 let bagOpener=null,bagCloseTimer;
 function openBag(){
@@ -524,7 +535,7 @@ function closeBag(){
  drawer.inert=true;drawer.setAttribute("aria-hidden","true");
  bagCloseTimer=setTimeout(()=>{drawer.hidden=true;},300);
 }
-let retailLeadKey=crypto.randomUUID();
+let retailLeadKey=crypto.randomUUID(),lastLeadSignature="";
 const orderWhatsappChoice=$("orderWhatsappChoice");
 if(orderWhatsappChoice)fetch('/api/order-message-availability').then(response=>response.json()).then(data=>{
  orderWhatsappChoice.hidden=data.whatsapp!==true;
@@ -537,6 +548,7 @@ for(const id of ['customerName','customerAddress','customerCity','customerState'
 if(!$("checkoutFields").reportValidity()||!name||!/^[0-9]{10}$/.test(phone)||!address||!city||!state||!/^[1-9][0-9]{5}$/.test(pincode))return;
 const message=$("priceMessage");const previous=totals().total;$("send").disabled=true;message.textContent="Checking current prices…";
 try{await refreshRetailPrices();if($("offerCode").value.trim())await quoteOffer();drawCart();renderRecent();document.querySelectorAll('.variant').forEach(select=>{const p=P.find(item=>item.id===select.id.slice(2));$("price-"+p.id).innerHTML=window.mvnSafeHTML(shopCardPrice(p,select.value))});}catch(error){message.textContent=error.message;$("send").disabled=false;return;}
+if(Object.entries(cart).some(([key,qty])=>{const item=getItem(key);return !item||qty>cartLimit(item.v)})){message.textContent="Some packs are unavailable or exceed the current stock. Please review your cart.";return;}
 if(totals().total!==previous){message.textContent="Prices have been updated. Please review your cart total and confirm again.";$("send").disabled=false;return;}
 message.textContent="";
 entries=Object.entries(cart).filter(([k])=>getItem(k));if(!entries.length)return;
@@ -547,8 +559,9 @@ const msg="Hello Max Volume Nutrition, I would like to confirm my order request 
 let whatsappMessage=msg;
  try{
   const items=entries.map(([k,quantity])=>{const [id,index]=k.split('|');return {variantId:retailVariantIds[id][Number(index)],quantity};});
+  const signature=JSON.stringify({items,name,phone,address,city,state,pincode,payment,offerCode:$("offerCode").value.trim(),orderWhatsappOptIn:$("orderWhatsappOptIn")?.checked===true});if(signature!==lastLeadSignature){retailLeadKey=crypto.randomUUID();lastLeadSignature=signature;}
   const response=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestKey:retailLeadKey,kind:'retail',name,phone,address,city,state,pincode,paymentPreference:payment,items,offerCode:$("offerCode").value.trim(),acknowledgeStorage:$("leadConsent").checked,orderWhatsappOptIn:$("orderWhatsappOptIn")?.checked===true}),signal:AbortSignal.timeout(10000)});
-  const result=await response.json();if(!response.ok||!result.recorded)throw Error(result.error||'Enquiry not saved');
+  const result=await response.json();if(!response.ok||!result.recorded){message.textContent=result.error||'Enquiry not saved. Please review your selection.';$("send").disabled=false;return;}
   whatsappMessage+='\n\nOrder request reference: '+result.id;
   if(result.trackingToken){
    const link=location.origin+'/track-order.html#'+result.id+'.'+result.trackingToken;
@@ -561,7 +574,7 @@ let whatsappMessage=msg;
   }
   message.textContent='Your enquiry was recorded as '+result.id+'. WhatsApp will now open. Press Send to contact our team.';
  }catch(error){
-  message.textContent='Your enquiry was NOT saved on the website. Please press Send in WhatsApp to contact us directly.';
+  message.textContent='Your enquiry could not be saved. Retry when connected or use the separate support link.';$("send").disabled=false;return;
  }
  $("send").disabled=false;
  window.location.assign("https://wa.me/"+PHONE+"?text="+encodeURIComponent(whatsappMessage));
@@ -632,20 +645,20 @@ document.addEventListener("keydown",e=>{
 /* Homepage cards use the same verified retail catalogue and cart as the shop.
    Keep crawlable detail links as the fallback if live prices are unavailable. */
 /* Desktop campaign purchase panel: uses exact public catalogue variants and the existing cart. */
-if(isShowcaseHome)document.addEventListener('mvn:finder-add',async ({detail})=>{
- const {variantId,pricePaise,complete}=detail;
+document.addEventListener('mvn:finder-add',async ({detail})=>{
+ const {variantId,pricePaise,complete,allowUnknown=false,quantity=1}=detail;
  try{
   await refreshRetailPrices();
   const pack=purchasedPack(variantId);
-  if(!pack||!(pack.v.stock>0))throw Error('This pack is unavailable now. Rerun the quiz for current stock.');
+  if(!pack||(!(pack.v.stock>0)&&!(allowUnknown&&pack.v.stock===null)))throw Error('This pack is unavailable now. Please check stock.');
   if(Math.round(pack.v.price*100)!==pricePaise)throw Error('The price changed. Rerun the quiz for the current price.');
   const key=pack.p.id+'|'+pack.i;
   const otherQuantity=Object.entries(cart).reduce((total,[item,quantity])=>{
    const [product,index]=item.split('|');
    return total+(retailVariantIds[product]?.[Number(index)]===variantId?quantity:0);
   },0);
-  if(otherQuantity>=Math.min(999,pack.v.stock))throw Error('You already have the available quantity in your cart.');
-  cart[key]=(cart[key]||0)+1;
+  if(!Number.isSafeInteger(quantity)||quantity<1||otherQuantity+quantity>cartLimit(pack.v))throw Error('Requested quantity exceeds available stock or the enquiry limit.');
+  cart[key]=(cart[key]||0)+quantity;
   persist();complete();openBag();
  }catch(error){complete(error.message);}
 });
@@ -883,7 +896,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
  };
  packButtons.forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.mvnPack);photoIndex=0;update()}));
  root.querySelectorAll('[data-mvn-qty]').forEach(button=>button.addEventListener('click',()=>{quantity=Math.max(1,Math.min(99,quantity+Number(button.dataset.mvnQty)));update()}));
- const addToOrder=review=>{const key=p.id+'|'+current;cart[key]=Math.min(999,(cart[key]||0)+quantity);persist();dlg.close();openBag();if(review)$('#customerName')?.focus()};
+ const addToOrder=async review=>{const variant=p.variants[current],button=root.querySelector('#detail-add');button.disabled=true;try{await addVerifiedPack(retailVariantIds[p.id][current],quantity,Math.round(variant.price*100));dlg.close();if(review)$('#customerName')?.focus()}catch(error){root.querySelector('.mvn-detail-order-note').textContent=error.message;button.disabled=false}};
  root.querySelector('#detail-add').onclick=()=>addToOrder(false);root.querySelector('#detail-buy').onclick=()=>addToOrder(true);
  update();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
 }
@@ -902,7 +915,7 @@ function showDetail(id,chosenIndex){
  root.innerHTML=window.mvnSafeHTML('<div class="detail-layout"><div class="detail-photo">'+photo+'</div><div class="detail-copy"><span class="eyebrow dark">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.desc)+'</p><p class="detail-note">Product pack and flavour availability are confirmed before fulfilment. Front/back pack-label and ingredient photos will be added after verification; please request the current label when ordering.</p><label for="detail-variant">FLAVOUR / PACK SIZE</label><select id="detail-variant">'+options.map(({v,i})=>'<option value="'+i+'"'+(i===initialIndex?' selected':'')+'>'+safe(v.label)+'</option>').join("")+'</select><div class="price detail-price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><button class="primary" id="detail-add">ADD TO CART +</button></div></div>');
  swapPhoto(root.querySelector(".detail-photo"),coverImage(p,initialIndex),p.name);
  const sel=$("detail-variant");sel.onchange=()=>{$("detail-price").innerHTML=window.mvnSafeHTML(priceMarkup(p.variants[Number(sel.value)]));swapPhoto(root.querySelector(".detail-photo"),coverImage(p,sel.value),p.name)};
- $("detail-add").onclick=()=>{const k=p.id+"|"+sel.value;cart[k]=Math.min(999,(cart[k]||0)+1);persist();dlg.close();openBag()};
+ $("detail-add").onclick=async()=>{const i=Number(sel.value);try{await addVerifiedPack(retailVariantIds[p.id][i],1,Math.round(p.variants[i].price*100));dlg.close()}catch(error){alert(error.message)}};
  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
 }
 $("detailClose").onclick=()=>$("productDialog").close();

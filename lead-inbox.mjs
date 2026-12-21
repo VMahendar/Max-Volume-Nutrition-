@@ -1,6 +1,7 @@
 import {initializeOrderMessages,queueOrderMessage} from './order-status-messages.mjs';
 import {randomUUID,randomBytes,timingSafeEqual} from 'node:crypto';
 import {clean,fail,hash,integer} from './commerce.mjs';
+import {quoteTrade} from './trade-pricing.mjs';
 
 const statuses=new Set(['new','contacted','quoted','converted','closed']);
 const orderStatuses = ['received','confirmed','dispatched','delivered','cancelled'];
@@ -47,7 +48,7 @@ function validateOrderLines(items,catalog,trade=false){
    if(seen.has(variantId))fail(400,'A product pack appears twice.');seen.add(variantId);
    const v=variants.get(variantId);
    if(!v||!Number.isSafeInteger(v.pricePaise)||v.pricePaise<=0)fail(409,'Product price must be confirmed.');
-   if(trade && v.stock !== null && quantity > v.stock)fail(409,'Requested quantity exceeds available stock.');
+   if(v.stock !== null && quantity > v.stock)fail(409,'Requested quantity exceeds available stock.');
    return {variantId,product:v.product,pack:v.pack,quantity,unitPricePaise:v.pricePaise};
   });
 }
@@ -119,11 +120,11 @@ export function saveTradeOrder(C,user,b){
   if(prior.user_id!==user.id||prior.fingerprint!==fingerprint)fail(409,'Order request changed. Start a new request.');
   return {id:prior.id,created:prior.created,recorded:true,alreadyRecorded:true,trackingToken:prior.tracking_token,detail:JSON.parse(prior.detail)};
  }
- const lines=validateOrderLines(b.items,C.catalogue(user),true);
+ const quote=quoteTrade(C,user,b.items),lines=quote.lines;
  const dealer=C.db.prepare('SELECT d.business,p.phone,p.city FROM dealers d LEFT JOIN dealer_profiles p ON p.user_id=d.user_id WHERE d.user_id=?').get(user.id);
  const local=String(dealer?.phone||'').slice(-10);
  if(!/^[6-9]\d{9}$/.test(local))fail(409,'Contact our team to add a business mobile number to your account.');
- const detail={source:'website-trade-order',tier,lines,orderWhatsappOptIn:b.orderWhatsappOptIn===true,totalBeforeOffersPaise:lines.reduce((total,line)=>total+line.quantity*line.unitPricePaise,0)};
+ const detail={source:'website-trade-order',tier,lines,orderWhatsappOptIn:b.orderWhatsappOptIn===true,totalBeforeOffersPaise:quote.totalBeforeOffersPaise,volumeQuantity:quote.volumeQuantity,volumeMode:quote.volumeMode};
  const lead={requestKey,kind:'wholesale',name:user.name,phone:'91'+local,business:dealer.business,region:'',city:dealer.city||'',detail};
  return {...recordLead(C,{...lead,fingerprint},user.id),detail};
 }

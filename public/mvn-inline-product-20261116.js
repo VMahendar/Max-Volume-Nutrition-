@@ -48,7 +48,9 @@
     fields.discount.textContent = fields.mrp.hidden ? '' : `${Math.floor(100 * (selected.mrpPaise - selected.pricePaise) / selected.mrpPaise)}% off`;
     fields.quantity.textContent = String(quantity);
     fields.minus.disabled = quantity <= 1;
-    fields.plus.disabled = quantity >= 99;
+    fields.plus.disabled = quantity >= Math.min(99,selected.stock ?? 99);
+    fields.add.disabled=selected.stock===0||quantity>(selected.stock??99);
+    fields.status.textContent=selected.stock===0?'Out of stock':selected.stock===null?'Stock and final delivery details confirmed by our team':'In stock';
     fields.total.textContent = money(selected.pricePaise * quantity);
     const photo = selected.image || (selected.id === root.dataset.primaryVariant ? primaryPhoto : '');
     if (image) {
@@ -71,6 +73,8 @@
     }
     for (const card of document.querySelectorAll('.nitro-pack-card')) {
       const active = card.id === 'nitro-' + selected.id.replace(/^mass-/, '');
+      const actual=variants.find(v=>card.id==='nitro-'+v.id.replace(/^mass-/,''));
+      if(actual)card.querySelector('.nitro-pack-price').textContent=money(actual.pricePaise);
       card.classList.toggle('is-selected', active);
       const link = card.querySelector('.nitro-pack-choose');
       if (active) link?.setAttribute('aria-current','true');
@@ -129,3 +133,4 @@
   }
   init().catch(() => {});
 })();
+

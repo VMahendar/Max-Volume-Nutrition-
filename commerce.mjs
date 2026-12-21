@@ -78,6 +78,17 @@ tx(()=>{
  }
 });
 
+// Promo packs are separate enquiry SKUs; never allocate physical stock automatically.
+if(process.env.MVN_PRODUCTION_LAUNCH==='true'&&process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&Date.now()<Date.parse('2027-01-01T00:00:00+05:30'))tx(()=>{
+ for(const product of JSON.parse(readFileSync('deploy/seasonal-products-20261214.json','utf8'))){
+  if(db.prepare('SELECT id FROM products WHERE id=?').get(product.id))continue;
+  if(product.variants.some(v=>db.prepare('SELECT 1 FROM inventory WHERE variant_id=?').get(v.id)))continue;
+  db.prepare('INSERT INTO products VALUES(?,?)').run(product.id,JSON.stringify(product));
+  for(const v of product.variants)db.prepare('INSERT INTO inventory(variant_id,on_hand) VALUES(?,NULL)').run(v.id);
+  audit('system','product.add',product.id,{source:'owner-approved-seasonal-catalogue',stock:'pending confirmation'});
+ }
+});
+
 // Owner-approved Globe-Tech retail prices, MRPs and opening quantities for the
 // five variants shown on the supplier document. Preserve images and descriptions.
 if(!setting('globtech-pricing-stock-dec2026'))tx(()=>{
@@ -379,3 +390,4 @@ return {db,tx,setting,set,audit,catalogue,pricingTier,session,issueSession,safeU
 export function taxQuote(order,products,customer,config){if(!config.enabled)return {...order,tax:{enabled:false,totalPaise:0}};if(!config.approved||!/^\d{2}[A-Z0-9]{13}$/.test(config.sellerGstin)||!config.legalName||!config.address)fail(400,'GST setup needs approval and seller details.');const destination=stateCode(customer.state);if(!destination)fail(400,'GST place of supply is not configured.');const intra=destination===config.sellerStateCode;let taxTotal=0,cgst=0,sgst=0,igst=0;const split=(amount,rate)=>{const t=Math.round(amount*rate/(10000+rate));const c=intra?Math.floor(t/2):0;return {taxablePaise:amount-t,taxPaise:t,cgstPaise:c,sgstPaise:intra?t-c:0,igstPaise:intra?0:t};};
 const lines=order.lines.map(l=>{const p=products.find(p=>p.variants.some(v=>v.id===l.variantId));if(!/^\d{4,8}$/.test(p.hsn||'')||!Number.isSafeInteger(p.gstRateBps))fail(400,'Product HSN and GST rate must be configured.');const t=split(l.unitPaise*l.quantity,p.gstRateBps);taxTotal+=t.taxPaise;cgst+=t.cgstPaise;sgst+=t.sgstPaise;igst+=t.igstPaise;return {...l,hsn:p.hsn,gstRateBps:p.gstRateBps,...t};});const shipping=split(order.shippingPaise,integer(config.shippingRateBps,0,2800));taxTotal+=shipping.taxPaise;cgst+=shipping.cgstPaise;sgst+=shipping.sgstPaise;igst+=shipping.igstPaise;return {...order,lines,tax:{enabled:true,inclusive:true,placeOfSupply:destination,totalPaise:taxTotal,cgstPaise:cgst,sgstPaise:sgst,igstPaise:igst,shipping,seller:{gstin:config.sellerGstin,name:config.legalName,address:config.address},prefix:config.invoicePrefix}};}
 export function stateCode(state){return {'Tamil Nadu':'33','Karnataka':'29','Kerala':'32','Andhra Pradesh':'37','Telangana':'36','Maharashtra':'27','Delhi':'07','Puducherry':'34'}[state];}
+

@@ -30,6 +30,9 @@ jobs:
       - name: Install Chromium browser
         id: chromium
         run: npx playwright install --with-deps chromium
+      - name: Verify current MVN shopping flows on mobile and desktop
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node tests/mvn-commerce-browser-qa.mjs
       - name: Reproduce and verify live published layout in isolated test database
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         run: node tests/published-layout-browser-qa.mjs

@@ -9,7 +9,7 @@ const message = document.getElementById('tradeOrderMessage');
 const labels = {received:'Request received',confirmed:'Confirmed',dispatched:'Dispatched',delivered:'Delivered',cancelled:'Cancelled'};
 const inputs = new Map();
 let requestKey;
-let generation = 0;
+let generation = 0,quoteTimer,quoteSequence=0;
 
 function make(tag,text) {
  const node = document.createElement(tag);
@@ -34,7 +34,13 @@ function selection() {
 
 function updateTotal() {
  const subtotal = selection().reduce((sum, {variantId,quantity}) => sum + inputs.get(variantId).price * quantity, 0);
- total.textContent = 'Trade subtotal: ' + money(subtotal);
+ total.textContent = 'Estimated trade subtotal: ' + money(subtotal);
+ clearTimeout(quoteTimer);const seq=++quoteSequence,current=generation,items=selection();
+ if(!items.length)return;
+ quoteTimer=setTimeout(async()=>{try{const result=await api('/api/dealer/quote',{items});if(seq!==quoteSequence||generation!==current)return;
+  total.textContent='Trade quotation: '+money(result.totalBeforeOffersPaise)+(result.volumeMode==='slab'?' · Globe-Tech quantity pricing applied to '+result.volumeQuantity+' packs':result.volumeMode==='fixed-rate'?' · Current approved trade rates':'');
+ }catch(e){if(seq===quoteSequence&&generation===current)total.textContent=e.message;}},250);
+
 }
 
 function whatsappLink(order) {
@@ -125,6 +131,8 @@ form.addEventListener('submit', async event => {
  message.textContent = 'Saving your order request…';
  try {
   requestKey ||= crypto.randomUUID();
+  const verified=await api('/api/dealer/quote',{items});
+  total.textContent='Trade quotation: '+money(verified.totalBeforeOffersPaise);
   const order = await api('/api/dealer/orders',{requestKey,items,orderWhatsappOptIn:document.getElementById('tradeWhatsappOptIn').checked});
   if (current !== generation) return;
   const whatsapp = whatsappLink({id:order.id,...order.detail});
@@ -143,3 +151,4 @@ form.addEventListener('submit', async event => {
   if (current === generation) for (const {field} of inputs.values()) field.disabled = false;
  }
 });
+
