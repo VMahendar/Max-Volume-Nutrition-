@@ -37,16 +37,17 @@
   // Display exact owner-approved images; cart gift records and prices stay server-owned.
   const imagePath = value => typeof value==='string' && /^\/?assets\/[a-z0-9_.\/-]+$/i.test(value) && !value.includes('..') ? '/'+value.replace(/^\//,'') : null;
   const ownerGift = (name,src) => ({name,src});
-  const shaker=ownerGift('Shaker','/assets/mvn-globtech-owner-shaker-hd-300.webp');
+  const shaker=ownerGift('Globe-Tech shaker','/assets/mvn-globtech-owner-shaker-hd-300.webp');
+  const unicornShaker=ownerGift('1 Unicorn shaker','/assets/unicorn-pro-series-shakers-cutout.png');
   const oats=ownerGift('MB Oats 50 g','/assets/mvn-owner-mb-oats-50g.webp');
-  const massOats=ownerGift('MB Oats 50 g','/assets/mvn-mb-oats-50g-cutout-300.webp');
-  const bar=ownerGift('MB Protein Bar · 20 g protein','/assets/mvn-mb-protein-bar-cutout-300.webp');
-  const multi=ownerGift('Musclevite Multivitamin','/assets/musclevite-front-20261116.webp');
+  const massOats=oats;
+  const bar=ownerGift('MB Protein Bar · 20 g protein','/assets/mvn-owner-mb-bar-choco-almond.webp');
+  const multi=ownerGift('Musclevite Multivitamin','/assets/mvn-owner-musclevite-60-tabs.webp');
   const creatineGift=ownerGift('Unicorn Pro Creatine 100 g','/assets/mvn-owner-pro-creatine-blueberry-100g.png');
   const combos=[
-    {family:'potency-whey',brand:'Unicorn Pro Series',name:'Potency Whey Combo',pack:'5 lb · Coffee · 70 servings',sku:'xmas26-whey-coffee-combo',base:'whey-coffee',image:'/assets/mvn-owner-potency-whey-coffee-5lb.webp',gift:[creatineGift,shaker,oats,bar],mrp:859900},
-    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass Gainer 3 kg Combo',pack:'3 kg · Double Rich Chocolate',sku:'xmas26-mass-3kg-combo',image:'/assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp',gift:[multi,shaker,massOats,bar]},
-    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass Gainer 5 kg Combo',pack:'5 kg · Double Rich Chocolate',sku:'xmas26-mass-5kg-combo',image:'/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp',gift:[multi,shaker,massOats,bar]}
+    {family:'potency-whey',brand:'Unicorn Pro Series',name:'Potency Whey Combo',pack:'5 lb · Coffee · 70 servings',sku:'xmas26-whey-coffee-combo',base:'whey-coffee',image:'/assets/mvn-owner-potency-whey-coffee-5lb.webp',gift:[creatineGift,unicornShaker,oats,bar]},
+    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass Gainer 3 kg Combo',pack:'3 kg · Double Rich Chocolate',sku:'xmas26-mass-3kg-combo',image:'/assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp',gift:[multi,unicornShaker,massOats,bar]},
+    {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass Gainer 5 kg Combo',pack:'5 kg · Double Rich Chocolate',sku:'xmas26-mass-5kg-combo',image:'/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp',gift:[multi,unicornShaker,massOats,bar]}
   ];
   const globtech=[
     {family:'globtech-creatine',name:'Creatine Monohydrate',pack:'400 g · Unflavored',sku:'xmas26-globtech-creatine',image:'/assets/globtech-creatine-monohydrate-official.webp',gift:[shaker]},
@@ -67,20 +68,18 @@
     document.querySelector('.mvn-learn-home'),byId('mvnHomeReviews'),byId('mvn-static-festive')]
     .forEach(node=>node?.remove());
 
-  const whatsapp = message => 'https://wa.me/917708830513?text='+encodeURIComponent(message);
-  const waLink = (label,message) => {const a=link(label,whatsapp(message));a.target='_blank';a.rel='noopener noreferrer';return a;};
   const hero=element('section','mvn-clean-hero');
   hero.setAttribute('aria-labelledby','mvn-clean-hero-title');
   const heroCopy=element('div');
-  const h1=element('h1','',active?'UP TO 52% OFF + FREE GIFTS ON HOLIDAY COMBOS':'Fuel your training.');h1.id='mvn-clean-hero-title';
-  const heroText=element('p','',active?'100% Authentic Supplements with Official Distributor Verification. Delivered Across Chennai, Tamil Nadu & Puducherry.':'Explore authentic supplements, current prices and pack details.');
+  const h1=element('h1','',active?'Make every rep count.':'Fuel your training.');h1.id='mvn-clean-hero-title';
+  const heroText=element('p','',active?'Christmas combo offers, free gifts and verified distributor certificates. Shop across Tamil Nadu and Puducherry.':'Explore authentic supplements, current prices and pack details.');
   const heroActions=element('div','mvn-hero-actions');
   const heroShop=link(active?'Shop Christmas Combos':'Shop the collection',active?'#christmas-combos':'/shop',true);
-  heroActions.append(heroShop,waLink('Order on WhatsApp','Hi Max Volume Nutrition, I would like to enquire about '+(active?'your Christmas & New Year offers.':'your supplements.')));
-  const tag=element('p','mvn-hero-sale-tag',active?'🎄 CHRISTMAS STACK SALE • ENDS DEC 31':'MAX VOLUME NUTRITION');
+  heroActions.append(heroShop,link('Shop all products','/shop.html'));
+  const tag=element('p','mvn-hero-sale-tag',active?'CHRISTMAS OFFERS · THROUGH 31 DEC':'MAX VOLUME NUTRITION');
   heroCopy.append(tag,h1,heroText,heroActions);
   const heroFigure=element('figure','mvn-hero-pack');
-  heroFigure.append(photo('/assets/mvn-owner-potency-whey-coffee-5lb.webp','Unicorn Pro Series Potency Whey 5 lb Coffee',true));
+  heroFigure.append(photo('/mvn-app-header-logo.webp','Max Volume Nutrition original brand logo',true));
   hero.append(heroCopy,heroFigure);root.append(hero);
   if(active)hero.classList.add('mvn-clean-seasonal');
 
@@ -97,7 +96,7 @@
   for(const [key,label,src] of categories){
     const tile=element('a','mvn-category-tile');
     tile.href='/shop.html?cat='+key;tile.dataset.category=key;
-    tile.append(photo(src,label),element('span','',label));
+    tile.append(element('span','',label),element('span','mvn-category-arrow','↗'));
     categoryGrid.append(tile);
   }
   categorySection.append(categoryHeading,categoryGrid);
@@ -142,7 +141,8 @@
   function drawCard(item,grid){
     const card=element('article','mvn-clean-card');
     const media=element('div','mvn-clean-media');
-    if(item.gift) {card.classList.add('mvn-clean-offer-card');card.append(element('span','mvn-xmas-ribbon','XMAS DEAL'));}
+    const badge=element('span','mvn-xmas-ribbon');badge.hidden=true;card.append(badge);
+    if(item.gift)card.classList.add('mvn-clean-offer-card');
     let main=null;
     const drawMain = (src, label) => {
       main=src?photo(src,label):element('div','mvn-pack-pending','Pack photograph unavailable');
@@ -168,8 +168,6 @@
     const giftsText=element('div','mvn-clean-gift','');
     if(!item.gift) giftsText.setAttribute('aria-hidden','true');
     const button=element('button','mvn-clean-btn mvn-clean-primary','ADD TO CART');button.type='button';button.disabled=true;
-    const availability=waLink('Order on WhatsApp','Hi Max Volume Nutrition, I would like to enquire about '+item.name+' '+item.pack+'.');
-    availability.classList.add('mvn-card-whatsapp');
     const status=element('p','mvn-clean-status','Checking price and stock…');status.setAttribute('role','status');
     body.append(priceBox,giftsText,button,status);card.append(media,body);grid.append(card);
     let ready=false;
@@ -197,15 +195,17 @@
       const price=hit?.v.pricePaise;
       // Whey bundle MRP is the exact same 5 lb Coffee base pack MRP, verified live.
       const baseMrp=item.base?records.get(item.base)?.v.mrpPaise:null;
-      const mrp=hit?.v.mrpPaise ?? (item.mrp===baseMrp?baseMrp:null);
+      const mrp=hit?.v.mrpPaise ?? baseMrp;
       priceBox.replaceChildren();
       const row=element('div','mvn-clean-price-row');
       row.append(element('strong','',validPrice(price)?rupees(price):'Price to confirm'));
       if(validPrice(price)&&validPrice(mrp)&&mrp>price)row.append(element('del','',(item.family==='potency-whey'?'Whey MRP ':'MRP ')+rupees(mrp)));
       priceBox.append(row);
       const saving=element('div','mvn-clean-savings');
+      badge.hidden=true;
       if(validPrice(price)&&validPrice(mrp)&&mrp>price){
-        saving.append(element('span','mvn-clean-off',Math.floor((mrp-price)*100/mrp)+'% OFF'),element('span','mvn-clean-save','Save '+rupees(mrp-price)));
+        badge.textContent=Math.floor((mrp-price)*100/mrp)+'% OFF';badge.hidden=false;
+        saving.append(element('span','mvn-clean-save','Save '+rupees(mrp-price)));
       }
       if(saving.childElementCount)priceBox.append(saving);
       giftsText.hidden=true;
@@ -248,24 +248,25 @@
     const comboSection=section('christmas-combos','CHRISTMAS COMBO STACKS','Four free gifts per combo · Ends 31 Dec 2026.','/shop.html?brand=unicorn',true);
     for(const item of combos)drawCard(item,comboSection.grid);
   }
-  root.append(categorySection);
-  const best=section('mvnBestSellersClean','BEST SELLERS',active?'Featured Canadian supplement offers.':'Explore our featured supplements.','/shop');
+  const offers=active?section('mvnCanadianOffers','GLOBE-TECH CHRISTMAS OFFERS','Canadian brand · Free shaker with every offer pack.','/shop.html?brand=globtech'):null;
   if(active){
-    for(const item of globtech.slice(0,3))drawCard(item,best.grid);
+    for(const item of globtech.slice(0,3))drawCard(item,offers.grid);
     const [pineapple,berry]=globtech.slice(3);
-    drawCard({...pineapple,name:'Force 1 Pre-Workout',variants:[pineapple,berry].map(v=>({sku:v.sku,pack:v.pack,image:v.image}))},best.grid);
+    drawCard({...pineapple,name:'Force 1 Pre-Workout',variants:[pineapple,berry].map(v=>({sku:v.sku,pack:v.pack,image:v.image}))},offers.grid);
   }
+  const best=section('mvnBestSellersClean','BEST SELLERS','Explore more Unicorn Pro Series packs.','/shop');
+  root.append(categorySection);
   const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
   const renderRegularBest=()=>{
-    for(const id of ['potency-whey','nitro-mass','pro-creatine','sturdy-pre']){
+    for(const id of (active?['pro-creatine','sturdy-pre','musclevite']:['potency-whey','nitro-mass','pro-creatine','sturdy-pre','musclevite'])){
       const p=catalog.find(p=>p.id===id);if(!p)continue;
-      const variants=(p.variants||[]).filter(v=>validPrice(v.pricePaise));
+      const variants=(p.variants||[]).filter(v=>validPrice(v.pricePaise)&&(id!=='sturdy-pre'||/\b100\s*g\b/i.test(v.label)));
       const v=variants.find(v=>v.stock>0&&regularImage(p,v))||variants.find(v=>regularImage(p,v))||variants[0];if(!v)continue;
       drawCard({brand:p.brand,name:p.name,pack:v.label,sku:v.id,image:regularImage(p,v),variants:[v,...variants.filter(other=>other.id!==v.id)].map(v=>({sku:v.id,pack:v.label,image:regularImage(p,v)}))},best.grid);
     }
   };
-  getCatalog().then(products=>{indexCatalog(products);if(!active)renderRegularBest();cardRefreshers.forEach(refresh=>refresh());})
-    .catch(()=>{cardRefreshers.forEach(refresh=>refresh());});
+  getCatalog().then(products=>{indexCatalog(products);renderRegularBest();cardRefreshers.forEach(refresh=>refresh());if(!best.grid.childElementCount)best.s.hidden=true;})
+    .catch(()=>{cardRefreshers.forEach(refresh=>refresh());if(!best.grid.childElementCount)best.s.hidden=true;});
   const oldTrust=document.querySelector('.mvn-shop-guide');if(oldTrust)oldTrust.remove();
   const trust=element('section','mvn-clean-section mvn-authenticity-strip');
   trust.id='verify-authenticity';
@@ -287,10 +288,10 @@
   const path=document.createElementNS(ns,'path');path.setAttribute('fill','currentColor');path.setAttribute('d','M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.5 14.8l-.3-.2-2.7.7.7-2.6-.2-.4A8.1 8.1 0 0 1 12 3.9Zm-3.3 4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.6l-.8-1.7Z');svg.append(path);floating.append(svg);document.body.append(floating);
   // Stop festive sales at midnight IST, including already-open tabs.
   if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{
-    byId('christmas-combos')?.remove();best.grid.replaceChildren();const bestCopy=best.s.querySelector('p');if(bestCopy)bestCopy.textContent='Explore our featured supplements.';renderRegularBest();cardRefreshers.forEach(refresh=>refresh());
+    byId('christmas-combos')?.remove();offers?.s.remove();best.grid.replaceChildren();const bestCopy=best.s.querySelector('p');if(bestCopy)bestCopy.textContent='Explore our featured supplements.';renderRegularBest();cardRefreshers.forEach(refresh=>refresh());
     hero.classList.remove('mvn-clean-seasonal');h1.textContent='Fuel your training.';
     heroText.textContent='Explore authentic supplements, current prices and pack details.';
     tag.textContent='MAX VOLUME NUTRITION';heroShop.textContent='Shop the collection';heroShop.href='/shop';for(const a of document.querySelectorAll('.mvn-festive-combo-link')){a.href='/shop';a.textContent='Shop offers';}
-    heroActions.lastElementChild.href=whatsapp('Hi Max Volume Nutrition, I would like to enquire about your supplements.');
+    heroActions.lastElementChild.href='/shop.html';
   },delay+1000);}
 })();
