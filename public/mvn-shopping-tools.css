@@ -1,0 +1,18 @@
+.mvn-shopping-tools{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;margin:0 0 18px;padding:14px;background:#fff;border:1px solid #dedbd5;border-radius:9px;color:#181818}
+.mvn-shopping-tools-title{font-size:15px;font-weight:750}
+.mvn-shopping-tool-actions,.mvn-card-tools{display:flex;gap:7px;flex-wrap:wrap}
+.mvn-shopping-tools button,.mvn-card-tools button{border:1px solid #b5a58d;border-radius:5px;background:white;color:#2a241d;padding:8px 10px;font:650 12px/1.2 Arial,sans-serif;min-height:34px;cursor:pointer}
+.mvn-shopping-tools button[aria-pressed=true],.mvn-card-tools button[aria-pressed=true]{color:#181818;background:#f2e8d6}
+.mvn-shopping-tools button:disabled,.mvn-card-tools button:disabled{opacity:.55;cursor:not-allowed}
+.mvn-card-tools{padding-top:5px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.mvn-card-tools button{min-width:0;padding:6px;font-size:11px;overflow-wrap:anywhere}
+.mvn-shopping-tool-status{margin:0;font:12px/1.4 Arial;color:#8e231d}.mvn-shopping-tool-status:empty{display:none}
+.mvn-tool-pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;}
+.mvn-tool-pack{min-width:0;display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #e3dfd9;background:#faf9f7;border-radius:7px;color:#222}
+.mvn-tool-pack img{height:120px;max-width:100%;object-fit:contain}
+.mvn-tool-pack p{margin:0;font-size:12px;overflow-wrap:anywhere}
+.mvn-tool-pack small{font-size:11px;line-height:1.4}.mvn-tool-pack b{font-size:17px}
+.mvn-tool-pack button{width:100%}.mvn-tool-pack button:nth-last-child(2){background:#24211f;color:white}.mvn-tool-remove{border-color:#eee!important}
+@media(max-width:480px){.mvn-tool-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mvn-tool-pack{padding:7px}.mvn-tool-pack img{height:90px}.mvn-card-tools{gap:4px}}
+
+body.mvn-full-shop #mvn-chat-open{display:inline-flex;align-items:center;justify-content:center;color:inherit;background:transparent;border:0;min-width:28px;min-height:34px;flex-shrink:0;cursor:pointer}

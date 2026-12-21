@@ -1,3 +1,4 @@
+import {approvedTradeCatalogue,quoteTrade,tradePricingConfig,saveTradePricingConfig} from './trade-pricing.mjs';
 import {orderMessageReady,startOrderMessageScheduler} from './order-status-messages.mjs';
 import {responseSecurity,nonceTemplateScripts} from './security-headers.mjs';
 import './deploy/prepare-product-media.mjs';
@@ -236,7 +237,8 @@ if(path==='/api/promotion-quote'&&req.method==='POST'){
 }
 if(path==='/api/homepage-carousel'&&req.method==='GET')return json(res,200,{carousel:C.setting('homepageCarouselPublishedV1')||defaultCarousel});
 if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',paymentReady:!!enabled()});
-if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);if(C.pricingTier(user)==='retail')fail(403,'Dealer approval is required.');const row=db.prepare('SELECT brand_preferences FROM dealer_profiles WHERE user_id=?').get(user.id);let products=C.catalogue(user);if(row){let brands=[];try{brands=JSON.parse(row.brand_preferences||'[]');}catch{}if(brands.length)products=products.filter(p=>brands.includes(p.brand));}return json(res,200,{products,tier:C.pricingTier(user)});}
+if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);return json(res,200,{products:approvedTradeCatalogue(C,user),tier:C.pricingTier(user)});}
+if(path==='/api/dealer/quote'&&req.method==='POST'){requireUser(user);if(!rate('dealer-quote:'+user.id,60))fail(429,'Please wait before requesting another quote.');const b=JSON.parse(await body(req,10000));return json(res,200,quoteTrade(C,user,b.items));}
 if(path==='/api/session'&&req.method==='GET')return json(res,200,{user:C.safeUser(user)});
 if(path==='/api/wishlist'){
  requireUser(user);
@@ -308,7 +310,7 @@ if(path==='/api/me/marketing'&&req.method==='POST'){
  return json(res,200,{ok:true,subscribed});
 }
 if(path==='/api/me/claim-order'&&req.method==='POST'){requireUser(user);const b=JSON.parse(await body(req));C.tx(()=>{const row=db.prepare('SELECT * FROM orders WHERE id=? AND token=?').get(String(b.id),String(b.token));if(!row||row.user_id&&row.user_id!==user.id||JSON.parse(row.payload).customer.email.toLowerCase()!==user.email)fail(404,'Order not found for this account.');db.prepare('UPDATE orders SET user_id=? WHERE id=?').run(user.id,row.id);C.audit(user.id,'order.claim',row.id);});return json(res,200,{ok:true});}
-if(path==='/api/me/enquiries'&&req.method==='GET'){requireUser(user);return json(res,200,{enquiries:db.prepare('SELECT id,kind,status,created FROM lead_inbox WHERE user_id=? ORDER BY created DESC LIMIT 100').all(user.id)});}
+if(path==='/api/me/enquiries'&&req.method==='GET'){requireUser(user);const enquiries=db.prepare('SELECT id,kind,status,order_status AS orderStatus,created,detail FROM lead_inbox WHERE user_id=? ORDER BY created DESC LIMIT 100').all(user.id).map(({detail,...row})=>{const raw=JSON.parse(detail);return {...row,...(row.kind==='retail'?{items:(raw.lines||[]).map(({variantId,quantity})=>({variantId,quantity}))}:{})};});return json(res,200,{enquiries});}
 if(path==='/api/me/orders'&&req.method==='GET'){requireUser(user);return json(res,200,{orders:db.prepare('SELECT * FROM orders WHERE user_id=? ORDER BY created DESC LIMIT 100').all(user.id).map(C.publicOrder)});}
 if(path==='/api/invoice'&&req.method==='POST'){const b=JSON.parse(await body(req)),row=db.prepare('SELECT * FROM orders WHERE id=?').get(String(b.id));if(!accessible(row,user,b.token))fail(404,'Order not found.');const inv=db.prepare('SELECT data FROM invoices WHERE order_id=?').get(row.id);if(!inv)fail(404,'No GST invoice issued for this order.');return json(res,200,{invoice:JSON.parse(inv.data)});}
 
@@ -394,6 +396,21 @@ if(path==='/api/enquiries'&&req.method==='POST'){
  return json(res,201,lead);
 }
 if(path.startsWith('/api/admin/')){admin(user);
+if(path==='/api/admin/trade-pricing'&&req.method==='GET')return json(res,200,tradePricingConfig(C));
+if(path==='/api/admin/trade-pricing'&&req.method==='POST')return json(res,200,saveTradePricingConfig(C,user.id,JSON.parse(await body(req,10000))));
+if(path==='/api/admin/reward-draft'&&req.method==='GET')return json(res,200,{enabled:false,draft:C.setting('reward-draft-v1')||{loyalty:'',referral:''}});
+if(path==='/api/admin/reward-draft'&&req.method==='POST'){
+ const b=JSON.parse(await body(req,12000));if(b.enabled===true)fail(400,'Reward activation requires a separately approved implementation.');
+ if(typeof b.loyalty!=='string'||typeof b.referral!=='string'||b.loyalty.length>3000||b.referral.length>3000)fail(400,'Enter draft rules of up to 3,000 characters per programme.');
+ const draft={loyalty:b.loyalty.trim(),referral:b.referral.trim()};
+ C.tx(()=>{C.set('reward-draft-v1',draft);C.audit(user.id,'rewards.draft.save','rewards',{enabled:false});});
+ return json(res,200,{enabled:false,draft});
+}
+if(path==='/api/admin/commerce-summary'&&req.method==='GET'){
+ const counts=db.prepare("SELECT kind,order_status AS status,COUNT(*) AS count FROM lead_inbox GROUP BY kind,order_status").all();
+ const totals=db.prepare("SELECT kind,COUNT(*) AS count, COALESCE(SUM(json_extract(detail,'$.totalBeforeOffersPaise')),0) AS requestedPaise FROM lead_inbox WHERE julianday(created)>=julianday('now','-30 days') GROUP BY kind").all();
+ return json(res,200,{counts,totals,rewards:{enabled:false},paymentsEnabled:false,automatedShippingEnabled:false});
+}
 if(path==='/api/admin/customers'&&req.method==='GET')return json(res,200,listCustomers(C,u.searchParams));
 if(path==='/api/admin/customer'&&req.method==='GET')return json(res,200,customerDetails(C,String(u.searchParams.get('id')||'')));
 if(path==='/api/admin/store-health'&&req.method==='GET')return json(res,200,{

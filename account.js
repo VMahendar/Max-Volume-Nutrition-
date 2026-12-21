@@ -86,7 +86,13 @@ async function refresh(){
   const result=await api('/api/me/orders');
   $('orders').innerHTML=orderRows(result.orders||[]);
   const history=await api('/api/me/enquiries');
-  $('orders').insertAdjacentHTML('beforeend','<h3>WhatsApp order enquiries</h3>'+(history.enquiries.length?'<ul>'+history.enquiries.map(x=>'<li>'+esc(x.id)+' · '+esc(x.status)+' · '+esc(new Date(x.created).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}))+'</li>').join('')+'</ul>':'<p>Enquiries sent while signed in will appear here. Guest enquiries stay with their saved reference.</p>'));
+  const heading=document.createElement('h3');heading.textContent='WhatsApp order enquiries';$('orders').append(heading);
+  if(!history.enquiries.length){const empty=document.createElement('p');empty.textContent='Enquiries sent while signed in will appear here. Guest enquiries stay with their saved reference.';$('orders').append(empty);}
+  for(const enquiry of history.enquiries){
+   const row=document.createElement('p');row.textContent=enquiry.id+' · '+(enquiry.orderStatus||enquiry.status)+' · '+new Date(enquiry.created).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
+   if(enquiry.kind==='retail'&&Array.isArray(enquiry.items)&&enquiry.items.length){const b=document.createElement('button');b.type='button';b.textContent='Reorder these packs';b.onclick=()=>{try{sessionStorage.setItem('mvn-inline-order-v1',JSON.stringify({items:enquiry.items}));location.assign('/shop.html?open=cart')}catch{notice('Unable to open the saved order.','error')}};row.append(' ',b);}
+   $('orders').append(row);
+  }
 }
 
 async function perform(button,request,successText){
@@ -160,3 +166,4 @@ for(const toggle of document.querySelectorAll('[data-password-for]')){
   });
 }
 refresh().catch(error=>notice(error.message||'Unable to load account.','error'));
+

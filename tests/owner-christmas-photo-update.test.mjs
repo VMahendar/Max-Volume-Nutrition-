@@ -20,7 +20,8 @@ test('owner-approved Christmas photos are byte-exact and correctly assigned',()=
  assert.ok(js.includes("active?'Christmas Special'"));
  assert.ok(js.includes("active?'#unicorn-combo-offer'"));
  assert.ok(js.includes('const whey=seasonal[4].media[0]?.cloneNode(true)'));
- assert.doesNotMatch(js,/section\('mvn-christmas-offers'/);
+ assert.match(js,/section\('mvn-christmas-offers'/);
+ assert.match(js,/mvn:finder-add/);
  assert.ok(html.includes('src="mvn-app-header-logo.webp"'));
  assert.ok(combo.includes('FREE MB BAR × 1'));
  assert.ok(combo.includes('Blueberry 100 g'));
