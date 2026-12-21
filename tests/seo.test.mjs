@@ -76,7 +76,7 @@ test('Google Image sitemap points to approved public product photos only',()=>{
   const staging=readFileSync('staging.mjs','utf8');
   const imagePages=[
     ['/potency-whey.html','/assets/potency-whey-coffee-5lb.webp'],
-    ['/pro-creatine.html','/assets/mvn-creatine-blueberry-official-250g.webp'],
+    ['/pro-creatine.html','/assets/mvn-owner-pro-creatine-blueberry-100g.png'],
     ['/nitro-mass.html','/assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp'],
     ['/nitro-mass.html','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'],
     ['/sturdy-pre-workout.html','/assets/sturdy-watermelon-front.webp'],

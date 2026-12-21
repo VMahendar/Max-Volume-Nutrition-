@@ -5,7 +5,7 @@ const P=[
 {id:"whey",name:"Potency Whey",cat:"whey",size:"5 lbs",featuredIndex:1,variants:[{label:"Chocolate · 5 lbs",price:4600,mrp:8599,img:null},{label:"Coffee · 5 lbs",price:4600,mrp:8599,img:"assets/mvn-owner-potency-whey-coffee-5lb.webp"}],desc:"Premium whey protein for daily training and recovery.",img:""},
 {id:"mass",name:"Nitro Mass",cat:"mass",featuredIndex:1,variants:[{label:"3 kg · Double Rich Chocolate",price:2100,mrp:4299,img:"assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp"},{label:"5 kg · Bucket",price:3499,mrp:6580,img:"assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp"}],desc:"Mass gainer available in two pack sizes.",img:""},
 {id:"pre",name:"Sturdy Pre-Workout",cat:"pre",variants:[{label:"Watermelon · 250 g",price:1800,mrp:2199,img:"assets/sturdy-watermelon-front.webp",images:[{src:"assets/sturdy-watermelon-front.webp",label:"Front"},{src:"assets/sturdy-watermelon-back.webp",label:"Original back label"}]}],desc:"Pre-workout formula for your training routine.",img:""},
-{id:"creatine",name:"Pro Creatine",cat:"creatine",featuredIndex:0,variants:[{label:"Blueberry · 250 g",price:899,mrp:1499,img:"assets/mvn-creatine-blueberry-official-250g.webp"},{label:"Cranberry · 250 g",price:899,mrp:1499,img:"assets/pro-creatine.png"}],desc:"Creatine supplement in two flavour options.",img:""},
+{id:"creatine100g",name:"Pro Creatine",cat:"creatine",featuredIndex:0,variants:[{label:"Blueberry · 100 g",price:899,img:"assets/mvn-owner-pro-creatine-blueberry-100g.png"},{label:"Cranberry · 100 g",price:899,img:null}],desc:"Unicorn Pro Series Pro Creatine 100 g. Choose your exact flavour.",img:null},
 {id:"vitamins",name:"Musclevite Multivitamin",cat:"vitamins",variants:[{label:"60 tablets",price:400,img:"assets/mvn-owner-musclevite-60-tabs.webp",images:[{src:"assets/mvn-owner-musclevite-60-tabs.webp",label:"Front of bottle",alt:"Unicorn Pro Series Musclevite Multivitamin 60 tablets front bottle"},{src:"assets/musclevite-facts-20261116.webp",label:"Supplement facts",alt:"Original Musclevite 60-tablet supplement facts panel"},{src:"assets/musclevite-back.webp",label:"Directions and batch label",alt:"Original Musclevite directions, batch and printed MRP label"}]}],desc:"Multivitamin and multimineral supplement. Each bottle contains 60 tablets.",img:""}
 ];
 
@@ -14,7 +14,7 @@ P.push(...[{"id": "catalog-globtech-creatine", "name": "Creatine Monohydrate", "
 // Keep Globe-Tech first in the default all-brands product listing.
 P.sort((a,b)=>Number(b.brand==='Globe-Tech Nutrition')-Number(a.brand==='Globe-Tech Nutrition'));
 /* The eight invoice-verified packs only; current stock remains subject to confirmation. */
-const retailVariantIds={whey:['whey-chocolate','whey-coffee'],mass:['mass-3kg','mass-5kg'],pre:['pre-watermelon'],creatine:['creatine-blueberry','creatine-cranberry'],vitamins:['musclevite-pack']};
+const retailVariantIds={whey:['whey-chocolate','whey-coffee'],mass:['mass-3kg','mass-5kg'],pre:['pre-watermelon'],creatine100g:['creatine-blueberry-100g','creatine-cranberry-100g'],vitamins:['musclevite-pack']};
 Object.assign(retailVariantIds,{"catalog-globtech-creatine": ["globtech-creatine-unflavored"], "catalog-globtech-crea-pump": ["globtech-crea-pump-pineapple"], "catalog-globtech-amino": ["globtech-amino-guava"], "catalog-globtech-force-1": ["globtech-force-pineapple", "globtech-force-berry"]});
 async function refreshRetailPrices(){
  const response=await fetch('/api/retail/catalog',{cache:'no-store',signal:AbortSignal.timeout(8000)});
@@ -215,14 +215,13 @@ function purchasedPack(variantId){for(const p of P){const i=retailVariantIds[p.i
 // Only the small retail grid uses reduced photo derivatives; the product detail
 // gallery and zoom still display the owner's full-resolution original artwork.
 const smallCardImages={
- 'assets/pro-creatine.png':'assets/pro-creatine-card.webp',
  'assets/sturdy-watermelon-front.webp':'assets/sturdy-watermelon-front-card.webp',
- 'assets/mvn-hero-creatine-cutout.png':'assets/mvn-hero-creatine-cutout-card.webp',
  'assets/mvn-hero-whey-cutout.png':'assets/mvn-hero-whey-cutout-card.webp?v=20261124-intact-cap',
  'assets/mvn-hero-nitro-cutout.png':'assets/mvn-hero-nitro-cutout-card.webp'
 };
 /* Crawlable product-detail links complement the existing quick-detail modal and cart. */
 const packLabelFacts=Object.freeze({
+ 'creatine-blueberry-100g':'33 servings per pack',
  'whey-coffee':'24 g protein · 5.5 g BCAAs · 70 servings per pack',
  'mass-3kg':'30 servings per pack',
  'mass-5kg':'50 servings per pack',
@@ -233,7 +232,7 @@ const packLabelFacts=Object.freeze({
  "globtech-force-pineapple":"40 half / 20 full servings · 400 g",
  "globtech-force-berry":"40 half / 20 full servings · 400 g"
 });
-const seoProductDetailUrls=Object.freeze({whey:'potency-whey.html',mass:'nitro-mass.html',pre:'sturdy-pre-workout.html',creatine:'pro-creatine.html',vitamins:'musclevite-multivitamin.html'});
+const seoProductDetailUrls=Object.freeze({whey:'potency-whey.html',mass:'nitro-mass.html',pre:'sturdy-pre-workout.html',creatine100g:'pro-creatine.html',vitamins:'musclevite-multivitamin.html'});
 const globtechBrochureNutrition=Object.freeze({"globtech-creatine-unflavored":{"serving":"5 g (1 rounded teaspoon) · 80 servings per container","columns":["Ingredient","Per 5 g"],"rows":[["Creatine Monohydrate","5 g"]],"note":"Other ingredients: None, as stated in the brochure."},"globtech-crea-pump-pineapple":{"serving":"1 scoop (10 g) · 30 servings per container","columns":["Active ingredient","Per 10 g (approx.)","Per 100 g (approx.)"],"rows":[["Creatine Monohydrate","5 g","50 g"],["Citrulline DL-Malate","3 g","30 g"],["L-Arginine","0.850 g","8.500 g"],["Dicalcium Phosphate","0.175 g","1.750 g"],["Trimagnesium Phosphate","0.175 g","1.750 g"],["Dipotassium Phosphate","0.175 g","1.750 g"],["Natural & Artificial Flavours","0.500 g","5.000 g"],["Coconut Water Powder","0.120 g","1.200 g"]],"note":"The brochure groups citrulline and arginine under the nitric oxide precursor matrix and the three phosphates under the electrolyte complex."},"globtech-amino-guava":{"serving":"1 scoop (10 g) · 30 servings per container","columns":["Active ingredient","Per 10 g (approx.)","Per 100 g (approx.)"],"rows":[["9 EAA / BCAA Performance Matrix","6 g","60 g"],["Muscle Recovery Complex","3.5 g","35 g"],["Electrolyte Complex","0.525 g","5.25 g"],["Dicalcium Phosphate","0.175 g","1.7 g"],["Trimagnesium Phosphate","0.175 g","1.7 g"],["Dipotassium Phosphate","0.175 g","1.7 g"]],"note":"Muscle Recovery Complex lists L-Carnitine L-Tartrate, Taurine and mTOR-X Growth Complex™; separate quantities are not stated. Values follow the brochure."},"globtech-force-pineapple":{"serving":"10 g half serving / 20 g full serving · 40 / 20 servings per container","columns":["Active ingredient","Per 10 g","Per 20 g"],"rows":[["L-Citrulline (fermented)","4000 mg","8000 mg"],["Beta-Alanine","1600 mg","3200 mg"],["Betaine Anhydrous","1250 mg","2500 mg"],["Creatine Monohydrate","2000 mg","4000 mg"],["L-Tyrosine","500 mg","1000 mg"],["Caffeine Anhydrous","200 mg","400 mg"],["L-Theanine","90 mg","180 mg"],["Theobromine","50 mg","100 mg"],["AstraGin®","25 mg","50 mg"],["Pink Salt","150 mg","300 mg"]],"note":"Contains caffeine. The quantities above reproduce the brochure; they are not a dosage recommendation. Follow the current pack warnings and directions."},"globtech-force-berry":{"serving":"10 g half serving / 20 g full serving · 40 / 20 servings per container","columns":["Active ingredient","Per 10 g","Per 20 g"],"rows":[["L-Citrulline (fermented)","4000 mg","8000 mg"],["Beta-Alanine","1600 mg","3200 mg"],["Betaine Anhydrous","1250 mg","2500 mg"],["Creatine Monohydrate","2000 mg","4000 mg"],["L-Tyrosine","500 mg","1000 mg"],["Caffeine Anhydrous","200 mg","400 mg"],["L-Theanine","90 mg","180 mg"],["Theobromine","50 mg","100 mg"],["AstraGin®","25 mg","50 mg"],["Pink Salt","150 mg","300 mg"]],"note":"Contains caffeine. The quantities above reproduce the brochure; they are not a dosage recommendation. Follow the current pack warnings and directions."}});
 function globtechNutritionMarkup(p,index){
  const data=globtechBrochureNutrition[retailVariantIds[p.id]?.[Number(index)]];if(!data)return '';
@@ -334,7 +333,7 @@ function renderPurchasedPromos(){
 }
 
 // The app feature uses the same pack indexes, pricing and cart as the catalogue.
-const appFeaturePacks=['whey-coffee','mass-3kg','mass-5kg','creatine-cranberry'];
+const appFeaturePacks=['whey-coffee','mass-3kg','mass-5kg','creatine-blueberry-100g'];
 let appFeatureSelection=appFeaturePacks[0];
 function renderAppProduct(){
  const stage=$("appProductStage");
@@ -381,7 +380,7 @@ function renderAppProduct(){
 let spotlightProduct='whey',spotlightVariant=null,spotlightQty=1;
 function renderSpotlight(){
  const section=$('mvnSpotlight');if(!section)return;
- const items=['whey','mass','creatine'].map(id=>P.find(p=>p.id===id)).filter(p=>p&&visiblePackOptions(p).some(({i})=>{const src=coverImage(p,i);return src&&!failedPackPhotos.has(src)}));
+ const items=['whey','mass','creatine100g'].map(id=>P.find(p=>p.id===id)).filter(p=>p&&visiblePackOptions(p).some(({i})=>{const src=coverImage(p,i);return src&&!failedPackPhotos.has(src)}));
  if(!items.length){section.hidden=true;return}
  section.hidden=false;
  const p=items.find(p=>p.id===spotlightProduct)||items[0];spotlightProduct=p.id;
@@ -668,7 +667,7 @@ function enhanceHomeBestSellers(){
  const allLink=document.querySelector('.mvn-preview-best-head>a[href="/shop.html"]');
  const count=new Set(P.filter(p=>visiblePackOptions(p).length).map(p=>p.name)).size;
  if(allLink&&count>0)allLink.textContent='View all '+count+' products →';
- const mapping={'/potency-whey.html':'whey','/nitro-mass.html':'mass','/sturdy-pre-workout.html':'pre','/pro-creatine.html':'creatine'};
+ const mapping={'/potency-whey.html':'whey','/nitro-mass.html':'mass','/sturdy-pre-workout.html':'pre','/pro-creatine.html':'creatine100g'};
  const reviewProducts={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre','catalog-globtech-creatine':'globtech-creatine'};
  const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
  const reviewCards=[];
@@ -824,11 +823,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
    {src:'assets/unicorn-sturdy-flavour-campaign.jpg',label:'Flavour campaign',title:'Sturdy Pre-Workout flavours',copy:'Your supplied campaign visual showing the Watermelon and Pineapple packs.'},
    {src:'assets/mvn-gallery-athlete-back.jpg',label:'Strength training',title:'Strength-training visual',copy:'A separate training photograph. Check the current pack for directions.'}
   ],
-  creatine:[
-   {src:'assets/unicorn-creatine-stock-photo.webp',label:'Stock photograph',title:'Pro Creatine packs',copy:'The supplied photograph showing the Unicorn Pro Series creatine range.'},
-   {src:'assets/unicorn-creatine-flavour-lineup.jpg',label:'Flavour lineup',title:'Pro Creatine range',copy:'Your supplied photo of the Unicorn Pro Series creatine flavours.'},
-   {src:'assets/unicorn-pro-creatine-blueberry-promo.png',label:'Blueberry campaign',title:'Pro Creatine Blueberry',copy:'Your supplied Pro Creatine Blueberry campaign visual.'}
-  ],
+  creatine100g:[],
   vitamins:[
    {src:'assets/musclevite-facts-20261116.webp',label:'Supplement facts',title:'Supplement facts',copy:'See the original Musclevite facts panel.'},
    {src:'assets/musclevite-back.webp',label:'Back-of-bottle details',title:'Bottle details',copy:'View the supplied bottle information and printed label.'},

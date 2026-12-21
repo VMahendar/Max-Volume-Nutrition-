@@ -81,24 +81,22 @@
     "name": "Pro Creatine",
     "category": "Creatine",
     "subtitle": "Make every session count",
-    "description": "Unicorn Pro Series Pro Creatine in 250 g packs. Choose Blueberry or Cranberry. Read the pack label for ingredients and directions.",
+    "description": "Unicorn Pro Series Pro Creatine in 100 g packs. Choose Blueberry or Cranberry. Read the exact pack label for ingredients and directions.",
     "image": null,
     "variants": [
       {
-        "id": "creatine-blueberry",
-        "label": "250 g · Blueberry",
+        "id": "creatine-blueberry-100g",
+        "label": "100 g · Blueberry",
         "pricePaise": 89900,
         "stock": null,
-        "mrpPaise": 149900,
-        "image": "assets/mvn-creatine-blueberry-official-250g.webp"
+        "image": "assets/mvn-owner-pro-creatine-blueberry-100g.png"
       },
       {
-        "id": "creatine-cranberry",
-        "label": "250 g · Cranberry",
+        "id": "creatine-cranberry-100g",
+        "label": "100 g · Cranberry",
         "pricePaise": 89900,
         "stock": null,
-        "mrpPaise": 149900,
-        "image": "assets/pro-creatine.png"
+        "image": null
       }
     ],
     "brand": "Unicorn Pro Series"

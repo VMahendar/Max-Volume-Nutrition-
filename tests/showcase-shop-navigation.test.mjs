@@ -35,7 +35,7 @@ test('homepage uses the supplied hero pack and preserves product links',()=>{
  assert.equal((home.match(/class="mvn-preview-best-grid"/g)||[]).length,1,'four authentic best sellers rather than old goal tiles');
  assert.match(home,/class="mvn-preview-best mvn-home-featured"/);
  assert.match(home,/src="assets\/mvn-hero-whey-cutout-card\.webp"/);
- assert.match(home,/src="assets\/mvn-creatine-blueberry-official-250g\.webp"/,'genuine manufacturer Blueberry pack used in homepage');
+ assert.match(home,/src="assets\/mvn-owner-pro-creatine-blueberry-100g\.png"/,'genuine manufacturer Blueberry pack used in homepage');
  assert.match(home,/src="assets\/sturdy-watermelon-front-card\.webp"/);
  assert.match(css,/\.mvn-theme-goal-art::after/,'grounded floor shadows');
  assert.match(css,/\.mvn-editorial-promo > img/,'right promo pack is resized safely');
@@ -67,12 +67,12 @@ test('homepage and shop provide compact store links',()=>{
 });
 test('Blueberry and Cranberry images are never mixed',()=>{
  const product=readFileSync('public/pro-creatine.html','utf8');
- const original='assets/mvn-creatine-blueberry-official-250g.webp';
- assert.ok(home.includes('mvn-orange-creatine-20261117.webp'),'the campaign retains the supplied Blueberry pack');
- assert.ok(product.includes(original),'product details use the same official Blueberry pack');
+ const original='assets/mvn-owner-pro-creatine-blueberry-100g.png';
+ assert.ok(home.includes('mvn-owner-pro-creatine-blueberry-100g.png'),'the campaign retains the supplied Blueberry pack');
+ assert.ok(product.includes(original),'product details use the same verified owner Blueberry pack');
  assert.ok(app.includes(original),'Blueberry retail option uses that pack');
  assert.match(app,/name:"Pro Creatine",cat:"creatine",featuredIndex:0/,'Blueberry is selected first');
- assert.match(app,/label:"Cranberry · 250 g"/,'Cranberry remains an independent pack option');
+ assert.match(app,/label:"Cranberry · 100 g"/,'Cranberry remains an independent pack option');
 });
 
 // Keep the top navigation, existing cart/filter JS hooks, and product grid

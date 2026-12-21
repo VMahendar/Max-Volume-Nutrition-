@@ -366,13 +366,55 @@ tx(()=>{
  if(changed)db.prepare("UPDATE products SET data=? WHERE id='musclevite'").run(JSON.stringify(product));
 });
 
-// Correct Pro Creatine packs in persistent stores created before the verified 250 g photos were available.
-tx(()=>{const row=db.prepare("SELECT data FROM products WHERE id='pro-creatine'").get();if(!row)return;const p=JSON.parse(row.data);let changed=false;const description='Unicorn Pro Series Pro Creatine in 250 g packs. Choose Blueberry or Cranberry. Read the pack label for ingredients and directions.';if(p.description!==description){p.description=description;changed=true;}if(p.image!==null){p.image=null;changed=true;}for(const v of p.variants){const image=v.id==='creatine-blueberry'?'assets/mvn-creatine-blueberry-official-250g.webp':'assets/pro-creatine.png';const label=v.id==='creatine-blueberry'?'250 g · Blueberry':'250 g · Cranberry';if(v.label!==label){v.label=label;changed=true;}if(v.image!==image){v.image=image;changed=true;}}if(changed)db.prepare("UPDATE products SET data=? WHERE id='pro-creatine'").run(JSON.stringify(p));});
+// Owner confirmed Unicorn Pro Creatine is 100 g only. Retire stale 250 g entries
+// without carrying their inventory counts or old order references to the new SKUs.
+const creatine100Photo='assets/mvn-owner-pro-creatine-blueberry-100g.png';
+const creatine100Description='Unicorn Pro Series Pro Creatine in 100 g packs. Choose Blueberry or Cranberry. Read the exact pack label for ingredients and directions.';
+const creatine100Ids=['creatine-blueberry-100g','creatine-cranberry-100g'];
+const obsoleteCreatineMedia=new Set(['assets/mvn-creatine-blueberry-official-250g.webp','assets/pro-creatine.png','assets/pro-creatine-card.webp','assets/mvn-hero-creatine-cutout.png','assets/mvn-hero-creatine-cutout-card.webp','assets/mvn-orange-creatine-20261117.webp','assets/mvn-orange-creatine-20261117-compact.webp','assets/unicorn-creatine-stock-photo.webp','assets/unicorn-creatine-flavour-lineup.jpg','assets/unicorn-pro-creatine-blueberry-promo.png']);
+const isOldCreatineMedia=src=>obsoleteCreatineMedia.has(String(src||'').replace(/^\//,'').split('?')[0]);
+if(!setting('unicorn-creatine-100g-20261221'))tx(()=>{
+ const row=db.prepare("SELECT data FROM products WHERE id='pro-creatine'").get();
+ if(!row)return;
+ const p=JSON.parse(row.data),seed=seedProducts.find(x=>x.id==='pro-creatine');
+ const previous=p.variants||[],newVariants=creatine100Ids.map(id=>{
+  const approved=seed?.variants.find(v=>v.id===id);
+  if(!approved)throw Error('Required approved 100 g creatine seed missing.');
+  const existing=previous.find(v=>v.id===id);
+  const legacy=previous.find(v=>v.id===id.replace(/-100g$/,''));
+  // Keep an existing owner-approved selling price/tier rates; don't transfer a
+  // 250 g MRP, media, or stock. Old orders and their old inventory rows survive.
+  const v=existing?{...existing}:{...approved,pricePaise:legacy?.pricePaise??approved.pricePaise,prices:legacy?.prices??approved.prices,stock:null};
+  v.label=approved.label;
+  if(!existing){delete v.mrpPaise;delete v.images;v.image=approved.image;}
+  if(!v.image||isOldCreatineMedia(v.image))v.image=id===creatine100Ids[0]?creatine100Photo:null;
+  if(Array.isArray(v.images))v.images=v.images.filter(x=>!isOldCreatineMedia(x.src));
+  db.prepare('INSERT OR IGNORE INTO inventory(variant_id,on_hand) VALUES(?,NULL)').run(id);
+  return v;
+ });
+ p.description=creatine100Description;p.image=null;delete p.images;p.variants=newVariants;
+ db.prepare("UPDATE products SET data=? WHERE id='pro-creatine'").run(JSON.stringify(p));
+ audit('system','catalogue.pack.correct','pro-creatine',{newVariants:creatine100Ids,retiredVariants:previous.filter(v=>!creatine100Ids.includes(v.id)).map(v=>v.id),stock:'confirm quantity'});
+ set('unicorn-creatine-100g-20261221',true);
+});
+// Update saved carousel art without wiping owner layout/other settings.
+if(!setting('creatine-100g-carousel-20261221'))tx(()=>{
+ for(const key of ['homepageCarouselPublishedV1','homepageCarouselDraftV1']){
+  const config=setting(key);if(!config||!Array.isArray(config.slides))continue;
+  let changed=false;for(const slide of config.slides){
+   for(const img of slide.images||[]){if(isOldCreatineMedia(img.src)){img.src=creatine100Photo;img.alt='Unicorn Pro Series Pro Creatine Blueberry 100 g';img.format='official';changed=true;}}
+  }
+  if(changed)set(key,config);
+ }
+ set('creatine-100g-carousel-20261221',true);
+});
 function reserved(){const amounts=new Map();for(const row of db.prepare("SELECT payload FROM orders WHERE status IN ('preparing','pending','provider_review')").all())for(const l of JSON.parse(row.payload).lines)amounts.set(l.variantId,(amounts.get(l.variantId)||0)+l.quantity);return amounts;}
-function catalogue(user,admin=false){const held=reserved(),tier=pricingTier(user);return db.prepare('SELECT data FROM products ORDER BY rowid').all().map(row=>{const p=JSON.parse(row.data);if(p.id==='potency-whey'){if(retiredWheySources.has(p.image))p.image=null;if(Array.isArray(p.images))p.images=p.images.filter(removeOldWheyPhoto);}if(p.id==='potency-whey'&&approvedWheyImage&&p.image==='assets/potency-whey.png')p.image=approvedWheyImage;if(p.id==='nitro-mass'&&approvedMassImage&&(!p.image||p.image==='assets/nitro-mass-5kg.jpg'))p.image=approvedMassImage;if(p.id==='pro-creatine'&&p.image==='assets/pro-creatine.png')p.image=null;if(p.id==='sturdy-pre'&&p.image==='assets/sturdy-pre-workout.png')p.image=null;p.brand ||= ['potency-whey','nitro-mass','pro-creatine','sturdy-pre','musclevite'].includes(p.id)?'Unicorn Pro Series':'Brand to confirm';p.variants=p.variants.map(v=>{if(p.id==='potency-whey'){if(retiredWheySources.has(v.image))v={...v,image:null};if(Array.isArray(v.images))v={...v,images:v.images.filter(removeOldWheyPhoto)};}if(p.id==='pro-creatine'){
- if(v.id==='creatine-blueberry'&&(!v.image||v.image==='assets/pro-creatine.png'))v={...v,image:'assets/mvn-creatine-blueberry-official-250g.webp'};
- if(v.id==='creatine-cranberry'&&!v.image)v={...v,image:'assets/pro-creatine.png'};
+function catalogue(user,admin=false){const held=reserved(),tier=pricingTier(user);return db.prepare('SELECT data FROM products ORDER BY rowid').all().map(row=>{const p=JSON.parse(row.data);if(p.id==='potency-whey'){if(retiredWheySources.has(p.image))p.image=null;if(Array.isArray(p.images))p.images=p.images.filter(removeOldWheyPhoto);}if(p.id==='potency-whey'&&approvedWheyImage&&p.image==='assets/potency-whey.png')p.image=approvedWheyImage;if(p.id==='nitro-mass'&&approvedMassImage&&(!p.image||p.image==='assets/nitro-mass-5kg.jpg'))p.image=approvedMassImage;if(p.id==='pro-creatine'){if(isOldCreatineMedia(p.image))p.image=null;if(Array.isArray(p.images))p.images=p.images.filter(x=>!isOldCreatineMedia(x.src));p.variants=p.variants.filter(v=>creatine100Ids.includes(v.id));}if(p.id==='sturdy-pre'&&p.image==='assets/sturdy-pre-workout.png')p.image=null;p.brand ||= ['potency-whey','nitro-mass','pro-creatine','sturdy-pre','musclevite'].includes(p.id)?'Unicorn Pro Series':'Brand to confirm';p.variants=p.variants.map(v=>{if(p.id==='potency-whey'){if(retiredWheySources.has(v.image))v={...v,image:null};if(Array.isArray(v.images))v={...v,images:v.images.filter(removeOldWheyPhoto)};}if(p.id==='pro-creatine'){
+ if(v.id===creatine100Ids[0]&&(!v.image||isOldCreatineMedia(v.image)))v={...v,image:creatine100Photo};
+ if(v.id===creatine100Ids[1]&&isOldCreatineMedia(v.image))v={...v,image:null};
+ if(Array.isArray(v.images))v={...v,images:v.images.filter(x=>!isOldCreatineMedia(x.src))};
 }
+
 if(p.id==='sturdy-pre'&&v.id==='pre-watermelon'&&v.image==='assets/sturdy-pre-workout.png')v={...v,image:null};const reference=referenceVariants.get(v.id);if(reference?.productId===p.id&&reference.label===v.label&&reference.prices&&!Object.hasOwn(v,'prices'))v={...v,prices:{...reference.prices}};if(p.id==='potency-whey'&&approvedWheyImage&&reference?.productId===p.id&&reference.label===v.label&&v.image==='assets/potency-whey.png')v={...v,image:approvedWheyImage};if(p.id==='potency-whey'&&v.id==='whey-coffee'&&approvedCoffeeImage)v={...v,image:approvedCoffeeImage,images:[{src:approvedCoffeeImage,label:'Coffee flavour — front',alt:'Unicorn Pro Series Potency Whey Coffee 5 lb front pack'}]};if(p.id==='potency-whey'&&v.id==='whey-chocolate'&&v.image===approvedCoffeeImage)v={...v,image:null,images:[]};if(p.id==='nitro-mass'&&v.id==='mass-5kg'&&approvedMassImage&&(!v.image||v.image==='assets/nitro-mass-5kg.jpg'))v={...v,image:approvedMassImage};if(p.id==='nitro-mass'&&v.id==='mass-3kg'&&reference?.productId===p.id){
  // Update the legacy placeholder while preserving explicit owner pricing and custom media.
  if(v.label==='3 kg · Pack to confirm'){

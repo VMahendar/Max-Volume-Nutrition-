@@ -9,7 +9,7 @@ const products=[
  ['Potency Whey','potency-whey.html','whey'],
  ['Nitro Mass','nitro-mass.html','mass'],
  ['Sturdy Pre-Workout','sturdy-pre-workout.html','pre'],
- ['Pro Creatine','pro-creatine.html','creatine'],
+ ['Pro Creatine','pro-creatine.html','creatine100g'],
  ['Musclevite Multivitamin','musclevite-multivitamin.html','vitamins']
 ];
 test('one homepage H1 and root shop and app mirrors remain identical',()=>{

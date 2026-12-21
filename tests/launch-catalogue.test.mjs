@@ -15,7 +15,7 @@ test('eight verified retail variants retain published customer prices and privat
   assert.equal(variants.length,8);
   const retail={
    'whey-chocolate':460000,'whey-coffee':460000,'mass-5kg':349900,'mass-3kg':210000,
-   'creatine-blueberry':89900,'creatine-cranberry':89900,'pre-watermelon':180000,'musclevite-pack':40000
+   'creatine-blueberry-100g':89900,'creatine-cranberry-100g':89900,'pre-watermelon':180000,'musclevite-pack':40000
   };
   for(const v of variants){assert.equal(v.pricePaise,retail[v.id],v.id+' retail price');assert.equal(Object.hasOwn(v,'prices'),false,'never expose private rates to guest');}
   for(const [id,kind] of [['gym','gym'],['wholesale','wholesale'],['pending','wholesale']]){
@@ -30,7 +30,7 @@ test('eight verified retail variants retain published customer prices and privat
   const expected={
    'whey-chocolate':[385000,420000],'whey-coffee':[385000,420000],
    'mass-5kg':[265000,285000],'mass-3kg':[195000,215000],
-   'creatine-blueberry':[65000,75000],'creatine-cranberry':[65000,75000],
+   'creatine-blueberry-100g':[65000,75000],'creatine-cranberry-100g':[65000,75000],
    'pre-watermelon':[105000,115000],'musclevite-pack':[45000,50000]
   };
   for(const [id,[bulk,studio]]of Object.entries(expected)){
@@ -51,15 +51,15 @@ test('eight verified retail variants retain published customer prices and privat
  }finally{try{c?.db.close()}finally{rmSync(dir,{recursive:true,force:true})}}
 });
 
-test('public catalogue matches both Pro Creatine 250 g flavour photos, and keeps the 5kg bucket separate from the 3kg jar',()=>{
+test('public catalogue uses the original 100 g Blueberry photo and does not substitute a Cranberry photo, and keeps the 5kg bucket separate from the 3kg jar',()=>{
  const dir=mkdtempSync(resolve(tmpdir(),'mvn-launch-media-'));
  let c;
  try{
   c=openCommerce(dir);
   const all=c.catalogue(null),creatine=all.find(p=>p.id==='pro-creatine'),mass=all.find(p=>p.id==='nitro-mass');
   assert.equal(creatine.image,null);
-  assert.equal(creatine.variants.find(v=>v.id==='creatine-blueberry').image,'assets/mvn-creatine-blueberry-official-250g.webp');
-  assert.equal(creatine.variants.find(v=>v.id==='creatine-cranberry').image,'assets/pro-creatine.png');
+  assert.equal(creatine.variants.find(v=>v.id==='creatine-blueberry-100g').image,'assets/mvn-owner-pro-creatine-blueberry-100g.png');
+  assert.equal(creatine.variants.find(v=>v.id==='creatine-cranberry-100g').image,null);
   assert.equal(mass.variants.find(v=>v.id==='mass-3kg').image,'assets/nitro-mass-3kg-double-rich-chocolate.webp');
   assert.equal(mass.variants.find(v=>v.id==='mass-5kg').image,'assets/Screenshot_2026_1103_003852.jpg');
   assert.equal(mass.variants.find(v=>v.id==='mass-5kg').images[0].src,'assets/Screenshot_2026_1103_003852.jpg');
@@ -72,7 +72,7 @@ test('public catalogue matches both Pro Creatine 250 g flavour photos, and keeps
   c.db.prepare("UPDATE products SET data=? WHERE id='pro-creatine'").run(JSON.stringify(old));
   const corrected=c.catalogue(null).find(p=>p.id==='pro-creatine');
   assert.equal(corrected.image,null);
-  assert.equal(corrected.variants[0].image,'assets/mvn-creatine-blueberry-official-250g.webp');
-  assert.equal(corrected.variants[1].image,'assets/pro-creatine.png','legacy generic image must be assigned only to Cranberry');
+  assert.equal(corrected.variants[0].image,'assets/mvn-owner-pro-creatine-blueberry-100g.png');
+  assert.equal(corrected.variants[1].image,undefined,'unverified Cranberry photo must remain absent');
  }finally{try{c?.db.close()}finally{rmSync(dir,{recursive:true,force:true})}}
 });

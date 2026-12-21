@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 
 const products=[
  {path:'nitro-mass.html',heading:'Nitro Mass Gainer 3 kg and 5 kg: ordering questions',context:['3 kg jar','5 kg bucket'],links:['/dealer.html','/sturdy-pre-workout.html']},
- {path:'pro-creatine.html',heading:'Pro Creatine questions before ordering',context:['Blueberry','Cranberry','250 g'],links:['/shop.html','/dealer.html']},
+ {path:'pro-creatine.html',heading:'Pro Creatine questions before ordering',context:['Blueberry','Cranberry','100 g'],links:['/shop.html','/dealer.html']},
  {path:'sturdy-pre-workout.html',heading:'Sturdy Pre-Workout Watermelon 250 g enquiries',context:['Watermelon','250 g'],links:['/shop.html','/dealer.html']},
  {path:'musclevite-multivitamin.html',heading:'Musclevite 60-tablet bottle: ordering questions',context:['60-tablet','ingredients'],links:['/shop.html','/dealer.html']}
 ];

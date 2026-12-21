@@ -39,10 +39,10 @@ try{
    await page.screenshot({path:'reports/visual-qa/completion-'+path.replace('.html','')+'-'+width+'.png',fullPage:false});
   }
   await page.locator('[data-order-field="flavor"]').selectOption({label:'Cranberry'});
-  await page.waitForFunction(()=>{const x=document.querySelector('main .media img');return x.complete&&x.naturalWidth>0&&/cranberry/i.test(x.alt);});
+  await page.locator('.mvn-pending-pack-photo').waitFor({state:'visible'});
   const currentCatalog=await (await page.request.get(origin+'/api/retail/catalog')).json();
-  const cranberry=currentCatalog.products.find(p=>p.id==='pro-creatine').variants.find(v=>v.id==='creatine-cranberry');
-  assert.equal(await page.locator('main .media img').getAttribute('src'),cranberry.image,'selected flavour uses its own catalogue photo');
+  const cranberry=currentCatalog.products.find(p=>p.id==='pro-creatine').variants.find(v=>v.id==='creatine-cranberry-100g');
+  assert.equal(cranberry.image,null,'no fabricated Cranberry photo');assert.equal(await page.locator('main .media img').isVisible(),false,'never use Blueberry photo for Cranberry');
   await page.locator('[data-order-field="plus"]').click();
   await page.locator('[data-order-field="add"]').click();
   await page.waitForURL('**/shop.html?open=cart');
@@ -66,7 +66,7 @@ try{
  const buyerId=(await (await buyer.request.get(origin+'/api/session')).json()).user.id;
  await buyer.request.post(origin+'/api/logout',{headers:{Origin:origin},data:{}});
  await buyer.request.post(origin+'/api/login',{headers:{Origin:origin},data:{email:'buyer-qa@example.test',password}});
- const lead=await buyer.request.post(origin+'/api/enquiries',{headers:{Origin:origin},data:{requestKey:randomUUID(),kind:'retail',name:'Registered Buyer',phone:'9876543210',address:'QA Road',city:'Chennai',state:'Tamil Nadu',pincode:'603103',items:[{variantId:'creatine-blueberry',quantity:1}],acknowledgeStorage:true}});
+ const lead=await buyer.request.post(origin+'/api/enquiries',{headers:{Origin:origin},data:{requestKey:randomUUID(),kind:'retail',name:'Registered Buyer',phone:'9876543210',address:'QA Road',city:'Chennai',state:'Tamil Nadu',pincode:'603103',items:[{variantId:'creatine-blueberry-100g',quantity:1}],acknowledgeStorage:true}});
  assert.equal(lead.status(),201,await lead.text());
  await buyer.reload();await buyer.locator('#orders').getByText(/MVN-LEAD-/).waitFor();
  const dealer=await browser.newPage();await dealer.goto(origin+'/wholesale-account.html');

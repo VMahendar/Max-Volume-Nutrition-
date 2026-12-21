@@ -40,7 +40,7 @@ test('homepage excludes demonstrably incorrect product photos and retains verifi
   assert.equal(sturdy.image,'assets/sturdy-watermelon-front.webp','Watermelon uses the actual matched pack image');
   assert.equal(watermelon.image,'assets/sturdy-watermelon-front.webp');
   assert.deepEqual(watermelon.images.map(image=>image.src),['assets/sturdy-watermelon-front.webp','assets/sturdy-watermelon-back.webp']);
-  assert.equal(source.find(p=>p.id==='pro-creatine').variants.find(v=>v.id==='creatine-cranberry').image,'assets/pro-creatine.png');
+  assert.equal(source.find(p=>p.id==='pro-creatine').variants.find(v=>v.id==='creatine-cranberry-100g').image,null);
  }
  assert.ok(existsSync(new URL('../data/image-assets/sturdy-watermelon-front.webp.b64',import.meta.url)),'isolated Sturdy front is stored in repo');
  assert.ok(existsSync(new URL('../data/image-assets/sturdy-watermelon-back.webp.b64',import.meta.url)),'isolated original back is stored in repo');
@@ -48,12 +48,12 @@ test('homepage excludes demonstrably incorrect product photos and retains verifi
  assert.ok(app.includes('assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp'),'3 kg uses its own verified jar photo');
  assert.match(app,/5 kg · Bucket",price:3499,mrp:6580,img:"assets\/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout\.webp/,'5 kg must use its own bucket cutout');
  assert.match(app,/Chocolate · 5 lbs.*?img:null/,'Chocolate must not use Coffee photo');
- assert.match(app,/Blueberry · 250 g.*?img:"assets\/mvn-creatine-blueberry-official-250g\.webp"/,'Blueberry uses manufacturer original white-and-blue pack');
+ assert.match(app,/Blueberry · 100 g.*?img:"assets\/mvn-owner-pro-creatine-blueberry-100g\.png"/,'Blueberry uses manufacturer original white-and-blue pack');
 });
 
 test('public retail offers use verified MRP and keep confidential wholesale pricing private',()=>{
  const app=read('public/app.js'),seed=JSON.parse(read('public/catalog.json'));
- assert.match(app,/mrp:8599/);assert.match(app,/mrp:1499/);
+ assert.match(app,/mrp:8599/);assert.ok(seed.find(p=>p.id==='pro-creatine').variants.every(v=>!v.mrpPaise),'do not reuse old 250 g MRP for 100 g');
  assert.ok(app.includes('function priceMarkup(v)'));
  assert.ok(app.includes('class="discount-value"'));
  const whey=seed.find(p=>p.id==='potency-whey').variants;

@@ -64,7 +64,7 @@ try {
   assert.equal(await page.locator('.mvn-header-more a[href="contact.html"]').count(),1,size.name+' Contact still opens its own page');
   const goalCreatine=page.locator('.mvn-editorial-category-creatine img.goal-main');
   const promoCreatine=page.locator('.mvn-editorial-promo-creatine > img');
-  const genuinePhoto='assets/mvn-creatine-blueberry-official-250g.webp';
+  const genuinePhoto='assets/mvn-owner-pro-creatine-blueberry-100g.png';
   assert.equal(await goalCreatine.getAttribute('src'),genuinePhoto,size.name+' correct Blueberry 250 g photo in goal card');
   assert.equal(await promoCreatine.getAttribute('src'),genuinePhoto,size.name+' same correct original photo in promotion');
   await promoCreatine.scrollIntoViewIfNeeded();

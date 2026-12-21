@@ -17,12 +17,12 @@ test('shipping uses authoritative paid-order lines and validates package dimensi
 test('legacy MRP references preserve explicit overrides, selling prices and stock',()=>{
  const dir=mkdtempSync(resolve(tmpdir(),'mvn-mrp-reference-'));const C=openCommerce(dir);
  try{
-  const p=C.catalogue(null,true).find(p=>p.id==='pro-creatine');
+  const p=C.catalogue(null,true).find(p=>p.id==='potency-whey');
   delete p.variants[0].mrpPaise;p.variants[1].mrpPaise=null;
   C.db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),p.id);
   C.db.prepare('UPDATE inventory SET on_hand=7 WHERE variant_id=?').run(p.variants[0].id);
-  const visible=C.catalogue(null).find(p=>p.id==='pro-creatine');
-  assert.equal(visible.variants[0].mrpPaise,149900);assert.equal(visible.variants[0].pricePaise,89900);assert.equal(visible.variants[0].stock,7);assert.equal(visible.variants[1].mrpPaise,null);
+  const visible=C.catalogue(null).find(p=>p.id==='potency-whey');
+  assert.equal(visible.variants[0].mrpPaise,859900);assert.equal(visible.variants[0].pricePaise,460000);assert.equal(visible.variants[0].stock,7);assert.equal(visible.variants[1].mrpPaise,null);
  }finally{C.db.close();rmSync(dir,{recursive:true,force:true});}
 });
 test('approved 5 kg image replaces legacy references while retaining stock, prices and custom pack images',()=>{
