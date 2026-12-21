@@ -17,9 +17,9 @@ test('owner-approved Christmas photos are byte-exact and correctly assigned',()=
   assert.equal(createHash('sha256').update(readFileSync('public/assets/'+name)).digest('hex'),sha);
   assert.ok(combo.includes('/assets/'+name),name+' appears in the original combo photo stage');
  }
- assert.ok(js.includes("active?'Christmas Special'"));
- assert.ok(js.includes("active?'#unicorn-combo-offer'"));
- assert.ok(js.includes('const whey=seasonal[4].media[0]?.cloneNode(true)'));
+ assert.ok(js.includes("active?'CHRISTMAS & NEW YEAR SPECIAL'"));
+ assert.ok(js.includes("active?'#christmas-combos'"));
+ assert.ok(js.includes("heroFigure.append(photo('/assets/mvn-owner-potency-whey-coffee-5lb.webp'"));
  assert.match(js,/section\('mvn-christmas-offers'/);
  assert.match(js,/mvn:finder-add/);
  assert.ok(html.includes('src="mvn-app-header-logo.webp"'));
