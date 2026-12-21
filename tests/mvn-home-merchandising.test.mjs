@@ -39,8 +39,8 @@ test('decluttered festive homepage: three combos, four featured cards and exactl
  await new Promise(resolve=>setImmediate(resolve));
  const root=document.getElementById('mvn-clean-home');
  assert.deepEqual(root.children.map(x=>x.id),['','christmas-combos','shop-by-category','mvnBestSellersClean','verify-authenticity']);
- assert.equal(root.querySelector('h1').textContent,'UP TO 52% OFF + FREE GIFTS ON HOLIDAY COMBOS');
- assert.equal(root.querySelector('.mvn-hero-actions').children[0].href,'#christmas-combos');
+ assert.equal(root.querySelector('h1').textContent,'UP TO 52% OFF + FREE GIFTS');
+ assert.equal(root.querySelector('.mvn-hero-actions').children[0].href,'#christmas-combos');assert.equal(root.querySelector('.mvn-hero-actions').children[1].href,'/shop');
  assert.equal(root.querySelectorAll('.mvn-category-tile').length,4);
  const combos=document.getElementById('christmas-combos').querySelectorAll('.mvn-clean-card');
  const imports=document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card');
@@ -50,7 +50,7 @@ test('decluttered festive homepage: three combos, four featured cards and exactl
  assert.match(combos[0].textContent,/₹4,600.*₹8,599/);
  assert.match(combos[1].textContent,/₹2,099.*₹4,299/);
  assert.match(combos[2].textContent,/₹3,099.*₹6,580/);
- assert.match(combos[2].textContent,/52% OFF/);
+ assert.match(combos[2].textContent,/52% OFF/);assert.equal(combos[0].querySelector('.mvn-discount-badge').textContent,'46% OFF');assert.match(combos[0].textContent,/Save ₹3,999/);assert.equal(combos[2].querySelector('.mvn-discount-badge').hidden,false);
  for(const card of cards){assert.equal(card.querySelector('button').textContent,'ADD TO CART');assert.equal(card.querySelector('button').disabled,false);assert.equal(card.querySelector('.mvn-card-whatsapp'),null);assert.equal(card.querySelector('.mvn-clean-status').hidden,true);}
  for(const img of root.querySelectorAll('img')){assert.ok(img.src,'no empty src');assert.ok(existsSync('public'+img.src),img.src);}
  const force=imports[3].querySelector('select');force.value='xmas26-force-berry';force.listeners.change();
@@ -62,12 +62,12 @@ test('decluttered festive homepage: three combos, four featured cards and exactl
  assert.equal(document.getElementById('mvn-force-landscape'),null);
  assert.equal(root.querySelector('.mvn-learn-home'),null);
 });
-test('festive sections are absent from the new year; four regular best sellers remain',async()=>{
+test('festive sections are absent from the new year; only valid regular best sellers remain',async()=>{
  const {document}=fixture(Date.parse('2027-01-01T00:00:00+05:30'));
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(document.getElementById('christmas-combos'),null);
  assert.equal(document.getElementById('mvn-christmas-offers'),null);
- assert.equal(document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card').length,4);
+ assert.equal(document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card').length,3);assert.doesNotMatch(document.getElementById('mvnBestSellersClean').textContent,/250 g/);
 });
 test('closed dialogs and one-row header are guarded by the homepage CSS, and education is on the blog',()=>{
  const css=readFileSync('public/mvn-festive-declutter.css','utf8');

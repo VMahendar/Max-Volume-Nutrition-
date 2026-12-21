@@ -86,3 +86,57 @@ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-authenticit
  html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-name{font-size:15px!important;}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
+
+/* Owner preview: charcoal, white and muted copper; red reserved for price reductions.
+   Keep the final layer scoped to homepage so owner tools and checkout aren't restyled. */
+html body[data-mvn-page="index"] .announce{display:none!important;}
+html body[data-mvn-page="index"] #mvn-static-festive{background:#202020!important;border:1px solid #a78359!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero.mvn-clean-seasonal{
+ background:radial-gradient(ellipse at 95% 12%,#514133 0,transparent 58%),linear-gradient(120deg,#171717,#252320)!important;
+ border:1px solid #9f7a51!important;min-height:330px!important;padding:clamp(22px,4vw,52px)!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero .mvn-hero-sale-tag{color:#e6be91!important;background:#29231e!important;border:1px solid #957047!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-hero-actions .mvn-clean-primary{background:#c99e71!important;color:#161310!important;border-color:#c99e71!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-hero-pack{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;background:#f7f4ef!important;border-radius:6px!important;border:1px solid #bb996e!important;margin:0!important;padding:12px!important;max-width:360px!important;width:100%!important;justify-self:center!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero .mvn-hero-pack img{height:clamp(175px,23vw,270px)!important;max-width:100%!important;object-fit:contain!important;transform:none!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-hero-pack figcaption{color:#433627!important;font-size:12px!important;font-weight:700!important;text-align:center!important;padding:8px 0 0!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-category-tile{min-height:52px!important;padding:12px!important;border-color:#dbd2c7!important;font-size:15px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-category-tiles{gap:8px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card{position:relative!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-discount-badge{position:absolute!important;top:10px!important;right:10px!important;z-index:3!important;color:#a61e37!important;background:#fff0f1!important;border:1px solid #efc3cb!important;border-radius:4px!important;padding:5px 8px!important;font-size:11px!important;line-height:1.15!important;font-weight:850!important;white-space:nowrap!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-discount-badge[hidden]{display:none!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media,
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-clean-card .mvn-clean-media{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
+ height:clamp(160px,18vw,245px)!important;min-height:0!important;max-height:none!important;
+ padding:36px 12px 10px!important;background:#fff!important;gap:0!important;overflow:hidden!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-clean-card .mvn-clean-media{height:clamp(190px,23vw,300px)!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media>.mvn-clean-main,
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-clean-card .mvn-clean-media>.mvn-clean-main{
+ position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;object-view-box:none!important;transform:none!important;filter:none!important;mix-blend-mode:normal!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-card-body{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;flex:1 1 auto!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-pricing{min-height:0!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group,
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-clean-card .mvn-clean-gift-group{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;align-items:start!important;justify-items:stretch!important;gap:5px!important;min-height:0!important;height:auto!important;width:auto!important;max-width:none!important;margin:5px 0!important;padding:8px!important;background:#f7f2ec!important;border:1px solid #e8dece!important;border-radius:6px!important;position:static!important;transform:none!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-clean-card .mvn-clean-gift-group{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-gift-heading{grid-column:1/-1!important;color:#765329!important;font-size:11px!important;font-weight:850!important;text-transform:uppercase!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;width:100%!important;margin:0!important;padding:4px!important;background:#fff!important;border-radius:4px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure img{display:block!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;width:100%!important;height:64px!important;max-height:64px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figcaption{width:100%!important;min-height:0!important;font-size:10px!important;line-height:1.25!important;overflow-wrap:anywhere!important;color:#443b32!important;text-align:center!important;margin-top:4px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card[data-gift-count="1"] .mvn-clean-gift-group figure{grid-column:1/-1!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-primary{margin-top:auto!important;background:#222!important;color:#fff!important;border-color:#222!important;border-radius:5px!important;min-height:44px!important;font-size:12px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-primary:disabled{background:#e6e0d9!important;color:#5b554e!important;border-color:#e6e0d9!important;cursor:not-allowed;}
+@media(max-width:700px){
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero.mvn-clean-seasonal{grid-template-columns:1fr!important;min-height:0!important;gap:15px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero .mvn-hero-pack img{height:164px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home :is(.mvn-clean-grid,#christmas-combos .mvn-clean-combos){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home :is(.mvn-clean-card,#christmas-combos .mvn-clean-card) .mvn-clean-media{height:clamp(136px,43vw,230px)!important;padding:31px 8px 8px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-clean-card .mvn-clean-gift-group{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:5px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure img{height:48px!important;max-height:48px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-card-body{padding:9px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-name{font-size:15px!important;line-height:1.2!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-discount-badge{font-size:10px!important;top:8px!important;right:8px!important;}
+}
