@@ -674,6 +674,7 @@ if(u.pathname==='/layout-editor.html'){
  res.setHeader('X-Robots-Tag','noindex,nofollow,noarchive');
  res.setHeader('Content-Security-Policy',String(res.getHeader('Content-Security-Policy')).replace("frame-src https://*.razorpay.com","frame-src 'self' https://*.razorpay.com"));
 }
+if(['GET','HEAD'].includes(req.method)&&['/shop','/blog'].includes(u.pathname)){res.writeHead(308,{Location:u.pathname+'.html'+u.search});return res.end();}
 if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const path=resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!path.startsWith(root+sep))fail(403,'Forbidden');let file;try{if(!realpathSync(path).startsWith(root+sep))fail(403,'Forbidden');file=readFileSync(path);
 if(extname(path)==='.html')file=Buffer.from(nonceTemplateScripts(file.toString('utf8'),scriptNonce));
 if(['/', '/index.html'].includes(u.pathname)){
