@@ -25,3 +25,23 @@ html body[data-mvn-page] #shop #grid .mvn-card-savings{color:#17693c!important;}
 }
 html body[data-mvn-page] #shop #grid .photo img,
 html body[data-mvn-page] #mvn-clean-home .mvn-clean-media img{object-view-box:none!important;clip-path:none!important;}
+/* Remove conflicting legacy pack positioning and fixed 130px photo strips. */
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card .photo {
+ display:grid!important;place-items:center!important;width:100%!important;height:clamp(158px,24vw,230px)!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;padding:10px!important;margin:0!important;overflow:hidden!important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card .photo>img {
+ position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;object-view-box:none!important;transform:none!important;filter:none!important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid {
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-card .mvn-clean-status{min-height:3.5em!important;}
+html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero figure img{border-radius:8px!important;filter:none!important;object-view-box:none!important;}
+@media(max-width:900px){
+ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid,
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-grid,
+ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] header.storehead .mvn-theme-main-nav>a:nth-child(n+3){display:none!important;}
+}
