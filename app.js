@@ -318,7 +318,7 @@ function renderPurchasedPacks(){
   : cards.map(item=>item.markup).join('');
  section.querySelector('#mvn-purchased-grid').innerHTML=window.mvnSafeHTML(html||'<p class="mvn-empty-packs">No purchased variants match this filter.</p>');
  document.body.classList.toggle('app-catalog-ready',all.length>0);
- section.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const pack=purchasedPack(b.dataset.add);if(!pack||pack.v.price===null)return;const key=pack.p.id+'|'+pack.i;cart[key]=Math.min(999,(cart[key]||0)+1);persist();openBag()});
+ section.querySelectorAll('[data-add]').forEach(b=>b.onclick=async()=>{const pack=purchasedPack(b.dataset.add);if(!pack||pack.v.price===null)return;b.disabled=true;try{await addVerifiedPack(b.dataset.add,1,Math.round(pack.v.price*100))}catch(error){alert(error.message);b.disabled=false}});
  section.querySelectorAll('[data-details]').forEach(b=>b.onclick=()=>{const pack=purchasedPack(b.dataset.details);if(pack)showDetail(pack.p.id,pack.i)});
  section.querySelectorAll('.mvn-purchased-photo img').forEach(img=>img.addEventListener('error',()=>hideFailedPackPhoto(img)));
 }
@@ -372,12 +372,7 @@ function renderAppProduct(){
   renderAppProduct();
   stage.querySelector('[aria-pressed="true"]')?.focus();
  });
- stage.querySelector(".app-product-add").onclick=()=>{
-  const cartKey=p.id+"|"+i;
-  cart[cartKey]=Math.min(999,(cart[cartKey]||0)+1);
-  persist();
-  openBag();
- };
+ stage.querySelector(".app-product-add").onclick=async()=>{try{await addVerifiedPack(retailVariantIds[p.id][i],1,Math.round(v.price*100))}catch(error){alert(error.message)}};
  stage.querySelector(".app-product-details").onclick=()=>showDetail(p.id,i);
 }
 
@@ -413,7 +408,7 @@ function renderSpotlight(){
  $('mvnSpotlightVariants').querySelectorAll('[data-mvn-variant]').forEach(button=>button.onclick=()=>{spotlightVariant=Number(button.dataset.mvnVariant);spotlightQty=1;renderSpotlight()});
  $('mvnSpotlightMinus').onclick=()=>{spotlightQty=Math.max(1,spotlightQty-1);renderSpotlight()};
  $('mvnSpotlightPlus').onclick=()=>{spotlightQty=Math.min(99,spotlightQty+1);renderSpotlight()};
- $('mvnSpotlightAdd').onclick=()=>{const key=p.id+'|'+item.i;cart[key]=Math.min(999,(cart[key]||0)+spotlightQty);persist();openBag()};
+ $('mvnSpotlightAdd').onclick=async()=>{try{await addVerifiedPack(retailVariantIds[p.id][item.i],spotlightQty,Math.round(v.price*100))}catch(error){alert(error.message)}};
  $('mvnSpotlightDetails').onclick=()=>showDetail(p.id,item.i);
 }
 
@@ -920,7 +915,7 @@ function showDetail(id,chosenIndex){
  root.innerHTML=window.mvnSafeHTML('<div class="detail-layout"><div class="detail-photo">'+photo+'</div><div class="detail-copy"><span class="eyebrow dark">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.desc)+'</p><p class="detail-note">Product pack and flavour availability are confirmed before fulfilment. Front/back pack-label and ingredient photos will be added after verification; please request the current label when ordering.</p><label for="detail-variant">FLAVOUR / PACK SIZE</label><select id="detail-variant">'+options.map(({v,i})=>'<option value="'+i+'"'+(i===initialIndex?' selected':'')+'>'+safe(v.label)+'</option>').join("")+'</select><div class="price detail-price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><button class="primary" id="detail-add">ADD TO CART +</button></div></div>');
  swapPhoto(root.querySelector(".detail-photo"),coverImage(p,initialIndex),p.name);
  const sel=$("detail-variant");sel.onchange=()=>{$("detail-price").innerHTML=window.mvnSafeHTML(priceMarkup(p.variants[Number(sel.value)]));swapPhoto(root.querySelector(".detail-photo"),coverImage(p,sel.value),p.name)};
- $("detail-add").onclick=()=>{const k=p.id+"|"+sel.value;cart[k]=Math.min(999,(cart[k]||0)+1);persist();dlg.close();openBag()};
+ $("detail-add").onclick=async()=>{const i=Number(sel.value);try{await addVerifiedPack(retailVariantIds[p.id][i],1,Math.round(p.variants[i].price*100));dlg.close()}catch(error){alert(error.message)}};
  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
 }
 $("detailClose").onclick=()=>$("productDialog").close();

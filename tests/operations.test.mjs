@@ -397,6 +397,13 @@ test('retail checkout and approved trade requests track real owner status change
   await admin('/api/register',{name:'Owner',email:'test-owner@example.com',password});
   f.db.prepare("UPDATE users SET role='admin' WHERE email='test-owner@example.com'").run();
   assert.ok((await admin('/api/admin/leads')).body.rows.some(row=>row.id===link.id));
+  assert.equal((await guest('/api/admin/reward-draft')).status,401);
+  assert.equal((await admin('/api/admin/reward-draft')).body.enabled,false);
+  assert.equal((await admin('/api/admin/reward-draft',{enabled:true,loyalty:'draft',referral:''})).status,400);
+  assert.equal((await admin('/api/admin/reward-draft',{enabled:false,loyalty:'approval pending',referral:''})).body.enabled,false);
+  assert.equal((await admin('/api/admin/reward-draft')).body.draft.loyalty,'approval pending');
+  assert.ok((await admin('/api/admin/commerce-summary')).body.counts.some(row=>row.kind==='retail'&&row.count>=1));
+
   assert.equal((await admin('/api/admin/leads',{id:link.id,status:'converted',orderStatus:'confirmed'})).status,200);
   assert.equal((await guest('/api/track-order',link)).body.status,'confirmed');
 
