@@ -181,7 +181,7 @@
         if(source){main=photo('/'+source.replace(/^\//,''),item.name+' · '+current.pack);main.classList.add('mvn-clean-main');}
         const verifiedGifts=hit.v.gifts.map(g=>photo('/'+g.image.replace(/^\//,''),g.name));
         const group=element('div','mvn-clean-gift-group');
-        for(const image of verifiedGifts){const figure=element('figure');figure.append(image);group.append(figure);}
+        for(const image of verifiedGifts){const figure=element('figure');figure.append(image,element('figcaption','',image.alt.replace(/^Free\s+/i,'')));group.append(figure);}
         media.replaceChildren(...(main?[main]:[]),group);
         media.dataset.giftCount=String(verifiedGifts.length);
         giftsText.textContent=hit.v.gifts.length+' free gift'+(hit.v.gifts.length===1?'':'s')+' · '+hit.v.gifts.map(g=>g.name).join(' + ');

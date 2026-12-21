@@ -45,3 +45,80 @@ html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-hero figure img{bord
  html body[data-mvn-page="index"] #mvn-clean-home .mvn-clean-combos{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
  html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] header.storehead .mvn-theme-main-nav>a:nth-child(n+3){display:none!important;}
 }
+
+/* Pack-first merchandising: complete original photographs, not layered collages.
+   Insets below remove only the measured empty canvas around these exact assets. */
+html body[data-mvn-page] :is(#mvn-clean-home,#shop) img[src*="globtech-"][src*="-official"] {
+ object-view-box:inset(26% 21% 9% 21%)!important;
+}
+html body[data-mvn-page] :is(#mvn-clean-home,#shop) img[src*="mvn-owner-potency-whey-coffee-5lb"] {
+ object-view-box:inset(0% 13% 1% 13%)!important;
+}
+html body[data-mvn-page] :is(#mvn-clean-home,#shop) img[src*="mvn-owner-musclevite-60-tabs"] {
+ object-view-box:inset(2% 25% 3% 25%)!important;
+}
+html body[data-mvn-page] :is(#mvn-clean-home,#shop) img[src*="mvn-owner-mb-oats-50g"] {
+ object-view-box:inset(21% 8% 12% 8%)!important;
+}
+html body[data-mvn-page] :is(#mvn-clean-home,#shop) img[src*="sturdy-watermelon-front-card"] {
+ object-view-box:inset(3% 13% 3% 13%)!important;
+}
+/* Stronger selectors intentionally override the previous photo-strip layout. */
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ padding:12px!important;gap:10px!important;overflow:visible!important;background:#fff!important;position:relative!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media>.mvn-clean-main{
+ display:block!important;position:static!important;flex:none!important;width:100%!important;height:clamp(175px,18vw,250px)!important;
+ max-width:100%!important;max-height:none!important;min-height:0!important;object-fit:contain!important;
+ object-position:center bottom!important;transform:none!important;scale:none!important;filter:none!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group{
+ display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:start!important;
+ position:static!important;transform:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ padding:8px!important;gap:6px!important;box-sizing:border-box!important;background:#f6f3ef!important;border:1px solid #e9e2da!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group::before{
+ content:"INCLUDED FREE";display:block;flex:0 0 100%;font-size:10px;font-weight:700;letter-spacing:.05em;text-align:left;color:#376443;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure{
+ display:flex!important;flex:0 0 calc(50% - 3px)!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-items:center!important;width:auto!important;height:auto!important;min-height:0!important;min-width:0!important;margin:0!important;padding:4px!important;
+ box-sizing:border-box!important;border-radius:5px!important;background:white!important;gap:4px!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure img{
+ display:block!important;width:100%!important;height:64px!important;max-height:64px!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figcaption{
+ font-size:10px!important;line-height:1.25!important;min-height:2.5em!important;color:#36312d!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+/* Single shaker stays centered, not in a mostly-empty four-cell row. */
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-media[data-gift-count="1"] .mvn-clean-gift-group figure{flex-basis:100%!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-media[data-gift-count="1"] .mvn-clean-gift-group figure img{height:98px!important;max-height:98px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift{background:none!important;border:0!important;padding:0!important;font-size:11px!important;}
+/* White photography field makes the original white-background hero image intentional. */
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero figure{background:#fff!important;border-radius:12px!important;padding:14px!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero figure img{height:clamp(225px,30vw,375px)!important;object-fit:contain!important;object-position:center!important;}
+/* Shop packs use the entire image stage, respecting the full label and lid. */
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .photo,
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card .photo{
+ display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ height:clamp(185px,22vw,275px)!important;padding:12px!important;min-height:0!important;max-height:none!important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .photo>img:not([hidden]){
+ display:block!important;position:static!important;flex:none!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;transform:none!important;scale:none!important;
+}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .photo>img[src*="globtech-"][src*="-official"]:not([hidden]){object-view-box:inset(26% 21% 9% 21%)!important;}
+html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .photo>img[src*="mvn-owner-potency-whey-coffee-5lb"]:not([hidden]){object-view-box:inset(0% 13% 1% 13%)!important;}
+@media(max-width:900px){
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media>.mvn-clean-main{height:clamp(145px,39vw,255px)!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media{padding:8px!important;gap:8px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure img{height:58px!important;max-height:58px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group{padding:5px!important;gap:4px!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure{flex-basis:calc(50% - 2px)!important;}
+ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-media[data-gift-count="1"] .mvn-clean-gift-group figure{flex-basis:100%!important;}
+ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .photo,
+ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card .photo{height:clamp(150px,41vw,270px)!important;padding:8px!important;}
+}
