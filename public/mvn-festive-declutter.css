@@ -135,3 +135,7 @@ html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-category-ti
  html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-name{font-size:15px!important;min-height:0!important;}
  html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-section-head{align-items:flex-start!important;}
 }
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero .mvn-hero-pack{background:transparent!important;box-shadow:none!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero .mvn-hero-pack img{height:clamp(130px,19vw,230px)!important;}
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-category-tile{flex-direction:row!important;}
+@media(max-width:760px){html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-hero .mvn-hero-pack img{height:105px!important;}}
