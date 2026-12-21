@@ -35,6 +35,8 @@ import {signatureMatches,quote,customerValid} from './lib.mjs';
 import {openCommerce,Problem,fail,hash,clean,integer,email,passwordHash,passwordMatches,taxQuote,stateCode} from './commerce.mjs';
 import {razor,shippingReady,shiprocketClient,shipmentPayload} from './integrations.mjs';
 import {courierChoices} from './courier-preference.mjs';
+const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
+if(production&&(!origin.startsWith('https://')||process.env.PAYMENTS_ENABLED==='true'&&process.env.PAYMENT_MODE==='live'&&process.env.LIVE_PAYMENTS_APPROVED!=='true'))throw Error('Production requires HTTPS and explicit approval for live payments.');
 const root=realpathSync(resolve('public')),C=openCommerce(resolve(process.env.DATA_DIR||'runtime')),db=C.db;
 // Cache a bounded set of precompressed public assets to avoid repeat CPU cost.
 const staticCompressionCache=new Map();
@@ -53,7 +55,6 @@ initializeOrderAlerts(C);
 initializeReviews(C);
 initializeReviewAutomation(C);
 db.exec('CREATE TABLE IF NOT EXISTS homepage_images (path TEXT PRIMARY KEY, type TEXT NOT NULL, content BLOB NOT NULL)');
-const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
 const previousStoreOrigin='https://max-volume-nutrition-preview.onrender.com';
 const officialStoreOrigin='https://maxvolumenutriton.shop';
 const publicLaunchAt=Date.parse('2026-11-08T11:00:00+05:30');
@@ -69,7 +70,6 @@ function canonicalStoreOrigin(){
   return parsed.origin;
 }
 const storePublicUrl=canonicalStoreOrigin();
-if(production&&(!origin.startsWith('https://')||process.env.PAYMENTS_ENABLED==='true'&&process.env.PAYMENT_MODE==='live'&&process.env.LIVE_PAYMENTS_APPROVED!=='true'))throw Error('Production requires HTTPS and explicit approval for live payments.');
 const enabled=()=>{const s=C.setting('store');const key=process.env.RAZORPAY_KEY_ID||'';return process.env.STAGING_MODE!=='true'&&process.env.PAYMENTS_ENABLED==='true'&&process.env.POLICIES_APPROVED==='true'&&process.env.RAZORPAY_TESTED==='true'&&(process.env.PAYMENT_MODE==='live'?process.env.LIVE_PAYMENTS_APPROVED==='true'&&key.startsWith('rzp_live_'):key.startsWith('rzp_test_'))&&!!s.address&&!!s.supportEmail&&!!process.env.RAZORPAY_KEY_SECRET&&!!process.env.RAZORPAY_WEBHOOK_SECRET&&Number.isSafeInteger(s.shippingPaise);};
 const ship=shiprocketClient();
 const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
