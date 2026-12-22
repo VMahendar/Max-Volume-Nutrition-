@@ -496,7 +496,7 @@ body.retail-home.mvn-full-shop:not(.app-store) main#shop .collection-filters{
 <link rel="stylesheet" href="/mvn-canada-launch-20261116.css">
 <link rel="stylesheet" href="/mvn-preview-design-20261116.css?v=inline-2">
 <link rel="stylesheet" href="/mvn-shop-unified-20261117.css?v=4">
-<script defer src="/mvn-shop-unified-runtime.js?v=2"></script>
+<script defer src="/mvn-shop-unified-runtime.js?v=20261223-emblem"></script>
 <link rel="stylesheet" href="/mvn-brand-gold-20261117.css?v=20261122-2">
 <link rel="stylesheet" href="/mvn-globtech-20261117.css?v=2">
 <link rel="stylesheet" href="/mvn-public-design-20261124.css?v=2">
@@ -604,7 +604,8 @@ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page
 html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .info>.quote-action:not([hidden]){display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:32px!important;height:32px!important;padding:4px 6px!important;margin:2px 0 0!important;background:#126b40!important;color:#fff!important;font:700 11px/1.2 Arial,sans-serif!important;border-radius:5px!important}
 @media(max-width:760px){html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .info>.price .shop-price-cluster{grid-template-columns:1fr!important;gap:3px!important}html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .info>.price .mvn-card-offer-math>.mvn-card-percent,html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .info>.price .mvn-card-offer-math>.mvn-card-savings{font-size:11px!important;padding:4px 5px!important}html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop .collection-results #grid>article.card.mvn-compact-shop-card .info>.quote-action:not([hidden]){height:auto!important;min-height:36px!important}}
 </style>
-<link rel="stylesheet" href="/mvn-shopping-tools.css?v=20261221"><link rel="stylesheet" href="/home-chat.css?v=3"><link rel="stylesheet" href="/mvn-approved-retail.css?v=20261221-3"></head>
+<link rel="stylesheet" href="/mvn-shopping-tools.css?v=20261221"><link rel="stylesheet" href="/home-chat.css?v=3"><link rel="stylesheet" href="/mvn-approved-retail.css?v=20261221-3"><link rel="stylesheet" href="/mvn-emblem-live-20261223.css?v=1">
+</head>
 <body class="mvn-preview-design retail-home mvn-fitness-refresh mvn-advance-layout mvn-supplement-theme mvn-full-shop mvn-site-theme" data-mvn-page="shop">
 <!-- Keep original MVN artwork; remove only its dark rectangle at display time. -->
 <svg class="logo-filter-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
@@ -613,7 +614,10 @@ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page
  </filter></defs>
 </svg>
 
-<header class="storehead">
+<header class="storehead" id="mvn-emblem-header"><div class="mvn-emblem-left"><details class="mvn-emblem-menu"><summary aria-label="Open shop navigation"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h13M3 18h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></summary><nav class="mvn-emblem-panel" aria-label="Shop navigation"><a href="/shop.html">All supplements</a><a href="/#christmas-combos">Combo offers</a><a href="/shop.html?cat=whey">Whey protein</a><a href="/shop.html?cat=mass">Mass gainers</a><a href="/shop.html?cat=creatine">Creatine</a><a href="/shop.html?cat=pre">Pre-workout</a><a href="/shop.html?cat=vitamins">Multivitamins</a><a href="/dealer.html">Wholesale</a><a href="/certificate.html">Verify authenticity</a><a href="/support.html">Help &amp; support</a></nav></details><details class="mvn-shop-search-disclosure">
+      <summary aria-label="Search supplements" title="Search supplements"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
+      <div class="mvn-shop-search-panel"><form id="search" role="search"><span aria-hidden="true">⌕</span><input id="q" autocomplete="off" aria-label="Search products" placeholder="Search supplements"><button type="submit">SEARCH</button></form></div>
+    </details></div>
   <a class="brand brand-identity" href="index.html" aria-label="Max Volume Nutrition home"><img class="original-brand-logo" src="mvn-app-header-logo.webp" alt="Max Volume Nutrition — original business logo"></a>
 
 
@@ -626,10 +630,7 @@ html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page
     <a href="#shop" data-cat="pre">PRE-WORKOUT</a>
   </nav>
   <div class="header-search">
-    <details class="mvn-shop-search-disclosure">
-      <summary aria-label="Search supplements" title="Search supplements"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>
-      <div class="mvn-shop-search-panel"><form id="search" role="search"><span aria-hidden="true">⌕</span><input id="q" autocomplete="off" aria-label="Search products" placeholder="Search supplements"><button type="submit">SEARCH</button></form></div>
-    </details>
+    
   </div>
   <div class="head-actions">
     <a class="mvn-header-email" href="mailto:maxvolumenutrition@gmail.com" aria-label="Email Max Volume Nutrition at maxvolumenutrition@gmail.com"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>maxvolumenutrition@gmail.com</a>
