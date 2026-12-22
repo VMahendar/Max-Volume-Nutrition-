@@ -75,7 +75,7 @@
   const h1=element('h1','','TRAIN WITH INTENT.');h1.id='mvn-clean-hero-title';
   const heroText=element('p','','Explore imported supplements and performance nutrition.');
   const heroActions=element('div','mvn-hero-actions');
-  const heroShop=link('SHOP THE RANGE','/shop',true);
+  const heroShop=link('SHOP THE RANGE','/shop.html',true);
   heroActions.append(heroShop);
   const tag=element('p','mvn-hero-sale-tag','GLOBE-TECH · CANADA');
   heroCopy.append(tag,h1,heroText,heroActions);
@@ -290,7 +290,7 @@
     byId('christmas-combos')?.remove();best.grid.replaceChildren();const bestCopy=best.s.querySelector('p');if(bestCopy)bestCopy.textContent='Explore our featured supplements.';renderRegularBest();cardRefreshers.forEach(refresh=>refresh());
     hero.classList.remove('mvn-clean-seasonal');h1.textContent='Fuel your training.';
     heroText.textContent='Explore authentic supplements, current prices and pack details.';
-    tag.textContent='MAX VOLUME NUTRITION';heroShop.textContent='Shop the collection';heroShop.href='/shop';for(const a of document.querySelectorAll('.mvn-festive-combo-link')){a.href='/shop';a.textContent='Shop offers';}
+    tag.textContent='MAX VOLUME NUTRITION';heroShop.textContent='Shop the collection';heroShop.href='/shop.html';for(const a of document.querySelectorAll('.mvn-festive-combo-link')){a.href='/shop';a.textContent='Shop offers';}
     heroActions.lastElementChild.href=whatsapp('Hi Max Volume Nutrition, I would like to enquire about your supplements.');
   },delay+1000);}
 })();
