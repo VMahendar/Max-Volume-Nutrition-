@@ -39,8 +39,8 @@ test('decluttered festive homepage: three combos, four featured cards and exactl
  await new Promise(resolve=>setImmediate(resolve));
  const root=document.getElementById('mvn-clean-home');
  assert.deepEqual(root.children.map(x=>x.id),['','christmas-combos','shop-by-category','mvnBestSellersClean','verify-authenticity']);
- assert.equal(root.querySelector('h1').textContent,'UP TO 52% OFF + FREE GIFTS ON HOLIDAY COMBOS');
- assert.equal(root.querySelector('.mvn-hero-actions').children[0].href,'#christmas-combos');
+ assert.equal(root.querySelector('h1').textContent,'TRAIN WITH INTENT.');
+ assert.equal(root.querySelector('.mvn-hero-actions').children[0].href,'/shop.html');
  assert.equal(root.querySelectorAll('.mvn-category-tile').length,4);
  const combos=document.getElementById('christmas-combos').querySelectorAll('.mvn-clean-card');
  const imports=document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card');
