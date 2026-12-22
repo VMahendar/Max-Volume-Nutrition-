@@ -110,11 +110,11 @@ test('shop dark-blue header exposes account/cart, hides redundant controls, and 
  assert.equal(readFileSync('shop.html','utf8'),shop,'served and root shop stay identical');
 });
 
-test('shop uses exactly one physical dark-blue navigation/header row on mobile and desktop',()=>{
+test('shop uses exactly one physical emblem navigation/header row on mobile and desktop',()=>{
  const shop=readFileSync('public/shop.html','utf8');
  const home=readFileSync('public/index.html','utf8');
  const root=readFileSync('shop.html','utf8');
- const header=shop.slice(shop.indexOf('<header class="storehead">'),shop.indexOf('</header>')+9);
+ const header=shop.slice(shop.indexOf('<header class="storehead" id="mvn-emblem-header">'),shop.indexOf('</header>')+9);
  const style=shop.match(/<style id="mvn-compact-dark-blue-shop-v2">([\s\S]*?)<\/style>/)?.[1]||'';
  assert.ok(header.includes('class="mvn-theme-main-nav"'),'shopping navigation sits inside the only header row');
  assert.doesNotMatch(shop.slice(shop.indexOf('</header>')+9,shop.indexOf('<main id="shop">')),/<nav\s/,'no second navigation bar below the header');
@@ -132,7 +132,7 @@ test('shop has one logo, one navigation header, and one visible shop heading',()
  const source=readFileSync('public/shop.html','utf8');
  const home=readFileSync('public/index.html','utf8');
  const beforeProducts=source.slice(source.indexOf('<body '),source.indexOf('<div class="productbar">'));
- assert.equal((beforeProducts.match(/<header class="storehead">/g)||[]).length,1,'exactly one header');
+ assert.equal((beforeProducts.match(/<header class="storehead" id="mvn-emblem-header">/g)||[]).length,1,'exactly one header');
  assert.equal((beforeProducts.match(/class="mvn-theme-main-nav"/g)||[]).length,1,'exactly one navigation');
  assert.equal((beforeProducts.match(/class="original-brand-logo"/g)||[]).length,1,'exactly one brand image');
  assert.doesNotMatch(beforeProducts,/mvn-shop-hero-logo|mvn-shop-page-heading|SHOP <em>SUPPLEMENTS/,'remove duplicate hero and title');
