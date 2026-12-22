@@ -13,6 +13,7 @@ const publicPages=[
   '/certificate.html',
   '/brands.html',
   '/offers.html',
+  '/blog.html',
   '/potency-whey.html',
   '/nitro-mass.html',
   '/pro-creatine.html',
