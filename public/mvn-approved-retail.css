@@ -1,4 +1,4 @@
-@import url("/mvn-emblem-live-20261223.css?v=1");
+@import url("/mvn-emblem-live-20261223.css?v=2");
 /* Shared retail UI; do not restyle admin or change checkout functionality. */
 :root{--mvn-ink:#222;--mvn-paper:#fff;--mvn-copper:#9a6945;--mvn-border:#e4e0da}
 body[data-mvn-page] {font-family:Arial,Helvetica,sans-serif;}
