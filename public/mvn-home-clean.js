@@ -72,15 +72,15 @@
   const hero=element('section','mvn-clean-hero');
   hero.setAttribute('aria-labelledby','mvn-clean-hero-title');
   const heroCopy=element('div');
-  const h1=element('h1','',active?'UP TO 52% OFF + FREE GIFTS ON HOLIDAY COMBOS':'Fuel your training.');h1.id='mvn-clean-hero-title';
-  const heroText=element('p','',active?'100% Authentic Supplements with Official Distributor Verification. Delivered Across Chennai, Tamil Nadu & Puducherry.':'Explore authentic supplements, current prices and pack details.');
+  const h1=element('h1','','TRAIN WITH INTENT.');h1.id='mvn-clean-hero-title';
+  const heroText=element('p','','Explore imported supplements and performance nutrition.');
   const heroActions=element('div','mvn-hero-actions');
-  const heroShop=link(active?'Shop Christmas Combos':'Shop the collection',active?'#christmas-combos':'/shop',true);
-  heroActions.append(heroShop,waLink('Order on WhatsApp','Hi Max Volume Nutrition, I would like to enquire about '+(active?'your Christmas & New Year offers.':'your supplements.')));
-  const tag=element('p','mvn-hero-sale-tag',active?'🎄 CHRISTMAS STACK SALE • ENDS DEC 31':'MAX VOLUME NUTRITION');
+  const heroShop=link('SHOP THE RANGE','/shop',true);
+  heroActions.append(heroShop);
+  const tag=element('p','mvn-hero-sale-tag','GLOBE-TECH · CANADA');
   heroCopy.append(tag,h1,heroText,heroActions);
   const heroFigure=element('figure','mvn-hero-pack');
-  heroFigure.append(photo('/assets/mvn-owner-potency-whey-coffee-5lb.webp','Unicorn Pro Series Potency Whey 5 lb Coffee',true));
+  heroFigure.append(photo('/assets/globtech-f1-2-official.webp','Globe-Tech Force 1 Pineapple Voltage original tub',true));
   hero.append(heroCopy,heroFigure);root.append(hero);
   if(active)hero.classList.add('mvn-clean-seasonal');
 
