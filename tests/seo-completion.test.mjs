@@ -49,7 +49,9 @@ test('offers contain no unverified promotion and sitemap freshness is truthful',
  assert.ok(offers.includes('wholesale enquiries'));
  const sitemap=read('sitemap.xml');
  for(const path of ['shop.html','dealer.html','nitro-mass.html','pro-creatine.html','sturdy-pre-workout.html','musclevite-multivitamin.html','offers.html']){
-  const updated=['shop.html','dealer.html','nitro-mass.html','pro-creatine.html','musclevite-multivitamin.html'].includes(path)?'2026-11-18':['sturdy-pre-workout.html'].includes(path)?'2026-11-17':'2026-11-15';
+  const updated=path==='shop.html'?'2026-12-23':['dealer.html','nitro-mass.html','pro-creatine.html','musclevite-multivitamin.html'].includes(path)?'2026-11-18':['sturdy-pre-workout.html'].includes(path)?'2026-11-17':'2026-11-15';
   assert.ok(sitemap.includes('<loc>https://maxvolumenutriton.shop/'+path+'</loc><lastmod>'+updated+'</lastmod>'),path);
  }
 });
+
+test('storefront publishes its real category and collection links, with crawlable education',()=>{const schemas=[...shop.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));const collection=schemas.find(s=>s['@type']==='CollectionPage');assert.equal(collection.mainEntity.itemListElement.length,5);for(const item of collection.mainEntity.itemListElement)assert.ok(shop.includes(item.url.split('/').at(-1)));assert.match(read('blog.html'),/<h1 id="mvnLearnTitle">/);assert.match(read('sitemap.xml'),/https:\/\/maxvolumenutriton\.shop\/blog\.html/);});
