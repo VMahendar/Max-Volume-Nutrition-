@@ -37,6 +37,7 @@ import {signatureMatches,quote,customerValid} from './lib.mjs';
 import {openCommerce,Problem,fail,hash,clean,integer,email,passwordHash,passwordMatches,taxQuote,stateCode} from './commerce.mjs';
 import {razor,shippingReady,shiprocketClient,shipmentPayload} from './integrations.mjs';
 import {probeShiprocketConnection} from './shiprocket-probe.mjs';
+import {createPaymentPilot} from './payment-pilot.mjs';
 import {courierChoices} from './courier-preference.mjs';
 const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
 if(production&&(!origin.startsWith('https://')||process.env.PAYMENTS_ENABLED==='true'&&process.env.PAYMENT_MODE==='live'&&process.env.LIVE_PAYMENTS_APPROVED!=='true'))throw Error('Production requires HTTPS and explicit approval for live payments.');
@@ -76,6 +77,7 @@ function canonicalStoreOrigin(){
 const storePublicUrl=canonicalStoreOrigin();
 const enabled=()=>{const s=C.setting('store');const key=process.env.RAZORPAY_KEY_ID||'';return process.env.STAGING_MODE!=='true'&&process.env.PAYMENTS_ENABLED==='true'&&process.env.POLICIES_APPROVED==='true'&&process.env.RAZORPAY_TESTED==='true'&&(process.env.PAYMENT_MODE==='live'?process.env.LIVE_PAYMENTS_APPROVED==='true'&&key.startsWith('rzp_live_'):key.startsWith('rzp_test_'))&&!!s.address&&!!s.supportEmail&&!!process.env.RAZORPAY_KEY_SECRET&&!!process.env.RAZORPAY_WEBHOOK_SECRET&&Number.isSafeInteger(s.shippingPaise);};
 const ship=shiprocketClient();
+const paymentPilot=createPaymentPilot({db,razor,fail,signatureMatches,origin});
 const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
 const limits=new Map();function rate(key,max){const now=Date.now();if(limits.size>10000)for(const [k,v] of limits)if(v.until<now)limits.delete(k);let v=limits.get(key);if(!v||v.until<now){v={count:0,until:now+60000};limits.set(key,v);}return ++v.count<=max;}
 async function body(req,max=65536){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>max)fail(413,'Request too large.');chunks.push(chunk);}return Buffer.concat(chunks).toString('utf8');}
@@ -369,7 +371,7 @@ if(row.status!=='preparing'||row.provider_id)return json(res,200,checkoutRespons
 if(db.prepare("UPDATE orders SET status='provider_review' WHERE id=? AND status='preparing'").run(row.id).changes!==1)fail(409,'Payment creation is in progress. Retry this checkout shortly.');const p=JSON.parse(row.payload);
 try{const remote=await razor('orders',{amount:p.totalPaise,currency:'INR',receipt:row.id,notes:{reference:row.id}});if(remote.amount!==p.totalPaise||remote.currency!=='INR'||!/^order_[A-Za-z0-9]+$/.test(remote.id||''))fail(502,'Payment order mismatch. Reconciliation required.');db.prepare("UPDATE orders SET provider_id=?,status='pending' WHERE id=?").run(remote.id,row.id);}catch(e){if(e.definitive)db.prepare("UPDATE orders SET status='failed' WHERE id=?").run(row.id);throw e;}return json(res,200,checkoutResponse(db.prepare('SELECT * FROM orders WHERE id=?').get(row.id)));}
 if(path==='/api/verify'&&req.method==='POST'){const b=JSON.parse(await body(req)),row=db.prepare('SELECT * FROM orders WHERE id=? AND token=?').get(String(b.id),String(b.token));if(!row)fail(404,'Order not found.');if(b.razorpay_order_id!==row.provider_id||!signatureMatches(row.provider_id+'|'+b.razorpay_payment_id,b.razorpay_signature,process.env.RAZORPAY_KEY_SECRET))fail(400,'Payment verification failed. Contact support.');if(!/^pay_[A-Za-z0-9]+$/.test(b.razorpay_payment_id))fail(400,'Invalid payment reference.');return json(res,200,fulfil(row,await razor('payments/'+b.razorpay_payment_id)));}
-if(path==='/api/webhook'&&req.method==='POST'){const raw=await body(req);if(!signatureMatches(raw,req.headers['x-razorpay-signature'],process.env.RAZORPAY_WEBHOOK_SECRET))fail(400,'Invalid signature.');const b=JSON.parse(raw),p=b.payload?.payment?.entity;if(['payment.captured','order.paid'].includes(b.event)&&p){const row=db.prepare('SELECT * FROM orders WHERE provider_id=?').get(p.order_id);if(!row)fail(503,'Payment order is awaiting reconciliation.');fulfil(row,p);}return json(res,200,{received:true});}
+if(path==='/api/webhook'&&req.method==='POST'){const raw=await body(req);if(!signatureMatches(raw,req.headers['x-razorpay-signature'],process.env.RAZORPAY_WEBHOOK_SECRET))fail(400,'Invalid signature.');const b=JSON.parse(raw),p=b.payload?.payment?.entity;if(['payment.captured','order.paid'].includes(b.event)&&p){if(paymentPilot.webhook(p))return json(res,200,{received:true});const row=db.prepare('SELECT * FROM orders WHERE provider_id=?').get(p.order_id);if(!row)fail(503,'Payment order is awaiting reconciliation.');fulfil(row,p);}return json(res,200,{received:true});}
 if(path==='/api/order-status'&&req.method==='POST'){const b=JSON.parse(await body(req)),row=db.prepare('SELECT * FROM orders WHERE id=?').get(String(b.id));if(!accessible(row,user,b.token))fail(404,'Order not found.');return json(res,200,C.publicOrder(row));}
 if(path==='/api/order-message-availability'&&req.method==='GET')return json(res,200,{whatsapp:orderMessageReady()});
 if(path==='/api/track-order'&&req.method==='POST'){
@@ -400,6 +402,9 @@ if(path==='/api/enquiries'&&req.method==='POST'){
  return json(res,201,lead);
 }
 if(path.startsWith('/api/admin/')){admin(user);
+if(path==='/api/admin/payment-pilot'&&req.method==='GET')return json(res,200,paymentPilot.view(user));
+if(path==='/api/admin/payment-pilot/create'&&req.method==='POST'){if(!rate('payment-pilot:'+user.id,3))fail(429,'Please wait before retrying.');return json(res,200,await paymentPilot.create(user,JSON.parse(await body(req))));}
+if(path==='/api/admin/payment-pilot/verify'&&req.method==='POST'){if(!rate('payment-pilot-verify:'+user.id,6))fail(429,'Please wait before retrying.');return json(res,200,await paymentPilot.verify(user,JSON.parse(await body(req))));}
 if(path==='/api/admin/trade-pricing'&&req.method==='GET')return json(res,200,tradePricingConfig(C));
 if(path==='/api/admin/trade-pricing'&&req.method==='POST')return json(res,200,saveTradePricingConfig(C,user.id,JSON.parse(await body(req,10000))));
 if(path==='/api/admin/reward-draft'&&req.method==='GET')return json(res,200,{enabled:false,draft:C.setting('reward-draft-v1')||{loyalty:'',referral:''}});
