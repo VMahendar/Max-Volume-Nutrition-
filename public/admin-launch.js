@@ -10,7 +10,7 @@ async function loadLaunch(){
  try{
   const result=await api('/api/admin/launch-readiness');
   const pass=result.checks.filter(check=>check.ready).length;
-  summary.textContent='Mode: '+result.mode.toUpperCase()+' · '+pass+'/'+result.total+' readiness checks passed. Payment: '+(result.paymentsCurrentlyEnabled?'configured':'disabled')+' · Shipping: '+(result.shippingCurrentlyEnabled?'configured':'disabled')+'. '+(result.ready?'All software checks passed; verify actual live transactions before activation.':'Production checkout must remain gated until all blockers are resolved.');
+  summary.textContent='Mode: '+result.mode.toUpperCase()+' · '+pass+'/'+result.total+' readiness checks passed. Payment: '+(result.paymentsCurrentlyEnabled?'configured':'disabled')+' · Shipping: '+(result.shippingCurrentlyEnabled?'configured':'disabled')+'. '+(result.ready?'All checklist checks passed; confirm merchant transaction and courier acceptance separately.':'Remaining checklist items need verification; provider activation is shown above independently.');
   container.replaceChildren();
   for(const item of result.checks){
    const row=document.createElement('article');row.className='launch-check-row';
