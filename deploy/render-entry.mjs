@@ -39,7 +39,7 @@ if(launchRequested){
   process.env.PUBLIC_ORIGIN=official;
   process.env.STORE_PUBLIC_URL=official;
   const activation=configureProductionCommerce();
-  console.log(activation.active?'Starting original MVN service: owner commerce activation requested. Provider readiness enforced by integration checks. Remaining launch checklist: '+activation.blocked.join(', ')+'':
+  console.log(activation.active?'Starting original MVN service: owner commerce activation requested. Provider readiness enforced by integration checks. Remaining launch checklist: '+activation.blocked.join(', '):
     'Starting original MVN service: public WhatsApp-enquiry storefront. Commerce blocked: '+activation.blocked.join(', '));
   await import('../server.mjs');
 }else{
