@@ -36,6 +36,7 @@ import {randomUUID,randomBytes,timingSafeEqual} from 'node:crypto';
 import {signatureMatches,quote,customerValid} from './lib.mjs';
 import {openCommerce,Problem,fail,hash,clean,integer,email,passwordHash,passwordMatches,taxQuote,stateCode} from './commerce.mjs';
 import {razor,shippingReady,shiprocketClient,shipmentPayload} from './integrations.mjs';
+import {probeShiprocketConnection} from './shiprocket-probe.mjs';
 import {courierChoices} from './courier-preference.mjs';
 const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
 if(production&&(!origin.startsWith('https://')||process.env.PAYMENTS_ENABLED==='true'&&process.env.PAYMENT_MODE==='live'&&process.env.LIVE_PAYMENTS_APPROVED!=='true'))throw Error('Production requires HTTPS and explicit approval for live payments.');
@@ -830,4 +831,5 @@ const stopDriveBackup=startDriveBackupScheduler(resolve(process.env.DATA_DIR||'r
 const stopOrderAlerts=startOrderAlertScheduler(C);
 const stopOrderMessages=startOrderMessageScheduler(C);
 server.requestTimeout=30000;server.headersTimeout=15000;const portArg=process.argv.indexOf('--port');server.listen(Number(portArg>=0?process.argv[portArg+1]:process.env.PORT)||3000,process.env.HOST||'0.0.0.0',()=>console.log('Store running at '+origin));
+if(process.env.SHIPROCKET_PROBE_ENABLED==='true'&&process.env.STAGING_MODE!=='true')void probeShiprocketConnection().then(result=>console.log('Shiprocket read-only probe: '+JSON.stringify(result))).catch(()=>console.log('Shiprocket read-only probe: unexpected failure'));
 for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{stopMarketing();stopReviewRequestsScheduler();stopDriveBackup?.();stopOrderAlerts();stopOrderMessages();server.close(()=>{db.close();process.exit(0);});});
