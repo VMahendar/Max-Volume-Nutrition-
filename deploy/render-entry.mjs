@@ -2,11 +2,13 @@
 //
 // The existing Render service still has 'npm run start:staging' as its start
 // command. Only the owner's original service may opt into enquiry-only
-// production with MVN_PRODUCTION_LAUNCH=true. PR previews remain isolated
+// production with MVN_PRODUCTION_LAUNCH=true. Live commerce additionally requires
+// explicit activation and all readiness checks. PR previews remain isolated
 // staging instances. Do not migrate or delete the marked staging database.
 import {existsSync,readFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {configureProductionCommerce} from './commerce-activation.mjs';
 
 const official='https://maxvolumenutriton.shop';
 const originalRenderServiceId='srv-dbk8a33bc2fs73enbmf0';
@@ -36,11 +38,9 @@ if(launchRequested){
   process.env.STAGING_MODE='false';
   process.env.PUBLIC_ORIGIN=official;
   process.env.STORE_PUBLIC_URL=official;
-  process.env.PAYMENTS_ENABLED='false';
-  process.env.SHIPROCKET_ENABLED='false';
-  process.env.PAYMENT_MODE='test';
-  process.env.LIVE_PAYMENTS_APPROVED='false';
-  console.log('Starting original MVN service: public WhatsApp-enquiry storefront. Payments and shipping integrations disabled.');
+  const activation=configureProductionCommerce();
+  console.log(activation.active?'Starting original MVN service: verified live commerce enabled.':
+    'Starting original MVN service: public WhatsApp-enquiry storefront. Commerce blocked: '+activation.blocked.join(', '));
   await import('../server.mjs');
 }else{
   // Exact previous staging semantics: initialize isolated test data before
