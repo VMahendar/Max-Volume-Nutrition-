@@ -4,7 +4,7 @@ import {evaluateLaunch} from '../deploy/launch-readiness.mjs';
 
 function fixture(){
  const prices={'whey-chocolate':550000,'whey-coffee':550000,'mass-5kg':349900,'mass-3kg':259900,'creatine-blueberry-100g':89900,'creatine-cranberry-100g':89900,'pre-watermelon':180000,'musclevite-pack':69900};
- return Object.entries(prices).map(([id,pricePaise])=>({name:id,image:'assets/current-'+id+'.png',variants:[{id,label:id,pricePaise,stock:5,images:[{src:'assets/front.png',label:'Front'},{src:'assets/back.png',label:'Back'},{src:'assets/ingredients.png',label:'Ingredients'}]}]}));
+ return Object.entries(prices).map(([id,pricePaise])=>({name:id,hsn:'2106',gstRateBps:500,image:'assets/current-'+id+'.png',variants:[{id,label:id,pricePaise,stock:5,images:[{src:'assets/front.png',label:'Front'},{src:'assets/back.png',label:'Back'},{src:'assets/ingredients.png',label:'Ingredients'}]}]}));
 }
 const readyEnv={
  NODE_ENV:'production',STAGING_MODE:'false',PUBLIC_ORIGIN:'https://maxvolumenutrition.in',CUSTOM_DOMAIN:'maxvolumenutrition.in',
@@ -46,4 +46,14 @@ test('default Render staging + unknown domain and storage is never production-re
  assert.equal(report.checks.find(x=>x.id==='payments').ready,false);
  assert.equal(report.checks.find(x=>x.id==='shipping').ready,false);
  assert.equal(report.checks.find(x=>x.id==='custom_domain').ready,false);
+});
+
+test('seller GST identity alone never passes tax readiness when product classifications are missing or malformed',()=>{
+ for(const fields of [{hsn:null},{hsn:'2106099'},{hsn:'21060'},{gstRateBps:null},{gstRateBps:5000}]){
+  const p=fixture();Object.assign(p[0],fields);
+  const report=evaluateLaunch({env:readyEnv,products:p,store,tax,databaseExists:true});
+  assert.equal(report.checks.find(x=>x.id==='tax_invoice').ready,false);
+  assert.ok(report.checks.find(x=>x.id==='tax_invoice').detail.includes(p[0].name));
+  assert.equal(report.ready,false);
+ }
 });

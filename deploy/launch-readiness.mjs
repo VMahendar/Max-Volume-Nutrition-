@@ -21,7 +21,10 @@ export function evaluateLaunch({env={},products=[],store={},tax={},databaseExist
  add('payments',yes(env.PAYMENTS_ENABLED)&&env.PAYMENT_MODE==='live'&&yes(env.RAZORPAY_TESTED)&&yes(env.LIVE_PAYMENTS_APPROVED)&&yes(env.POLICIES_APPROVED)&&gateway,'Razorpay live merchant credentials, captured-payment/webhook testing and explicit activation approval');
  add('shipping',yes(env.SHIPROCKET_ENABLED)&&yes(env.SHIPROCKET_TESTED)&&verified(env.SHIPROCKET_EMAIL)&&verified(env.SHIPROCKET_PASSWORD)&&verified(env.SHIPROCKET_PICKUP),'Shiprocket merchant credentials, pickup location and verified courier tests');
  add('business_settings',verified(store.address)&&verified(store.supportEmail)&&Number.isSafeInteger(store.shippingPaise)&&Array.isArray(store.serviceStates)&&store.serviceStates.length>0,'Verified seller contact address, shipping fee and service regions set in admin');
- add('tax_invoice',tax.enabled===true&&tax.approved===true&&/^\d{2}[A-Z0-9]{13}$/.test(tax.sellerGstin||'')&&verified(tax.legalName)&&verified(tax.address),'Owner-approved legal entity, GSTIN, seller address and GST invoice configuration');
+ const sellable=products.filter(p=>(p.variants||[]).some(v=>Number.isSafeInteger(v.pricePaise)&&v.pricePaise>0&&(!v.id?.startsWith('xmas26-')||Date.now()<Date.parse('2027-01-01T00:00:00+05:30'))));
+ const missingTax=sellable.filter(p=>!/^(?:\d{4}|\d{6}|\d{8})$/.test(p.hsn||'')||!Number.isSafeInteger(p.gstRateBps)||p.gstRateBps<0||p.gstRateBps>2800).map(p=>p.name);
+ const sellerReady=tax.enabled===true&&tax.approved===true&&/^\d{2}[A-Z0-9]{13}$/.test(tax.sellerGstin||'')&&verified(tax.legalName)&&verified(tax.address);
+ add('tax_invoice',sellerReady&&sellable.length>0&&missingTax.length===0,missingTax.length?'Missing or invalid product HSN / GST rates: '+missingTax.join('; '):'Owner-approved seller identity and structurally valid HSN/GST fields for priced products (classification requires accountant verification)');
  const all=products.flatMap(p=>(p.variants||[]).map(v=>({p,v})));
  const missingImages=all.filter(({p,v})=>{
   const image=Object.hasOwn(v,'image')?v.image:p.image;
