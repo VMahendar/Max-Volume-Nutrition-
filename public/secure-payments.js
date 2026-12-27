@@ -43,7 +43,7 @@
  }
  form.addEventListener('submit',async event=>{
   if(!online())return;event.preventDefault();event.stopImmediatePropagation();if(busy||!ready||!form.reportValidity())return;
-  if(document.getElementById('offerCode').value.trim()){note.textContent='Offer-code orders currently use WhatsApp confirmation. Choose a WhatsApp payment preference to keep your offer.';return;}
+  if(document.getElementById('offerCode').value.trim()){note.textContent='Offer codes cannot yet be applied to online payments. Remove the code to continue, or contact MVN support for help with your offer.';return;}
   busy=true;send.disabled=true;review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
   try{
    const response=await fetch('/api/retail/catalog',{cache:'no-store'});if(!response.ok)throw Error('Current payment readiness could not be checked.');const current=await response.json();if(current.paymentReady!==true)throw Error('Online payments are unavailable. No payment has been taken.');
@@ -61,6 +61,6 @@
   }catch(error){note.textContent=error.message;}
   finally{busy=false;send.disabled=!Object.keys(cart).length;}
  },true);
- fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();if(data.paymentReady===true){ready=true;preference.append(option);}}).catch(()=>{});
+ fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();if(data.paymentReady===true){ready=true;preference.replaceChildren(option);preference.value=option.value;mode();}}).catch(()=>{});
  fetch('/api/session',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.user){email.value=data.user.email;email.readOnly=true;}}).catch(()=>{});
 })();
