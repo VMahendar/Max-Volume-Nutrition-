@@ -3,7 +3,7 @@
 // The existing Render service still has 'npm run start:staging' as its start
 // command. Only the owner's original service may opt into enquiry-only
 // production with MVN_PRODUCTION_LAUNCH=true. Live commerce additionally requires
-// explicit activation and all readiness checks. PR previews remain isolated
+// explicit owner activation; provider checks are enforced separately. PR previews remain isolated
 // staging instances. Do not migrate or delete the marked staging database.
 import {existsSync,readFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
@@ -39,7 +39,7 @@ if(launchRequested){
   process.env.PUBLIC_ORIGIN=official;
   process.env.STORE_PUBLIC_URL=official;
   const activation=configureProductionCommerce();
-  console.log(activation.active?'Starting original MVN service: verified live commerce enabled.':
+  console.log(activation.active?'Starting original MVN service: owner commerce activation requested. Provider readiness enforced by integration checks. Remaining launch checklist: '+activation.blocked.join(', ')+'':
     'Starting original MVN service: public WhatsApp-enquiry storefront. Commerce blocked: '+activation.blocked.join(', '));
   await import('../server.mjs');
 }else{
