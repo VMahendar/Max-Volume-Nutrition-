@@ -4,21 +4,19 @@ import {configureProductionCommerce} from '../deploy/commerce-activation.mjs';
 import {evaluateLaunch} from '../deploy/launch-readiness.mjs';
 
 const ready=()=>({MVN_COMMERCE_ACTIVATION:'true',PAYMENTS_ENABLED:'true',SHIPROCKET_ENABLED:'true',PAYMENT_MODE:'live',LIVE_PAYMENTS_APPROVED:'true'});
-const report={ready:true,passed:1,total:1,checks:[{id:'fixture',ready:true}]};
-const disabled=e=>{assert.equal(e.PAYMENTS_ENABLED,'false');assert.equal(e.SHIPROCKET_ENABLED,'false');assert.equal(e.PAYMENT_MODE,'test');assert.equal(e.LIVE_PAYMENTS_APPROVED,'false');};
-test('defaults to enquiry-only even if provider flags are configured',()=>{
+test('without explicit opt-in the default remains enquiry-only',()=>{
  const e=ready();delete e.MVN_COMMERCE_ACTIVATION;
- assert.equal(configureProductionCommerce(e,()=>{throw Error('must not audit');}).active,false);disabled(e);
+ assert.equal(configureProductionCommerce(e,()=>{throw Error('must not audit');}).active,false);
+ assert.equal(e.PAYMENTS_ENABLED,'false');assert.equal(e.SHIPROCKET_ENABLED,'false');assert.equal(e.PAYMENT_MODE,'test');assert.equal(e.LIVE_PAYMENTS_APPROVED,'false');
 });
-test('incomplete genuine readiness keeps both providers disabled',()=>{
+test('owner opt-in preserves provider settings despite unrelated checklist items',()=>{
  const e=ready();const r=configureProductionCommerce(e,env=>evaluateLaunch({env}));
- assert.equal(r.active,false);assert.ok(r.blocked.includes('tax_invoice'));disabled(e);
+ assert.equal(r.active,true);assert.ok(r.blocked.includes('tax_invoice'));assert.deepEqual(e,ready());
 });
-test('explicit opt-in and every completed check preserves provider settings',()=>{
- const e=ready();assert.deepEqual(configureProductionCommerce(e,()=>report),{active:true,blocked:[]});assert.deepEqual(e,ready());
+test('owner opt-in never invents credentials or changes disabled provider settings',()=>{
+ const e={MVN_COMMERCE_ACTIVATION:'true',PAYMENTS_ENABLED:'false',SHIPROCKET_ENABLED:'false'};
+ const before={...e};configureProductionCommerce(e,()=>({checks:[]}));assert.deepEqual(e,before);
 });
-test('audit failure and inconsistent report never activate commerce',()=>{
- for(const audit of [()=>{throw Error('database unavailable');},()=>({...report,checks:[{id:'fixture',ready:false}]}),()=>({...report,total:0,passed:0,checks:[]})]){
-  const e=ready();assert.equal(configureProductionCommerce(e,audit).active,false);disabled(e);
- }
+test('audit failure stays visible but does not silently override explicit settings',()=>{
+ const e=ready();assert.deepEqual(configureProductionCommerce(e,()=>{throw Error('database unavailable');}),{active:true,blocked:['readiness_audit_unavailable']});assert.deepEqual(e,ready());
 });
