@@ -37,6 +37,7 @@ import {signatureMatches,quote,customerValid} from './lib.mjs';
 import {openCommerce,Problem,fail,hash,clean,integer,email,passwordHash,passwordMatches,taxQuote,stateCode} from './commerce.mjs';
 import {razor,shippingReady,shiprocketClient,shipmentPayload} from './integrations.mjs';
 import {probeShiprocketConnection} from './shiprocket-probe.mjs';
+import {createAccountRecovery} from './account-recovery.mjs';
 import {createPaymentPilot} from './payment-pilot.mjs';
 import {courierChoices} from './courier-preference.mjs';
 const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
@@ -77,6 +78,7 @@ function canonicalStoreOrigin(){
 const storePublicUrl=canonicalStoreOrigin();
 const enabled=()=>{const s=C.setting('store');const key=process.env.RAZORPAY_KEY_ID||'';return process.env.STAGING_MODE!=='true'&&process.env.PAYMENTS_ENABLED==='true'&&process.env.POLICIES_APPROVED==='true'&&process.env.RAZORPAY_TESTED==='true'&&(process.env.PAYMENT_MODE==='live'?process.env.LIVE_PAYMENTS_APPROVED==='true'&&key.startsWith('rzp_live_'):key.startsWith('rzp_test_'))&&!!s.address&&!!s.supportEmail&&!!process.env.RAZORPAY_KEY_SECRET&&!!process.env.RAZORPAY_WEBHOOK_SECRET&&Number.isSafeInteger(s.shippingPaise);};
 const ship=shiprocketClient();
+const accountRecovery=createAccountRecovery({db,tx:C.tx,audit:C.audit,fail,origin:storePublicUrl});
 const paymentPilot=createPaymentPilot({db,razor,fail,signatureMatches,origin});
 const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
 const limits=new Map();function rate(key,max){const now=Date.now();if(limits.size>10000)for(const [k,v] of limits)if(v.until<now)limits.delete(k);let v=limits.get(key);if(!v||v.until<now){v={count:0,until:now+60000};limits.set(key,v);}return ++v.count<=max;}
@@ -245,6 +247,22 @@ if(path==='/api/homepage-carousel'&&req.method==='GET')return json(res,200,{caro
 if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',paymentReady:!!enabled()});
 if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);return json(res,200,{products:approvedTradeCatalogue(C,user),tier:C.pricingTier(user)});}
 if(path==='/api/dealer/quote'&&req.method==='POST'){requireUser(user);if(!rate('dealer-quote:'+user.id,60))fail(429,'Please wait before requesting another quote.');const b=JSON.parse(await body(req,10000));return json(res,200,quoteTrade(C,user,b.items));}
+if(path==='/api/account-recovery/status'&&req.method==='GET')return json(res,200,accountRecovery.status(user));
+if(path.startsWith('/api/account-recovery/')&&req.method==='POST'){
+ if(!rate('account-recovery:'+ip,8))fail(429,'Too many requests. Please try again later.');
+ const b=JSON.parse(await body(req,4000));
+ if(path==='/api/account-recovery/request-verification')return json(res,200,accountRecovery.requestVerification(user));
+ if(path==='/api/account-recovery/request-reset'){
+  const mail=email(b.email);if(!rate('recovery-email:'+hash(mail),3))fail(429,'Too many requests. Please try again later.');
+  return json(res,200,accountRecovery.requestReset(mail));
+ }
+ if(path==='/api/account-recovery/verify')return json(res,200,accountRecovery.verify(user,b.token));
+ if(path==='/api/account-recovery/reset'){
+  const result=await accountRecovery.reset(b.token,b.password,passwordHash);
+  cookie(res,'');return json(res,200,result);
+ }
+ fail(404,'Unknown account recovery operation.');
+}
 if(path==='/api/session'&&req.method==='GET')return json(res,200,{user:C.safeUser(user)});
 if(path==='/api/wishlist'){
  requireUser(user);
