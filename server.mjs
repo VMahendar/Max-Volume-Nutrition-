@@ -39,7 +39,7 @@ import {courierChoices} from './courier-preference.mjs';
 const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
 if(production&&(!origin.startsWith('https://')||process.env.PAYMENTS_ENABLED==='true'&&process.env.PAYMENT_MODE==='live'&&process.env.LIVE_PAYMENTS_APPROVED!=='true'))throw Error('Production requires HTTPS and explicit approval for live payments.');
 const root=realpathSync(resolve('public')),C=openCommerce(resolve(process.env.DATA_DIR||'runtime')),db=C.db;
-applySellerRegistrationDraft(C);
+if(applySellerRegistrationDraft(C)||C.setting('sellerRegistrationDraftImported'))console.log('Seller GST registration draft recorded; tax activation remains separately controlled by owner settings.');
 // Cache a bounded set of precompressed public assets to avoid repeat CPU cost.
 const staticCompressionCache=new Map();
 // First-run retail campaign configuration; later admin edits and deactivations win.

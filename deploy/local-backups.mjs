@@ -58,11 +58,17 @@ export async function createVerifiedLocalBackup({dataDir,minimumAgeMs=0,keep=3,n
   }
 }
 
+export function validPersistentBackupDirectory(dir){
+  if(typeof dir!=='string'||!isAbsolute(dir))return false;
+  const absolute=resolve(dir);
+  return absolute==='/var/data'||absolute.startsWith('/var/data/');
+}
+
 export function startLocalBackupScheduler(env=process.env){
   if(env.BACKUP_LOCAL_ENABLED!=='true')return;
   const dir=env.DATA_DIR;
   // This deployment's persistent Render disk is mounted at /var/data.
-  if(typeof dir!=='string'||!resolve(dir).startsWith('/var/data/')){
+  if(!validPersistentBackupDirectory(dir)){
     console.error('Local backups disabled: DATA_DIR must be inside the Render persistent disk.');
     return;
   }
