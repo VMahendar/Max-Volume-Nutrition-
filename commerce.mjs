@@ -1,3 +1,4 @@
+import {restoreMissingSeasonalGifts} from './pack-gifts.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -417,6 +418,17 @@ if(!setting('mvn-approved-retail-gifts-20261221'))tx(()=>{
  }
  audit('system','catalogue.retail-gifts.correct','retail',{creatinePricePaise:44900,inventory:'unchanged'});
  set('mvn-approved-retail-gifts-20261221',true);
+});
+// Recover only free gift metadata accidentally lost by older product edits.
+if(!setting('restore-missing-seasonal-gifts-20261227'))tx(()=>{
+ let count=0;
+ for(const approved of JSON.parse(readFileSync(new URL('./deploy/seasonal-products-20261214.json',import.meta.url),'utf8'))){
+  const row=db.prepare('SELECT data FROM products WHERE id=?').get(approved.id);if(!row)continue;
+  const p=JSON.parse(row.data);if(!restoreMissingSeasonalGifts(p,approved))continue;
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),p.id);count++;
+ }
+ audit('system','catalogue.gifts.restore','retail',{products:count});
+ set('restore-missing-seasonal-gifts-20261227',true);
 });
 // Update saved carousel art without wiping owner layout/other settings.
 if(!setting('creatine-100g-carousel-20261221'))tx(()=>{
