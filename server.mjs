@@ -418,7 +418,7 @@ if(path==='/api/admin/reward-draft'&&req.method==='POST'){
 if(path==='/api/admin/commerce-summary'&&req.method==='GET'){
  const counts=db.prepare("SELECT kind,order_status AS status,COUNT(*) AS count FROM lead_inbox GROUP BY kind,order_status").all();
  const totals=db.prepare("SELECT kind,COUNT(*) AS count, COALESCE(SUM(json_extract(detail,'$.totalBeforeOffersPaise')),0) AS requestedPaise FROM lead_inbox WHERE julianday(created)>=julianday('now','-30 days') GROUP BY kind").all();
- return json(res,200,{counts,totals,rewards:{enabled:false},paymentsEnabled:false,automatedShippingEnabled:false});
+ return json(res,200,{counts,totals,rewards:{enabled:false},paymentsEnabled:!!enabled(),automatedShippingEnabled:!!shippingReady()});
 }
 if(path==='/api/admin/customers'&&req.method==='GET')return json(res,200,listCustomers(C,u.searchParams));
 if(path==='/api/admin/customer'&&req.method==='GET')return json(res,200,customerDetails(C,String(u.searchParams.get('id')||'')));
