@@ -21,6 +21,7 @@ import {initializeOwnerWork,saveOwnerWork,workContext} from './owner-work.mjs';
 import {initializeLeadInbox,saveLead,listLeads,updateLead,saveTradeOrder,listTradeOrders,trackLeadOrder} from './lead-inbox.mjs';
 import {deliverPrivyrLead} from './privyr-webhook.mjs';
 import {evaluateLaunch} from './deploy/launch-readiness.mjs';
+import {applySellerRegistrationDraft} from './seller-registration.mjs';
 import {getShoppingProfile,saveShoppingProfile,clearShoppingProfile,shoppingFollowUp} from './shopping-journey.mjs';
 import {initializeMarketing,marketingReadiness,enqueueMarketing,startMarketingScheduler,verifyUnsubscribe} from './marketing-automation.mjs';
 import {stagingGate} from './staging.mjs';
@@ -38,6 +39,7 @@ import {courierChoices} from './courier-preference.mjs';
 const origin=process.env.PUBLIC_ORIGIN||'http://localhost:3000',production=process.env.NODE_ENV==='production';
 if(production&&(!origin.startsWith('https://')||process.env.PAYMENTS_ENABLED==='true'&&process.env.PAYMENT_MODE==='live'&&process.env.LIVE_PAYMENTS_APPROVED!=='true'))throw Error('Production requires HTTPS and explicit approval for live payments.');
 const root=realpathSync(resolve('public')),C=openCommerce(resolve(process.env.DATA_DIR||'runtime')),db=C.db;
+applySellerRegistrationDraft(C);
 // Cache a bounded set of precompressed public assets to avoid repeat CPU cost.
 const staticCompressionCache=new Map();
 // First-run retail campaign configuration; later admin edits and deactivations win.
