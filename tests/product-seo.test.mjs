@@ -78,7 +78,7 @@ test('only approved genuine reviews are shown and reflected in JSON-LD',()=>{
 test('if no real price and no approved review, do not emit invalid Product schema',()=>{
  const result=buildProductFragments('/potency-whey.html',[{...catalogue[0],variants:[]}],[]);
  assert.equal(result.schema,'');
- assert.ok(result.content.includes('confirm the price'));
+ assert.ok(result.content.includes('No current retail price is available'));
  assert.equal(buildProductFragments('/unknown.html',catalogue,[]),null);
 });
 
@@ -96,13 +96,14 @@ test('public product pages host a single server rendered snippet and review inte
  }
 });
 
-test('Nitro pack URL preselection picks matching photo, price and enquiry without changing canonical',()=>{
+test('Nitro pack URL preselection picks matching photo, price and pack selection without changing canonical',()=>{
  const pack3=buildProductFragments('/nitro-mass.html',catalogue,[],{selectedPack:'3kg'});
  const pack5=buildProductFragments('/nitro-mass.html',catalogue,[],{selectedPack:'5kg'});
  assert.ok(pack3.gallery.includes('nitro-pack-card is-selected&quot;')===false);
  assert.match(pack3.gallery,/nitro-pack-card is-selected" id="nitro-3kg"/);
  assert.match(pack5.gallery,/nitro-pack-card is-selected" id="nitro-5kg"/);
- assert.ok(pack3.gallery.includes('Enquire about 3 kg'));
+ assert.ok(pack3.gallery.includes('Select 3 kg'));
+ assert.doesNotMatch(pack3.gallery,/wa\.me|Enquire about/);
  assert.equal(schema(pack3).url,'https://maxvolumenutriton.shop/nitro-mass.html');
  const page=readFileSync('public/nitro-mass.html','utf8');
  assert.ok(page.includes('<!-- MVN_NITRO_GALLERY -->'));
