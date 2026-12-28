@@ -5,6 +5,7 @@
 (() => {
   'use strict';
   if (!document.body.classList.contains('mvn-showcase-home')) return;
+  const displayPack = value => String(value??'').replace(/(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b/gi,(_,n)=>Number((Number(n)*0.45359237).toFixed(2))+' kg').replace(/(\d+(?:\.\d+)?\s*(?:kg|g))\s+(?:bucket|jar|tub)\b/gi,'$1');
   const byId = id => document.getElementById(id);
   const originalHero = byId('mvn-dual-holiday') || byId('mvnEditorial');
   const originalOffers = byId('mvn-christmas-offers');
@@ -136,14 +137,14 @@
     drawMain(imagePath(item.image),item.name+' · '+item.pack);
     const body=element('div','mvn-clean-card-body');
     const name=element('h3','mvn-clean-name',item.name);
-    const pack=element('p','mvn-clean-pack',item.pack);
+    const pack=element('p','mvn-clean-pack',displayPack(item.pack));
     body.append(element('span','mvn-clean-brand',item.brand),name,pack);
     const options=item.variants||[{sku:item.sku,base:item.base,pack:item.pack,image:item.image}];
     let current=options[0];
     let select=null;
     if(options.length>1){
       select=element('select','mvn-clean-variant');select.setAttribute('aria-label',item.name+' flavour / pack');
-      for(const option of options){const o=element('option','',option.pack);o.value=option.sku;select.append(o);}
+      for(const option of options){const o=element('option','',displayPack(option.pack));o.value=option.sku;select.append(o);}
       body.append(select);
     }
     const priceBox=element('div','mvn-clean-pricing');
@@ -156,7 +157,7 @@
     let ready=false;
     const setStatus=(message,error=false)=>{status.textContent=message;status.hidden=!message;status.dataset.error=String(error);};
     const update=()=>{
-      if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=current.pack;}
+      if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=displayPack(current.pack);}
       const hit=selectedRecord(item,current);
       drawMain(imagePath(current.image),item.name+' · '+current.pack,!!hit);
       body.querySelector('.mvn-festive-gift-checklist')?.remove();
@@ -240,7 +241,24 @@
     }
     root.append(banner);
   }
+  // Small trust strip and brand links; no changes to catalog or fulfilment.
+  const trust=element('nav','mvn-trust-strip');trust.setAttribute('aria-label','Store information');
+  for(const [label,href,d] of [
+    ['Authenticity','/certificate.html','M12 3 4 6v6c0 4 3.5 7 8 9 4.5-2 8-5 8-9V6L12 3Zm-4 9 3 3 5-6'],
+    ['Delivery info','/support.html','M3 5h12v12H3zM15 9h3l3 4v4h-6M6 17v3m12-3v3'],
+    ['Payment options','/support.html','M4 6h16v13H4zM4 10h16M7 15h4'],
+    ['Physical store','/support.html','M4 9h16L18 4H6L4 9Zm1 0v11h14V9M9 20v-7h6v7']
+  ]){
+    const a=element('a');a.href=href;
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);icon.append(p);a.append(icon,element('span','',label));trust.append(a);
+  }
+  root.append(trust);
   const best=section('mvnBestSellersClean','BEST SELLERS','','/shop.html');
+  const brands=section('mvnTopBrands','TOP BRANDS','','/brands.html');
+  for(const [label,href] of [['Unicorn Pro Series','/shop.html?brand=unicorn'],['Glob-Tech','/shop.html?brand=globtech']]){
+    const a=element('a','mvn-brand-entry',label);a.href=href;const arrow=element('span','','→');arrow.setAttribute('aria-hidden','true');a.append(arrow);brands.grid.append(a);
+  }
   const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-3kg':'assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
   const renderRegularBest=()=>{
     for(const id of ['potency-whey','nitro-mass','globtech-creatine','globtech-force-1']){
