@@ -88,21 +88,20 @@ export function buildProductFragments(path,catalogue,approvedReviews=[],{selecte
   '<div class="nitro-pack-grid">'+nitroPacks.map(v=>{
    const current=v.pack===selected;
    const query='?pack='+v.pack;
-   const enquiry='Hello Max Volume Nutrition, please confirm availability of '+v.name+'.';
    return '<article class="nitro-pack-card'+(current?' is-selected':'')+'" id="nitro-'+v.pack+'">'+
     '<a href="'+query+'" class="nitro-pack-choose"'+(current?' aria-current="page"':'')+' aria-label="View '+v.name+'">'+
     '<img src="'+v.image+'" width="760" height="950" alt="'+v.name+' official-style product-only pack cutout" decoding="async" loading="'+(current?'eager':'lazy')+'"'+(current?' fetchpriority="high"':'')+'>'+
     '<strong>'+v.size+' · Double Rich Chocolate</strong>'+
     '<span class="nitro-pack-price">'+rupees(v.variant.pricePaise)+'</span><small>'+v.servings+' shown on front label</small>'+
     '<span class="nitro-pack-select">'+(current?'Selected pack':'View this pack')+'</span></a>'+
-    '<a class="nitro-pack-enquire" href="https://wa.me/917708830513?text='+encodeURIComponent(enquiry)+'" target="_blank" rel="noopener noreferrer">Enquire about '+v.size+'</a></article>';
-  }).join('')+'</div><p class="mvn-review-note">Both packs are shown without store backgrounds. Confirm current stock, nutritional panel and delivery before ordering.</p></section>':'';
+    '<a class="nitro-pack-enquire" href="'+query+'">Select '+v.size+'</a></article>';
+  }).join('')+'</div><p class="mvn-review-note">Select a pack, check its live availability and add it to your cart.</p></section>':'';
  const pricing=isNitro?'':variants.length?
   '<section class="mvn-live-retail" aria-label="Current retail prices"><h2>Current retail prices</h2>'+
   '<div class="mvn-retail-variants">'+variants.map(v=>
    '<div class="mvn-retail-variant"><span>'+escapeHtml(v.label)+'</span><strong>'+rupees(v.pricePaise)+'</strong></div>'
-  ).join('')+'</div><p class="mvn-review-note">Retail customer prices only. Confirm current stock and delivery with our team; payment and automated shipping are not enabled.</p></section>':
-  '<section class="mvn-live-retail"><h2>Current retail prices</h2><p>Please confirm the price and available variants with our team before placing an enquiry.</p></section>';
+  ).join('')+'</div><p class="mvn-review-note">Retail customer prices. Stock is checked automatically at checkout.</p></section>':
+  '<section class="mvn-live-retail"><h2>Current retail prices</h2><p>No current retail price is available.</p></section>';
  const reviewCards=reviewRows.slice(0,20).map(r=>
   '<article class="mvn-review-card"><div class="mvn-review-card-top"><strong>'+escapeHtml(r.title)+'</strong><span aria-label="'+r.rating+' out of 5 stars">'+
    '★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span></div><p>'+escapeHtml(r.body)+'</p><small>By '+
