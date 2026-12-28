@@ -24,7 +24,7 @@ class El {
  scrollIntoView(){} focus(){}
 }
 function fixture(now,unavailable=false){
- const liveProducts=products.map(p=>({...p,variants:p.variants.map(v=>({...v,stock:unavailable?null:10}))}));
+ const liveProducts=products.map(p=>({...p,variants:p.variants.map(v=>({...v,stock:unavailable==='zero'?0:unavailable?null:10}))}));
  const body=new El('body','mvn-showcase-home');
  for(const id of ['mvn-dual-holiday','mvn-force-landscape','mvn-unicorn-festive-banner','mvnEditorial','mvn-christmas-offers','unicorn-combo-offer'])body.append(new El('section','',id));
  for(const cls of ['mvn-preview-best','mvn-home-trustline','mvn-category-home','mvn-goal-section','mvn-home-stack','mvn-home-brands','mvn-learn-home','mvn-shop-guide'])body.append(new El('section',cls));
@@ -94,6 +94,16 @@ test('closed dialogs and one-row header are guarded by the homepage CSS, and edu
 
 test('unknown stock cannot be added to an online cart',async()=>{
  const {document,events}=fixture(Date.parse('2026-12-21T12:00:00+05:30'),true);
+ await new Promise(resolve=>setImmediate(resolve));
+ const combo=document.getElementById('christmas-combos').querySelector('.mvn-clean-card');
+ assert.equal(combo.querySelector('button').disabled,true);
+ assert.equal(combo.querySelector('button').textContent,'STOCK TO CONFIRM');
+ assert.match(combo.textContent,/Gift stock confirmation required/);
+ assert.equal(events.length,0);
+});
+
+test('confirmed zero stock remains sold out',async()=>{
+ const {document,events}=fixture(Date.parse('2026-12-29T12:00:00+05:30'),'zero');
  await new Promise(resolve=>setImmediate(resolve));
  const combo=document.getElementById('christmas-combos').querySelector('.mvn-clean-card');
  assert.equal(combo.querySelector('button').disabled,true);
