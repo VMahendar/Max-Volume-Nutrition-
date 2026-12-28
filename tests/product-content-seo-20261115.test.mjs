@@ -19,10 +19,12 @@ test('each independently indexed product has unique, useful, crawlable customer 
   assert.ok(!html.includes('href="https://example.com/'),'Do not link to demonstration products');
  }
 });
-test('retail information never advertises active payment or automated shipping',()=>{
+test('retail product ordering uses online checkout and does not advertise disabled payments',()=>{
  for(const {path} of products){
   const html=readFileSync('public/'+path,'utf8');
-  assert.match(html,/payment and automated shipping remain disabled|payments and automated shipping are disabled/i,path);
+  assert.doesNotMatch(html,/payment and automated shipping remain disabled|payments and automated shipping are disabled/i,path);
+  assert.match(html,/data-order-field="whatsapp"[^>]*>Buy now<\/a>/i,path);
+  assert.doesNotMatch(html,/data-order-field="whatsapp"[^>]*>Order via WhatsApp/i,path);
  }
 });
 test('the Pro Creatine root mirror matches the public product page',()=>{

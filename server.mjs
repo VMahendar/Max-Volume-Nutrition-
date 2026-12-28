@@ -245,7 +245,7 @@ if(path==='/api/promotion-quote'&&req.method==='POST'){
  const b=JSON.parse(await body(req));try{return json(res,200,campaignQuote({campaigns:C.setting('campaigns'),products:C.catalogue(null),items:b.items,code:b.code,surface:b.surface}));}catch(error){fail(400,error.message);}
 }
 if(path==='/api/homepage-carousel'&&req.method==='GET')return json(res,200,{carousel:C.setting('homepageCarouselPublishedV1')||defaultCarousel});
-if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',paymentReady:!!enabled()});
+if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',serviceStates:C.setting('store').serviceStates,paymentReady:!!enabled()});
 if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);return json(res,200,{products:approvedTradeCatalogue(C,user),tier:C.pricingTier(user)});}
 if(path==='/api/dealer/quote'&&req.method==='POST'){requireUser(user);if(!rate('dealer-quote:'+user.id,60))fail(429,'Please wait before requesting another quote.');const b=JSON.parse(await body(req,10000));return json(res,200,quoteTrade(C,user,b.items));}
 if(path==='/api/account-recovery/status'&&req.method==='GET')return json(res,200,accountRecovery.status(user));
@@ -706,7 +706,7 @@ if(['GET','HEAD'].includes(req.method)&&['/shop','/blog'].includes(u.pathname)){
 if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const path=resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!path.startsWith(root+sep))fail(403,'Forbidden');let file;try{if(!realpathSync(path).startsWith(root+sep))fail(403,'Forbidden');file=readFileSync(path);
 if(extname(path)==='.html'){
  // Refresh checkout-critical assets for browsers that cached the prior stock flow.
- const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-shared-stock-1$2');
+ const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-razorpay-only-2$2');
  file=Buffer.from(nonceTemplateScripts(html,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
