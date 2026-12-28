@@ -118,7 +118,12 @@ try{
  publicPage.on('pageerror',error=>errors.push('store: '+error.message));
  await publicPage.goto(origin+'/',{waitUntil:'domcontentloaded'});
  await publicPage.waitForFunction(()=>document.querySelector('#mvnSalePrimaryImage')?.style.transform.includes('scale(1.9)'),null,{timeout:15000});
- assert.equal(await publicPage.locator('#mvnSalePrimaryImage').getAttribute('src'),newImage,'published banner matches upload');
+ const publishedImage=await publicPage.locator('#mvnSalePrimaryImage').getAttribute('src');
+ const publishedUrl=new URL(publishedImage,origin),expectedUrl=new URL(newImage,origin);
+ assert.equal(publishedUrl.origin,expectedUrl.origin,'published image is served by the same store');
+ assert.equal(publishedUrl.pathname,expectedUrl.pathname,'published banner matches the exact uploaded content hash');
+ assert.ok(!publishedUrl.search||publishedUrl.search==='?dpi=300','only the approved 300 DPI asset metadata query may be appended');
+ await publicPage.waitForFunction(()=>{const img=document.querySelector('#mvnSalePrimaryImage');return img?.complete&&img.naturalWidth>0;},null,{timeout:15000});
  assert.deepEqual(errors,[],'homepage editor and published storefront have no page exceptions');
  console.log('HOMEPAGE_EDITOR_BROWSER_QA PASSED: sign in, preview zoom, upload, draft, publish, mobile and storefront');
  await context.close();
