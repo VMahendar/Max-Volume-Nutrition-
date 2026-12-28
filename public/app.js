@@ -509,19 +509,33 @@ for(const [k,qty] of Object.entries(cart)){
  mrpSavings+=lineSavings;
  html+='<div class="row mvn-cart-line"><div class="mvn-cart-product">'+photo+
   '<div class="mvn-cart-details"><b>'+safe(p.name)+'</b><small>'+safe(mvnDisplayPackWeight(v.catalogLabel||v.label))+'</small><div class="mvn-cart-unit-price">'+(hasMrp?'<del>MRP '+money(v.mrp)+'</del> ':'')+'<strong>'+(hasPrice?money(v.price)+' / pack':'Price unavailable')+'</strong></div><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Temporarily unavailable':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
-  '<div class="mvn-cart-line-actions"><div class="qty"><button type="button" data-minus="'+safe(k)+'" aria-label="Decrease quantity">−</button><span>'+qty+
-  '</span><button type="button" data-plus="'+safe(k)+'" aria-label="Increase quantity"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button></div><strong class="mvn-cart-line-total">'+(hasPrice?money(v.price*qty):'—')+'</strong></div><div class="mvn-cart-line-bottom">'+(lineSavings?'<span class="mvn-cart-saving">You save '+money(lineSavings)+'</span>':'<span></span>')+'<button class="mvn-cart-remove" type="button" data-remove-invalid="'+safe(k)+'" aria-label="Remove '+safe(p.name)+'">Remove</button></div></div>';
+  '<div class="mvn-cart-line-actions"><div class="qty"><button type="button" data-minus="'+safe(k)+'" aria-label="Decrease quantity of '+safe(p.name+' '+mvnDisplayPackWeight(v.catalogLabel||v.label))+'">−</button><span>'+qty+
+  '</span><button type="button" data-plus="'+safe(k)+'" aria-label="Increase quantity of '+safe(p.name+' '+mvnDisplayPackWeight(v.catalogLabel||v.label))+'"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button></div><strong class="mvn-cart-line-total">'+(hasPrice?money(v.price*qty):'—')+'</strong></div><div class="mvn-cart-line-bottom">'+(lineSavings?'<span class="mvn-cart-saving">You save '+money(lineSavings)+'</span>':'<span></span>')+'<button class="mvn-cart-remove" type="button" data-remove-invalid="'+safe(k)+'" aria-label="Remove '+safe(p.name)+'">Remove</button></div></div>';
 }
 const items=$("items");
+const active=document.activeElement;
+const activeAction=items.contains(active)&&['minus','plus','removeInvalid'].find(action=>active.dataset?.[action]);
+const activeKey=activeAction&&active.dataset[activeAction];
 items.innerHTML=window.mvnSafeHTML(html);
+if(activeAction){
+ const buttons=[...items.querySelectorAll('button[data-minus],button[data-plus],button[data-remove-invalid]')].filter(b=>!b.disabled);
+ const exact=buttons.find(b=>b.dataset[activeAction]===activeKey);
+ const sameLine=buttons.find(b=>Object.values(b.dataset).includes(activeKey));
+ (exact||sameLine||buttons[0]||$("close"))?.focus({preventScroll:true});
+}
 for(const img of items.querySelectorAll(".cart-pack-photo")){
  img.addEventListener("error",()=>img.remove(),{once:true});
  if(img.complete&&!img.naturalWidth)img.remove();
 }
 const savings=Math.round((mrpSavings+discount)*100)/100;
 const shipping=Number.isSafeInteger(retailShippingPaise)?(retailShippingPaise===0?'Free delivery':money(retailShippingPaise/100)):'Confirmed before payment';
-$("cart-totals").innerHTML=window.mvnSafeHTML(n?'<div><span>Products subtotal</span><b>'+money(subtotal)+'</b></div>'+(discount?'<div><span>Offer code savings</span><b>−'+money(discount)+'</b></div><div><span>Products total</span><b>'+money(total)+'</b></div>':'')+'<div><span>Delivery</span><b>'+shipping+'</b></div>'+(savings?'<div class="mvn-cart-saving"><span>You save</span><b>'+money(savings)+'</b></div>':'')+'<small class="mvn-cart-delivery-note">Final total confirmed before payment.</small>':"");
-$("send").disabled=!n||Object.entries(cart).some(([k,qty])=>{const item=getItem(k);return !item||qty>cartLimit(item.v)});
+const cartTotals=$("cart-totals");
+cartTotals.setAttribute('role','status');
+cartTotals.setAttribute('aria-live','polite');
+cartTotals.setAttribute('aria-atomic','true');
+const totalsMarkup=window.mvnSafeHTML(n?'<div><span>Products subtotal</span><b>'+money(subtotal)+'</b></div>'+(discount?'<div><span>Offer code savings</span><b>−'+money(discount)+'</b></div><div><span>Products total</span><b>'+money(total)+'</b></div>':'')+'<div><span>Delivery</span><b>'+shipping+'</b></div>'+(savings?'<div class="mvn-cart-saving"><span>You save</span><b>'+money(savings)+'</b></div>':'')+'<small class="mvn-cart-delivery-note">Final total confirmed before payment.</small>':'<small class="mvn-cart-delivery-note">Cart total: ₹0</small>');
+if(cartTotals.innerHTML!==String(totalsMarkup))cartTotals.innerHTML=totalsMarkup;
+$("send").disabled=$("send").dataset?.checkoutBusy==='true'||!n||Object.entries(cart).some(([k,qty])=>{const item=getItem(k);return !item||qty>cartLimit(item.v)});
 document.querySelectorAll("[data-remove-invalid]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.removeInvalid];persist()});
 document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{const k=b.dataset.minus;cart[k]-=1;if(cart[k]<=0)delete cart[k];persist()});
 document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{const k=b.dataset.plus;const item=getItem(k);if(item&&cart[k]<cartLimit(item.v)){cart[k]++;persist()}});
