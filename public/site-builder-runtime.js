@@ -14,6 +14,7 @@ let layer,outline,active=null,selected='',gesture=null,mode='move';
 const isProtected=e=>!e||(!!e.closest(prohibited)&&!e.closest('[data-mvn-builder-created]'));
 const containsCommerce=e=>!!e.querySelector?.('form,input,select,textarea,#cart,#checkout,#payment,#account,[data-price],.price,.product-price,.checkout,.cart-item,[data-cart]');
 function pathFor(el){
+ if(['mvnSaleHero','mvn-sale-title','mvnSalePrimaryImage'].includes(el.id))return '#'+el.id;
  const generated=el.closest('[data-mvn-builder-created]');
  if(generated)return '@'+generated.dataset.mvnBuilderCreated;
  const segments=[];let cur=el;
@@ -99,7 +100,7 @@ function apply(input){
   if(v.fullBleed===true){
    // For the hero picture remove the constraints on its ancestor section,
    // not merely the image pixels; otherwise white margins remain.
-   const hero=e.closest('#mvnEditorial');
+   const hero=e.closest('#mvnSaleHero,#mvnEditorial');
    const containers=hero?[hero,hero.querySelector('.mvn-editorial-layout'),hero.querySelector('.mvn-owner-banner-feature'),hero.querySelector('.mvn-owner-banner-link')].filter(Boolean):[e];
    for(const container of containers){
     remember(container);style(container,'max-width','none');

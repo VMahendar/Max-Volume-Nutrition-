@@ -99,3 +99,53 @@ html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .
 html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .mvn-card-percent{background:#f3e8d8!important;color:#75401e!important}
 html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .mvn-card-savings{background:#e6f1e8!important;color:#175737!important}
 html body[data-mvn-page] :is(footer.mvn-home-contact,footer.mvn-compact-footer){border-top-color:#d6bca1!important}
+
+/* MVN storefront conversion refinement — shared header, cart and collection. */
+html body[data-mvn-page] #mvn-emblem-header.storehead #count{display:inline-flex!important;align-items:center;justify-content:center;min-width:19px;height:19px;font-size:11px!important;border-radius:50%;font-weight:800!important}
+html body[data-mvn-page] #drawer#drawer #items{width:100%;min-width:0;overflow:visible}
+html body[data-mvn-page] #drawer#drawer #items .mvn-cart-line{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:14px 0!important;min-width:0!important;width:100%!important;box-sizing:border-box!important}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-product{display:grid!important;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:center}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-product:not(:has(img)){grid-template-columns:1fr}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-details{min-width:0;overflow-wrap:anywhere}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-details>b{font-size:16px;line-height:1.25}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-unit-price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;margin:4px 0}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-unit-price del{color:#616161;font-size:12px}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-line-actions,html body[data-mvn-page] #drawer#drawer .mvn-cart-line-bottom{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-line .qty{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important;width:auto!important}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-line .qty button{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border:1px solid #d8d8d8!important;border-radius:8px!important;background:#fff!important;color:#111!important;font-size:20px!important}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-line .qty button:disabled{opacity:.45}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-line .qty span{min-width:18px;text-align:center;font-weight:700}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-line-total{font-size:17px;white-space:nowrap}
+html body[data-mvn-page] #drawer#drawer button.mvn-cart-remove{width:auto!important;min-width:64px!important;min-height:44px!important;padding:7px 10px!important;font-size:13px!important;white-space:nowrap!important;color:#333!important;background:transparent!important;border:0!important;text-decoration:underline!important;box-shadow:none!important}
+html body[data-mvn-page] #drawer#drawer .mvn-cart-saving{color:#17643a!important;font-size:13px;font-weight:750}
+html body[data-mvn-page] #drawer#drawer #cart-totals .mvn-cart-saving{display:flex;background:#eaf5ed;padding:9px;border-radius:6px}
+html body[data-mvn-page] #drawer#drawer #cart-totals .mvn-cart-delivery-note{display:block;font-size:12px;color:#555;margin:7px 0}
+html body[data-mvn-page] #drawer#drawer #mvnCheckoutScroll{overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important}
+html body[data-mvn-page] #drawer#drawer #mvnCheckoutAction{flex-shrink:0!important;position:relative!important;bottom:auto!important}
+html body[data-mvn-page] #drawer#drawer .mvn-payment-reassurance{text-align:center;margin:8px 0 0;font-size:12px;line-height:1.5;color:#333}
+html body[data-mvn-page] #drawer#drawer .mvn-payment-reassurance a{color:#333;text-decoration:underline}
+html body[data-mvn-page] #drawer#drawer .mvn-required-hint{color:#555;font-size:12px;margin:0 0 8px}
+html body[data-mvn-page] #drawer#drawer #checkoutFields :is(input:not([type=checkbox]),select,textarea){min-height:44px;max-width:100%;box-sizing:border-box}
+html body[data-mvn-page] footer.mvn-compact-footer .mvn-compact-footer-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px 16px!important}
+html body[data-mvn-page] footer.mvn-compact-footer .mvn-compact-footer-links a{font-size:14px!important;line-height:1.5!important;display:inline-flex!important;align-items:center;min-height:40px;padding:4px 0!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop .mvn-shop-brand-story{grid-template-columns:minmax(110px,40%) minmax(0,1fr)!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop .mvn-shop-story-photo{height:180px!important;background:#f2eee8!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop .mvn-shop-story-photo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop .mvn-shop-story-copy a{display:flex!important;align-items:center;justify-content:center;gap:6px;background:#111!important;color:#fff!important;border:0!important;border-radius:7px!important;min-height:44px!important;padding:10px 12px!important;line-height:1.15!important;font-size:14px!important;text-align:center}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #mvnShopFilters>summary{min-height:48px!important;background:#111!important;color:#fff!important;font-size:15px!important;font-weight:800!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #mvnShopFilters .mvn-filter-content select{min-height:42px!important;width:100%;max-width:100%}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid>article.card .info>h3{font-size:clamp(16px,2vw,21px)!important;line-height:1.15!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid>article.card .selling-price{font-size:clamp(19px,2.3vw,25px)!important;color:#111!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid>article.card .mvn-card-percent{font-size:11px!important;padding:3px 5px!important;background:#e8f5ec!important;color:#17643a!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid>article.card button.add{min-height:44px!important;border-radius:7px!important;background:#111!important;color:#fff!important;font-size:13px!important}
+@media(max-width:700px){
+ html body[data-mvn-page] #mvn-emblem-header.storehead{height:78px!important;min-height:78px!important;max-height:78px!important;padding-inline:9px!important}
+ html body[data-mvn-page] #mvn-emblem-header.storehead>.brand{height:68px!important;width:67px!important;min-width:67px!important;max-width:67px!important}
+ html body[data-mvn-page] #mvn-emblem-header.storehead>.brand>img{height:68px!important}
+ html body[data-mvn-page] #mvn-emblem-header.storehead :is(summary,.account-link,#bag)>svg{width:28px!important;height:28px!important}
+ html body[data-mvn-page] #mvn-emblem-header.storehead>.mvn-emblem-left,html body[data-mvn-page] #mvn-emblem-header.storehead>.head-actions{gap:2px!important}
+ html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop .mvn-shop-story-photo{height:140px!important}
+ html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop .shopping-layout{overflow:visible!important}
+ html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #mvnShopFilters{position:sticky!important;top:78px!important;z-index:25!important;align-self:start!important;background:#fff!important}
+ html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #mvnShopFilters[open] .mvn-filter-content{max-height:55dvh;overflow:auto;overscroll-behavior:contain}
+}

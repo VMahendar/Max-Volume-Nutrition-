@@ -13,9 +13,10 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:844}});
   await page.addInitScript(()=>{const match=window.matchMedia.bind(window);window.matchMedia=q==='(display-mode: standalone)'?{...match(q),matches:true,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}:match(q);});
   await page.clock.install({time:new Date('2026-11-08T05:29:50Z')});await page.goto(base+path);
-  await page.locator('#shop, #mvnEditorial').first().waitFor({state:'attached'});
+  await page.locator('#shop, #mvnSaleHero').first().waitFor({state:'attached'});
+  if(path==='/mobile-app.html')await page.locator('#mvnSaleHero').waitFor({state:'visible'});
   const shopVisible=await page.locator('#shop').isVisible();
-  const heroVisible=await page.locator('#mvnEditorial').isVisible();
+  const heroVisible=await page.locator('#mvnSaleHero').isVisible();
   console.log('LAUNCH_GATE_ROUTE',path,page.url(),{shopVisible,heroVisible});
   assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('mvn-prelaunch-pending')),false,'shopping pages must not blur before QR promotion ends');
   if(shopVisible){
@@ -23,14 +24,14 @@ try{
   }else{
    assert.equal(path,'/mobile-app.html','Only the paused mobile-app route may lead back to the showcase');
    assert.equal(heroVisible,true,'paused mobile app safely falls back to accessible showcase');
-   assert.equal(await page.locator('.mvn-hero-action-strip a[href="shop.html"]').count(),1,'fallback showcase links to working All Products page');
+   assert.ok(await page.locator('#mvnHomeSearch').isVisible(),'fallback showcase links to working All Products search');
   }
   assert.equal(await page.locator('#mvn-opening-countdown').count(),0,'promotional countdown must not cover storefront');
   await page.close();
  }
  const homepage=await browser.newPage({viewport:{width:390,height:844}});
  await homepage.goto(base+'/');
- await homepage.locator('#mvnEditorial').waitFor({state:'visible'});
+ await homepage.locator('#mvnSaleHero').waitFor({state:'visible'});
  assert.equal(await homepage.locator('#shop').isVisible(),false,'showcase homepage intentionally does not repeat catalogue');
  assert.equal(await homepage.locator('#mvn-opening-countdown').count(),0,'showcase remains accessible without launch countdown');
  await homepage.close();

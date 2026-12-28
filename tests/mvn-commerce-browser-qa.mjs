@@ -25,14 +25,25 @@ try{
   await page.screenshot({path:'reports/visual-qa/commerce-shop-'+viewport.width+'.png',fullPage:true});
   await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Saved (1)',exact:true}).waitFor();
   const add=page.locator('#grid button.add:enabled:visible').first();await add.click();await page.waitForFunction(()=>document.getElementById('drawer').classList.contains('open'));
-  assert.ok(Number(await page.locator('#count').innerText())>=1);await page.locator('#close').click();
+  assert.ok(Number(await page.locator('#count').innerText())>=1);
+  const cart=page.locator('#drawer');
+  const remove=cart.locator('.mvn-cart-remove').first();await remove.waitFor({state:'visible'});await page.waitForFunction(()=>{const r=document.querySelector('#drawer').getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2;});assert.equal(await remove.innerText(),'Remove');
+  const size=await page.evaluate(()=>{const d=document.getElementById('drawer').getBoundingClientRect(),r=document.querySelector('.mvn-cart-remove').getBoundingClientRect(),q=document.querySelector('.mvn-cart-line .qty button').getBoundingClientRect(),s=document.getElementById('mvnCheckoutScroll').getBoundingClientRect(),a=document.getElementById('mvnCheckoutAction').getBoundingClientRect();return {drawer:{left:d.left,right:d.right},remove:{left:r.left,right:r.right,height:r.height},quantity:{width:q.width,height:q.height},action:{top:a.top},scroll:{bottom:s.bottom}};});
+  assert.ok(size.remove.left>=size.drawer.left-1&&size.remove.right<=size.drawer.right+1,'Remove fits the drawer');
+  assert.ok(size.quantity.width>=43&&size.quantity.height>=43,'Quantity targets fit the minimum touch area');
+  assert.ok(size.scroll.bottom<=size.action.top+1,'Payment action does not cover cart content');
+  assert.match(await cart.locator('#cart-totals').innerText(),/Delivery/);
+  assert.equal(await cart.locator('#customerState').evaluate(el=>el.tagName),'SELECT');
+  await page.screenshot({path:'reports/visual-qa/commerce-cart-'+viewport.width+'.png',fullPage:true});
+  console.log('MVN new cart checks passed at width '+viewport.width,JSON.stringify(size));
+  await page.locator('#close').click();
   await page.goto(origin+'/',{waitUntil:'networkidle'});
   await page.locator('#mvn-clean-home').waitFor({state:'visible'});
   await page.locator('#mvnBestSellersClean .mvn-clean-card').first().waitFor({state:'visible'});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),'Home must fit viewport');
-  await page.locator('#mvn-chat-open').click();await page.locator('#mvn-chat input').fill('Wrong damaged product return');
-  await page.locator('#mvn-chat form button').click();assert.match(await page.locator('#mvn-chat [role=log]').innerText(),/48 hours/);
-  await page.locator('#mvn-chat [data-close]').click();await page.screenshot({path:'reports/visual-qa/commerce-home-'+viewport.width+'.png',fullPage:true});
+  await page.screenshot({path:'reports/visual-qa/sale-home-'+viewport.width+'.png',fullPage:true});
+  const whatsapp=page.locator('#mvn-support-float');assert.ok(await whatsapp.isVisible(),'floating customer support is visible');assert.match(await whatsapp.getAttribute('href'),/^https:\/\/wa\.me\/917708830513/);
+  const returns=page.locator('#mvnStoreTrust a[href="/returns.html"]');assert.ok(await returns.isVisible(),'returns policy is accessible');await returns.click();await page.waitForURL('**/returns.html');assert.match(await page.locator('body').innerText(),/48 hours/i);await page.goBack({waitUntil:'networkidle'});await page.screenshot({path:'reports/visual-qa/commerce-home-'+viewport.width+'.png',fullPage:true});
   assert.deepEqual(errors,[]);console.log('MVN commerce verified at width '+viewport.width);await page.close();
  }
 }finally{await browser?.close();app.kill();await delay(250);rmSync(folder,{recursive:true,force:true})}

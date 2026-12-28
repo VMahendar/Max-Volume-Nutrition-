@@ -245,7 +245,7 @@ if(path==='/api/promotion-quote'&&req.method==='POST'){
  const b=JSON.parse(await body(req));try{return json(res,200,campaignQuote({campaigns:C.setting('campaigns'),products:C.catalogue(null),items:b.items,code:b.code,surface:b.surface}));}catch(error){fail(400,error.message);}
 }
 if(path==='/api/homepage-carousel'&&req.method==='GET')return json(res,200,{carousel:C.setting('homepageCarouselPublishedV1')||defaultCarousel});
-if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',serviceStates:C.setting('store').serviceStates,paymentReady:!!enabled()});
+if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',serviceStates:C.setting('store').serviceStates,shippingPaise:C.setting('store').shippingPaise,paymentReady:!!enabled()});
 if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);return json(res,200,{products:approvedTradeCatalogue(C,user),tier:C.pricingTier(user)});}
 if(path==='/api/dealer/quote'&&req.method==='POST'){requireUser(user);if(!rate('dealer-quote:'+user.id,60))fail(429,'Please wait before requesting another quote.');const b=JSON.parse(await body(req,10000));return json(res,200,quoteTrade(C,user,b.items));}
 if(path==='/api/account-recovery/status'&&req.method==='GET')return json(res,200,accountRecovery.status(user));
@@ -504,7 +504,7 @@ if(path==='/api/admin/homepage-carousel'){
  return json(res,200,{ok:true,carousel});
 }
 if(path==='/api/admin/homepage-design'){
- if(req.method==='GET')return json(res,200,{draft:C.setting('homepageDraftV2'),published:C.setting('homepagePublishedV2'),empty:{version:2,fields:{},order:homepageOrder}});
+ if(req.method==='GET')return json(res,200,{draft:C.setting('homepageDraftV2'),published:C.setting('homepagePublishedV2'),empty:{version:2,layout:'sale-first-v1',fields:{},order:['hero','bestsellers','categories','brands']}});
  if(req.method!=='POST')fail(405,'Method not allowed.');
  const input=JSON.parse(await body(req,30000));
  if(!['save','publish'].includes(input.action))fail(400,'Choose save or publish.');
@@ -738,7 +738,7 @@ if(['/', '/index.html'].includes(u.pathname)){
   }
  }
  const carouselJSON=JSON.stringify(mediaCarousel).replace(/</g,'\\u003c');
- let html=file.toString('utf8').replace('</body>',`<script nonce="${scriptNonce}" type="application/json" id="mvnCarouselState">${carouselJSON}</script><script nonce="${scriptNonce}" type="application/json" id="mvnHomepageDesign">${serialized}</script><script nonce="${scriptNonce}" src="/homepage-design.js?v=20261118-editor-1" defer></script></body>`);
+ let html=file.toString('utf8').replace('</body>',`<script nonce="${scriptNonce}" type="application/json" id="mvnCarouselState">${carouselJSON}</script><script nonce="${scriptNonce}" type="application/json" id="mvnHomepageDesign">${serialized}</script><script nonce="${scriptNonce}" src="/homepage-design.js?v=20261229-sale-editor" defer></script></body>`);
  if(editing)html=html.replace('<body ','<body data-homepage-editor="true" ');
  if(!editing&&u.searchParams.get('visual_builder')!=='1'&&u.searchParams.get('carousel_preview')!=='1'){
   const time=Date.now(),start=Date.parse('2026-12-01T00:00:00+05:30'),end=Date.parse('2027-01-01T00:00:00+05:30');
@@ -758,7 +758,7 @@ if(builderPage){
   const serialized=JSON.stringify(config||{version:1,pages:{}}).replace(/</g,'\\u003c');
   let html=file.toString('utf8');
   if(builderPreview)html=html.replace(/<html\b/i,'<html data-mvn-visual-builder="edit"');
-  html=html.replace('</body>','<script nonce="'+scriptNonce+'" type="application/json" id="mvnVisualBuilderConfig">'+serialized+'</script><script nonce="'+scriptNonce+'" src="/site-builder-runtime.js?v=20261124-carousel-sync" defer></script></body>');
+  html=html.replace('</body>','<script nonce="'+scriptNonce+'" type="application/json" id="mvnVisualBuilderConfig">'+serialized+'</script><script nonce="'+scriptNonce+'" src="/site-builder-runtime.js?v=20261229-sale-editor" defer></script></body>');
   file=Buffer.from(html,'utf8');
  }
 }
