@@ -189,13 +189,13 @@
       if(!saving.childElementCount){ribbon.textContent=item.gift?'XMAS DEAL':'';ribbon.hidden=!item.gift;}
       if(saving.childElementCount)priceBox.append(saving);
       giftsText.hidden=true;
-      const canBuy=!!hit&&(hit.v.stock===null||hit.v.stock>0);
+      const canBuy=!!hit&&hit.v.stock>0;
       button.hidden=false;
       button.disabled=!canBuy;
-      button.textContent=ready&&hit?.v.stock===0?'OUT OF STOCK':'ADD TO CART';
+      button.textContent=ready&&!(hit?.v.stock>0)?'OUT OF STOCK':'ADD TO CART';
       if(!ready)setStatus('Checking price and stock…');
       else if(canBuy)setStatus('');
-      else if(hit?.v.stock===0)setStatus('Currently out of stock.');
+      else if(!(hit?.v.stock>0))setStatus('Currently unavailable.');
       else setStatus('Currently unavailable.');
     };
     if(select)select.addEventListener('change',update);
@@ -208,12 +208,12 @@
       try{
         indexCatalog(await getCatalog());
         const fresh=selectedRecord(item,current);
-        if(!fresh||fresh.v.stock===0||fresh.v.pricePaise!==initial.v.pricePaise)throw Error('Price or availability changed. Please review the card.');
+        if(!fresh||!(fresh.v.stock>0)||fresh.v.pricePaise!==initial.v.pricePaise)throw Error('Price or availability changed. Please review the card.');
         // Existing app.js listener validates again, updates mvn-cart-v2, and opens its drawer.
         // A completion timeout prevents a stuck UI if the original listener was removed.
         const message=await new Promise(resolve=>{
           const timeout=setTimeout(()=>resolve('Cart could not be confirmed. Check your cart before trying again.'),20000);
-          document.dispatchEvent(new CustomEvent('mvn:finder-add',{detail:{variantId:wanted,pricePaise:fresh.v.pricePaise,allowUnknown:true,complete:error=>{clearTimeout(timeout);resolve(error||'');}}}));
+          document.dispatchEvent(new CustomEvent('mvn:finder-add',{detail:{variantId:wanted,pricePaise:fresh.v.pricePaise,allowUnknown:false,complete:error=>{clearTimeout(timeout);resolve(error||'');}}}));
         });
         completed=!message;
         if(message)throw Error(message);
