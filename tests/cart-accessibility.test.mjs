@@ -13,7 +13,7 @@ function cartFixture(){
  const body={children:Object.values(nodes),classList:{add(){},remove(){}}};
  const document={body,querySelectorAll:()=>body.children.filter(n=>'bagInert' in n.dataset),get activeElement(){return active;}};
  const source=readFileSync('public/app.js','utf8');
- const start=source.indexOf('let bagOpener='),end=source.indexOf('let retailLeadKey=',start);
+ const start=source.indexOf('let bagOpener='),end=source.indexOf('async function quoteOffer()',start);
  const context={document,$:id=>nodes[id],setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)};
  runInNewContext(source.slice(start,end),context);
  return {nodes,open:context.openBag,close:context.closeBag,focus:()=>active,flush:()=>{for(const [id,fn] of timers){timers.delete(id);fn();}}};
