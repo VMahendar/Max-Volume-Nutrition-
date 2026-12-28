@@ -73,3 +73,52 @@ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-hom
  html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-gift-group figure img {height:46px!important;max-height:46px!important}
  html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-xmas-ribbon {top:6px!important;left:6px!important;font-size:10px!important;padding:5px 6px!important}
 }
+
+/* Compact storefront: a single seasonal banner followed by regular products. */
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home {width:min(1180px,calc(100% - 40px))!important;margin:0 auto 24px!important}
+#mvn-clean-home .mvn-quick-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #ddd;margin:0 0 12px;background:#fff}
+#mvn-clean-home .mvn-quick-categories a{padding:14px 3px;color:#111;text-decoration:none;text-align:center;font:700 clamp(12px,1.8vw,17px)/1.2 Arial,sans-serif}
+#mvn-clean-home .mvn-quick-categories a:hover{color:#936f3b}
+#mvn-clean-home .mvn-festive-banner{background:#111;color:#fff;padding:18px 24px;scroll-margin-top:85px;border:0;overflow:hidden}
+#mvn-clean-home .mvn-festive-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#mvn-clean-home .mvn-festive-heading h1{font:900 clamp(21px,3.1vw,38px)/1.05 'MVN Display',Arial,sans-serif;color:#BF9964;margin:0}
+#mvn-clean-home .mvn-festive-heading p{font:500 12px/1.3 Arial,sans-serif;margin:0;color:#eee}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-rows:auto auto auto auto auto auto;gap:6px 20px!important;background:#191919!important;border:0!important;padding:12px!important;color:#fff!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-card-body{display:contents!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-media{grid-column:2;grid-row:1/6;background:#fff!important;padding:6px!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-main{height:clamp(145px,21vw,245px)!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-brand{grid-column:1;grid-row:1;color:#BF9964!important;margin:0;font-size:12px}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-name{grid-column:1;grid-row:2;color:#fff!important;font:900 clamp(28px,5.4vw,62px)/.98 'MVN Display',Arial,sans-serif!important;margin:0!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-pack{grid-column:1;grid-row:3;color:#fff!important;margin:0!important;font:600 clamp(12px,1.6vw,18px)/1.25 Arial,sans-serif!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-pricing{grid-column:1;grid-row:4;color:#fff!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-price-row{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-price-row strong{color:#BF9964!important;font:900 clamp(27px,4vw,51px)/1.05 Arial,sans-serif!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-price-row del{color:#ddd!important;font-size:12px!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-savings{color:#fff!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-xmas-ribbon{position:static!important;grid-column:1;grid-row:5;justify-self:start;background:#BF9964!important;color:#111!important;align-self:start}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-gift-group{grid-column:1/-1;grid-row:6;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:0!important;padding:8px!important;background:#fff!important;color:#111!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-gift-group figure img{height:60px!important;max-height:60px!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-primary{grid-column:1/-1;grid-row:7;background:#BF9964!important;color:#111!important;border:0!important;margin:0!important}
+#mvn-clean-home .mvn-festive-whey .mvn-clean-status:not([hidden]){grid-column:1/-1;grid-row:8;color:white!important}
+#mvn-clean-home .mvn-festive-banner>h2{font:800 18px/1.15 'MVN Display',Arial,sans-serif;color:#fff;margin:12px 0 6px}
+#mvn-clean-home .mvn-festive-mass{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-mass .mvn-clean-card{display:block!important;padding:9px!important;background:#fff!important;color:#111!important;border:1px solid #BF9964!important}
+#mvn-clean-home .mvn-festive-compact .mvn-clean-card-body{padding:0!important;gap:4px!important;text-align:center!important}
+#mvn-clean-home .mvn-festive-compact :is(.mvn-clean-media,.mvn-clean-brand,.mvn-clean-pack,.mvn-xmas-ribbon,.mvn-clean-gift-group){display:none!important}
+#mvn-clean-home .mvn-festive-compact .mvn-clean-name{font:800 18px/1.1 Arial,sans-serif!important;margin:0!important}
+#mvn-clean-home .mvn-festive-compact .mvn-clean-price-row{justify-content:center!important}
+#mvn-clean-home .mvn-festive-compact .mvn-clean-price-row strong{color:#936f3b!important;font-size:24px!important}
+#mvn-clean-home .mvn-festive-compact .mvn-clean-primary{font-size:12px!important;min-height:40px!important;padding:8px!important}
+#mvn-clean-home .mvn-festive-compact[data-gift-count="4"] .mvn-clean-pricing::after{content:"4 free gifts included";display:block;font:600 11px/1.3 Arial,sans-serif;color:#111}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-section{margin:20px 0!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-section-head h2{font-size:clamp(25px,3vw,36px)!important}
+@media(max-width:760px){
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home{width:calc(100% - 20px)!important;margin:0 auto 20px!important}
+#mvn-clean-home .mvn-festive-banner{padding:12px!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-card{padding:8px!important;gap:4px 8px!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-gift-group figure img{height:44px!important;max-height:44px!important}
+#mvn-clean-home .mvn-festive-mass{gap:6px}
+}
+
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-mass .mvn-clean-card :is(.mvn-clean-media,.mvn-clean-brand,.mvn-clean-pack,.mvn-xmas-ribbon,.mvn-clean-gift-group){display:none!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-festive-whey .mvn-clean-card-body{display:contents!important}
