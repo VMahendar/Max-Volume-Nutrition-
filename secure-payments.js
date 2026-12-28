@@ -18,7 +18,22 @@
  const send=document.getElementById('send'),originalLabel=send.textContent,consent=document.getElementById('leadConsent'),consentText=consent?.nextSibling,originalConsent=consentText?.textContent;
  const notice=form.querySelector('.checkout-message'),noticeSmall=notice?.nextElementSibling;
  let ready=false,busy=false,attempt=null;
- send.after(note,review);
+ // Keep checkout action visible while cart and delivery details scroll independently.
+ const drawer=document.getElementById('drawer'),items=document.getElementById('items'),foot=form.closest('.drawerfoot');
+ if(drawer&&items&&foot&&items.parentElement===drawer&&foot.parentElement===drawer){
+  const scroll=document.createElement('div');scroll.id='mvnCheckoutScroll';
+  Object.assign(scroll.style,{flex:'1 1 0%',minHeight:'0',minWidth:'0',overflowY:'auto',overflowX:'hidden',overscrollBehavior:'contain',paddingBottom:'12px'});
+  const bar=document.createElement('div');bar.id='mvnCheckoutAction';
+  Object.assign(bar.style,{flex:'0 0 auto',minWidth:'0',background:'#fff',borderTop:'1px solid #dedede',padding:'12px 0 max(12px, env(safe-area-inset-bottom))',boxShadow:'0 -6px 18px rgba(0,0,0,.07)',zIndex:'10',maxHeight:'45dvh',overflowY:'auto'});
+  drawer.insertBefore(scroll,items);scroll.append(items,foot);
+  const header=drawer.querySelector('.dhead');if(header)header.style.flexShrink='0';
+  Object.assign(drawer.style,{overflow:'hidden',flexDirection:'column'});
+  send.setAttribute('form',form.id);
+  Object.assign(send.style,{width:'100%',minHeight:'48px',display:'flex',alignItems:'center',justifyContent:'center',background:'#111',color:'#fff',margin:'0'});
+  Object.assign(note.style,{margin:'0',fontSize:'13px',overflowWrap:'anywhere'});
+  Object.assign(review.style,{fontSize:'13px',overflowWrap:'anywhere'});
+  bar.append(note,send,review);drawer.append(bar);
+ }else send.after(note,review);
  note.setAttribute('aria-live','polite');
  function reveal(element){element.scrollIntoView({block:'nearest'});}
  form.addEventListener('invalid',event=>{note.textContent='Please complete '+(event.target.closest('label')?.textContent.trim().slice(0,80)||'the required checkout details')+'.';},true);
@@ -38,7 +53,7 @@
  function sdk(){if(window.Razorpay)return Promise.resolve();return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://checkout.razorpay.com/v1/checkout.js';script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Secure payment could not load. Your cart is saved.'));};document.head.append(script);});}
  function remember(order){try{localStorage.setItem('mvn-order',JSON.stringify({id:order.id,token:order.token}));}catch{}}
  async function openPayment(order,customer,snapshot){
-  busy=true;send.disabled=true;review.querySelector('button').disabled=true;note.textContent='Opening Razorpay. Enter payment details only inside the secure provider window.';
+  busy=true;send.disabled=true;const retry=review.querySelector('button');if(retry)retry.disabled=true;note.textContent='Opening Razorpay. Enter payment details only inside the secure provider window.';
   const unlock=()=>{busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});const button=review.querySelector('button');if(button)button.disabled=false;};
   try{
    await sdk();
@@ -55,7 +70,7 @@
  form.addEventListener('submit',async event=>{
   event.preventDefault();event.stopImmediatePropagation();if(busy||!form.reportValidity())return;
   if(document.getElementById('offerCode').value.trim()){note.textContent='Remove the offer code to continue with Razorpay. Product sale prices and included gifts still apply.';reveal(note);return;}
-  busy=true;send.disabled=true;review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
+  let openingPayment=false;busy=true;send.disabled=true;review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
   try{
    const response=await fetch('/api/retail/catalog',{cache:'no-store'});if(!response.ok)throw Error('Current payment readiness could not be checked.');const current=await response.json();setStates(current.serviceStates);if(!form.reportValidity())throw Error('Select your delivery state and complete the required fields.');if(current.paymentReady!==true)throw Error('Online payments are unavailable. No payment has been taken.');
    await refreshRetailPrices();drawCart();
@@ -70,9 +85,9 @@
    const order=await api('/api/checkout',payload,{'Idempotency-Key':attempt.key});remember(order);
    const summary=document.createElement('p');summary.textContent='Server-confirmed total: '+format(order.amount)+' including the configured delivery charge and applicable taxes. Review this total before continuing.';
    const button=document.createElement('button');button.type='button';button.textContent='Continue to Razorpay · '+format(order.amount);
-   button.className='primary send';button.onclick=()=>{if(busy)return;if(JSON.stringify(cart)!==JSON.stringify(snapshot)){review.replaceChildren();note.textContent='Your cart changed. Review the updated order before paying.';return;}openPayment(order,customer,snapshot);};review.append(summary,button);note.textContent='Order '+order.id+' is prepared. Payment has not been taken.';button.focus({preventScroll:true});reveal(button);
+   button.className='primary send';button.onclick=()=>{if(busy)return;if(JSON.stringify(cart)!==JSON.stringify(snapshot)){review.replaceChildren();note.textContent='Your cart changed. Review the updated order before paying.';return;}openPayment(order,customer,snapshot);};review.append(summary,button);note.textContent='Order '+order.id+' is prepared. Payment has not been taken.';openingPayment=true;await openPayment(order,customer,snapshot);
   }catch(error){note.textContent=error.message;reveal(note);}
-  finally{busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});}
+  finally{if(!openingPayment){busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});}}
  },true);
  fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();setStates(data.serviceStates);if(data.paymentReady===true)ready=true;}).catch(()=>{});
  fetch('/api/session',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.user){email.value=data.user.email;email.readOnly=true;}}).catch(()=>{});
