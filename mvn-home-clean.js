@@ -139,15 +139,17 @@
     const body=element('div','mvn-clean-card-body');
     const name=element('h3','mvn-clean-name',item.name);
     const pack=element('p','mvn-clean-pack',item.pack);
-    body.append(element('span','mvn-clean-brand',item.brand),name,pack);
+    body.append(element('span','mvn-clean-brand',item.brand),name);
+    const packSlot=element('div','mvn-clean-pack-slot');
+    body.append(packSlot);
     const options=item.variants||[{sku:item.sku,base:item.base,pack:item.pack,image:item.image}];
     let current=options[0];
     let select=null;
     if(options.length>1){
       select=element('select','mvn-clean-variant');select.setAttribute('aria-label',item.name+' flavour / pack');
       for(const option of options){const o=element('option','',option.pack);o.value=option.sku;select.append(o);}
-      body.append(select);
-    }
+      packSlot.append(select);
+    } else {packSlot.append(pack);}
     const priceBox=element('div','mvn-clean-pricing');
     const giftsText=element('div','mvn-clean-gift','');
     if(!item.gift) giftsText.setAttribute('aria-hidden','true');
@@ -188,7 +190,7 @@
         saving.append(element('span','mvn-clean-save','Save '+rupees(mrp-price)));
       }
       if(!saving.childElementCount){ribbon.textContent=item.gift?'XMAS DEAL':'';ribbon.hidden=!item.gift;}
-      if(saving.childElementCount)priceBox.append(saving);
+      priceBox.append(saving);
       giftsText.hidden=!(item.gift&&hit); if(item.gift&&hit)giftsText.textContent='Included free: '+item.gift.map(g=>g.name).join(' · ');
       const canBuy=!!hit&&(hit.v.stock===null||hit.v.stock>0);
       button.hidden=false;
