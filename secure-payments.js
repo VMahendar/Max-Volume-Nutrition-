@@ -16,7 +16,13 @@
  const requiredHint=document.createElement('p');requiredHint.className='mvn-required-hint';requiredHint.textContent='* Required fields';form.querySelector('.checkout-heading')?.after(requiredHint);
  for(const label of form.querySelectorAll('label')){const control=label.querySelector('input[required]:not([type=checkbox]),textarea[required],select[required]');if(control&&!label.firstChild?.textContent.includes('*'))label.insertBefore(document.createTextNode(' * '),control);}
  const note=document.createElement('p'),review=document.createElement('div');note.id='securePaymentMessage';note.setAttribute('role','status');review.id='securePaymentReview';
- fields.append(legend,emailLabel,termsLabel);preference.parentElement.after(fields);
+ const reviewPrefs=document.createElement('div');reviewPrefs.className='mvn-review-checkout';reviewPrefs.style.cssText='border-top:1px solid #ddd;padding-top:12px;margin-top:12px';
+ const reviewHeading=document.createElement('strong');reviewHeading.textContent='Review requests (optional)';
+ const reviewInfo=document.createElement('p');reviewInfo.textContent='After delivery, MVN may ask for an honest review of a purchase linked to your account. You can turn requests off in My Account.';
+ reviewPrefs.append(reviewHeading,reviewInfo);
+ const reviewChannels={};for(const [channel,label] of [['whatsapp','WhatsApp review requests'],['sms','SMS review requests']]){const wrapper=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.style.width='auto';wrapper.style.cssText='display:flex;align-items:center;gap:8px;min-height:36px';wrapper.append(input,document.createTextNode(label));reviewPrefs.append(wrapper);reviewChannels[channel]=input;}
+ const reviewChoices=()=>({whatsapp:reviewChannels.whatsapp.checked,sms:reviewChannels.sms.checked});
+ fields.append(legend,emailLabel,termsLabel,reviewPrefs);preference.parentElement.after(fields);
  const send=document.getElementById('send'),originalLabel=send.textContent,consent=document.getElementById('leadConsent'),consentText=consent?.nextSibling,originalConsent=consentText?.textContent;
  const notice=form.querySelector('.checkout-message'),noticeSmall=notice?.nextElementSibling;
  let ready=false,busy=false,attempt=null;
@@ -90,10 +96,10 @@
    if(Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);}))throw Error('An item is unavailable or exceeds available stock. Remove or reduce that item in your cart.');
    const snapshot=Object.fromEntries(Object.entries(cart));
    const items=Object.entries(snapshot).map(([key,quantity])=>{const [id,index]=key.split('|');return {variantId:retailVariantIds[id]?.[Number(index)],quantity};});if(!items.length)throw Error('Add products to your cart first.');
-   const customer=checkoutCustomer();
+   const customer=checkoutCustomer(),reviewRequests=reviewChoices();
    const signature=cartSignature(),shipping=retailShippingPaise;
-   const unchanged=()=>cartSignature()===signature&&retailShippingPaise===shipping&&JSON.stringify(checkoutCustomer())===JSON.stringify(customer)&&terms.checked&&!document.getElementById('offerCode').value.trim();
-   const payload={items,customer,acceptedTerms:terms.checked,pricing:'retail'};
+   const unchanged=()=>cartSignature()===signature&&retailShippingPaise===shipping&&JSON.stringify(checkoutCustomer())===JSON.stringify(customer)&&terms.checked&&JSON.stringify(reviewChoices())===JSON.stringify(reviewRequests)&&!document.getElementById('offerCode').value.trim();
+   const payload={items,customer,acceptedTerms:terms.checked,pricing:'retail',reviewRequests};
    const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(payload))))].map(n=>n.toString(16).padStart(2,'0')).join('');
    if(!attempt){try{attempt=JSON.parse(sessionStorage.getItem('mvn-payment-attempt')||'null');}catch{}}
    // Keep the existing valid request key verbatim so retries reconcile the same
