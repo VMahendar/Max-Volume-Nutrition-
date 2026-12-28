@@ -13,6 +13,7 @@ const readyEnv={
  PAYMENTS_ENABLED:'true',PAYMENT_MODE:'live',RAZORPAY_TESTED:'true',LIVE_PAYMENTS_APPROVED:'true',POLICIES_APPROVED:'true',
  RAZORPAY_KEY_ID:'rzp_live_testfixture',RAZORPAY_KEY_SECRET:'testing-only',RAZORPAY_WEBHOOK_SECRET:'testing-only',
  SHIPROCKET_ENABLED:'true',SHIPROCKET_TESTED:'true',SHIPROCKET_EMAIL:'fixture@example.test',SHIPROCKET_PASSWORD:'fixture',SHIPROCKET_PICKUP:'Warehouse',
+ ACCOUNT_EMAIL_ENABLED:'true',RESEND_API_KEY:'fixture-resend-key',ACCOUNT_EMAIL_FROM:'sender@example.test',
  ACCOUNT_EMAIL_VERIFICATION_TESTED:'true',PASSWORD_RESET_TESTED:'true'
 };
 const store={address:'Verified address',supportEmail:'support@example.test',shippingPaise:20000,serviceStates:['Tamil Nadu']};
@@ -23,7 +24,7 @@ test('launch gate only reports ready when every external dependency is explicitl
  const a=evaluateLaunch({env:readyEnv,products:p,store,tax,databaseExists:true});
  assert.equal(a.ready,true);
  assert.equal(a.passed,a.total);
- for(const [field,value]of [['STAGING_MODE','true'],['PERSISTENT_STORAGE_VERIFIED','false'],['OFFSITE_BACKUP_CONFIGURED','false'],['RAZORPAY_TESTED','false'],['SHIPROCKET_TESTED','false'],['PAYMENT_MODE','test'],['CUSTOM_DOMAIN','example.com'],['ACCOUNT_EMAIL_VERIFICATION_TESTED','false']]){
+ for(const [field,value]of [['STAGING_MODE','true'],['PERSISTENT_STORAGE_VERIFIED','false'],['OFFSITE_BACKUP_CONFIGURED','false'],['RAZORPAY_TESTED','false'],['SHIPROCKET_TESTED','false'],['PAYMENT_MODE','test'],['CUSTOM_DOMAIN','example.com'],['ACCOUNT_EMAIL_VERIFICATION_TESTED','false'],['ACCOUNT_EMAIL_ENABLED','false'],['RESEND_API_KEY',''],['ACCOUNT_EMAIL_FROM','']]){
   const report=evaluateLaunch({env:{...readyEnv,[field]:value},products:p,store,tax,databaseExists:true});
   assert.equal(report.ready,false,field+' must block production launch');
  }
@@ -36,6 +37,8 @@ test('missing pack photos and ingredients prevent false production ready; no pro
  assert.equal(report.ready,false);
  assert.ok(report.checks.find(x=>x.id==='pack_photographs').detail.includes('whey-coffee'));
  assert.equal(report.checks.find(x=>x.id==='product_labels').ready,false);
+ assert.match(report.checks.find(x=>x.id==='product_labels').detail,/whey-chocolate.*back, ingredients/);
+ assert.ok(!JSON.stringify(report).includes('fixture-resend-key'));
  assert.ok(!JSON.stringify(report).includes('rzp_live_testfixture'));
  assert.ok(!JSON.stringify(report).includes('fixture@example.test'));
 });
