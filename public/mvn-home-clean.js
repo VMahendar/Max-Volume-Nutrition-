@@ -37,7 +37,6 @@
   // Display exact owner-approved images; cart gift records and prices stay server-owned.
   const imagePath = value => typeof value==='string' && /^\/?assets\/[a-z0-9_.\/-]+$/i.test(value) && !value.includes('..') ? '/'+value.replace(/^\//,'') : null;
   const ownerGift = (name,src) => ({name,src});
-  const shaker=ownerGift('Glob-Tech Shaker','/assets/mvn-globtech-owner-shaker-hd-300.webp');
   const unicornShaker=ownerGift('Unicorn Shaker','/assets/unicorn-pro-series-shakers-cutout.png');
   const oats=ownerGift('MB Oats 50 g','/assets/mvn-owner-mb-oats-50g.webp');
   const massOats=ownerGift('MB Oats 50 g','/assets/mvn-mb-oats-50g-cutout-300.webp');
@@ -49,15 +48,6 @@
     {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass Gainer 3 kg Combo',pack:'3 kg · Double Rich Chocolate',sku:'xmas26-mass-3kg-combo',image:'/assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp',gift:[multi,unicornShaker,massOats,bar]},
     {family:'nitro-mass',brand:'Unicorn Pro Series',name:'Nitro Mass Gainer 5 kg Combo',pack:'5 kg · Double Rich Chocolate',sku:'xmas26-mass-5kg-combo',image:'/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp',gift:[multi,unicornShaker,massOats,bar]}
   ];
-  const globtech=[
-    {family:'globtech-creatine',name:'Creatine Monohydrate',pack:'400 g · Unflavored',sku:'xmas26-globtech-creatine',image:'/assets/globtech-creatine-monohydrate-official.webp',gift:[shaker]},
-    {family:'globtech-crea-pump',name:'Crea Pump',pack:'300 g · Pineapple Charge',sku:'xmas26-globtech-crea-pump',image:'/assets/globtech-crea-pump-official.webp',gift:[shaker,oats,bar]},
-    {family:'globtech-amino',name:'Amino Lean Edge',pack:'300 g · Tropical Guava',sku:'xmas26-globtech-amino',image:'/assets/globtech-amino-lean-edge-official.webp',gift:[shaker,oats,bar]},
-    {family:'globtech-force-1',name:'Force 1 Pineapple Voltage',pack:'400 g · Pineapple Voltage',sku:'xmas26-force-pineapple',image:'/assets/globtech-f1-2-official.webp',gift:[shaker,oats,bar]},
-    {family:'globtech-force-1',name:'Force 1 Red Fusion Berry',pack:'400 g · Red Fusion Berry',sku:'xmas26-force-berry',image:'/assets/globtech-force-1-red-official.webp',gift:[shaker,oats,bar]}
-  ].map(item=>({...item,brand:'Globe-Tech Nutrition'}));
-  const finderTrigger=document.querySelector('[data-mvn-finder-start]');
-  const stackTrigger=byId('mvnOpenCollection');
   const root=element('div'); root.id='mvn-clean-home';
   originalHero.before(root);
   // Remove obsolete banner, carousel, category and teaser nodes, never the cart drawer.
@@ -68,56 +58,18 @@
     document.querySelector('.mvn-learn-home'),byId('mvnHomeReviews'),byId('mvn-static-festive')]
     .forEach(node=>node?.remove());
 
-  const whatsapp = message => 'https://wa.me/917708830513?text='+encodeURIComponent(message);
-  const waLink = (label,message) => {const a=link(label,whatsapp(message));a.target='_blank';a.rel='noopener noreferrer';return a;};
-  const hero=element('section','mvn-clean-hero mvn-hero-four');
-  hero.setAttribute('aria-labelledby','mvn-clean-hero-title');
-  const heroCopy=element('div','mvn-hero-copy');
-  const h1=element('h1','',active?'CHRISTMAS & NEW YEAR SPECIAL':'FUEL YOUR TRAINING.');h1.id='mvn-clean-hero-title';
-  const heroText=element('p','',active?'Authentic supplements + up to 4 FREE GIFTS · Valid through 31 Dec 2026':'Authentic supplements from Unicorn Pro Series and Glob-Tech Nutrition.');
-  const heroActions=element('div','mvn-hero-actions');
-  const heroShop=link(active?'SHOP FESTIVE COMBOS':'SHOP THE COLLECTION',active?'#christmas-combos':'/shop.html',true);
-  heroActions.append(heroShop,link('SHOP ALL','/shop.html'));
-  heroCopy.append(h1,heroText,heroActions);
-  const heroFigure=element('div','mvn-hero-tiles');heroFigure.setAttribute('aria-label','Featured products');
-  for(const [label,src,href] of [
-    ['Potency Whey','/assets/mvn-owner-potency-whey-coffee-5lb.webp','/shop.html?cat=whey'],
-    ['Nitro Mass','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','/shop.html?cat=mass'],
-    ['Creatine','/assets/globtech-creatine-monohydrate-official.webp','/shop.html?cat=creatine'],
-    ['Force 1','/assets/globtech-f1-2-official.webp','/shop.html?cat=pre']
-  ]){
-    const tile=element('a','mvn-hero-tile');tile.href=href;
-    tile.append(photo(src,label,true),element('span','',label));heroFigure.append(tile);
+  const categorySection=element('nav','mvn-quick-categories');
+  categorySection.setAttribute('aria-label','Shop by category');
+  for(const [key,label] of [['whey','Whey'],['mass','Gainers'],['creatine','Creatine'],['pre','Pre-workout']]){
+    const a=element('a','',label);a.href='/shop.html?cat='+key;categorySection.append(a);
   }
-  hero.append(heroCopy,heroFigure);root.append(hero);
-  if(active)hero.classList.add('mvn-clean-seasonal');
-
-  const categorySection=element('section','mvn-clean-section mvn-visual-categories');
-  categorySection.id='shop-by-category';categorySection.setAttribute('aria-labelledby','mvn-category-title');
-  const categoryHeading=element('h2','','SHOP BY GOAL / CATEGORY');categoryHeading.id='mvn-category-title';
-  const categoryGrid=element('div','mvn-category-tiles');
-  const categories=[
-    ['whey','Whey Protein','/assets/mvn-owner-potency-whey-coffee-5lb.webp'],
-    ['mass','Mass Gainers','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'],
-    ['creatine','Creatine','/assets/globtech-creatine-monohydrate-official.webp'],
-    ['pre','Pre-Workout','/assets/globtech-crea-pump-official.webp']
-  ];
-  for(const [key,label,src] of categories){
-    const tile=element('a','mvn-category-tile');
-    tile.href='/shop.html?cat='+key;tile.dataset.category=key;
-    tile.append(photo(src,label),element('span','',label));
-    categoryGrid.append(tile);
-  }
-  categorySection.append(categoryHeading,categoryGrid);
-  const tools=element('div','mvn-category-tools');
-  if(finderTrigger){finderTrigger.textContent='Find my supplement';tools.append(finderTrigger);}
-  if(stackTrigger){stackTrigger.textContent='Build your stack';tools.append(stackTrigger);}
-  if(tools.childElementCount)categorySection.append(tools);
+  root.append(categorySection);
+  for(const a of document.querySelectorAll('a[href="#verify-authenticity"]'))a.href='/certificate.html';
   const section = (id,title,description,viewAll,combos=false) => {
     const s=element('section','mvn-clean-section');s.id=id;
     const heading=element('div','mvn-clean-section-head');const text=element('div');
     const h=element('h2','',title);h.id=id+'-title';s.setAttribute('aria-labelledby',h.id);
-    text.append(h,element('p','',description));heading.append(text);
+    text.append(h);if(description)text.append(element('p','',description));heading.append(text);
     if(viewAll) heading.append(link('VIEW ALL',viewAll));
     const grid=element('div','mvn-clean-grid'+(combos?' mvn-clean-combos':''));
     s.append(heading,grid);root.append(s);return {s,grid};
@@ -176,8 +128,7 @@
     const giftsText=element('div','mvn-clean-gift','');
     if(!item.gift) giftsText.setAttribute('aria-hidden','true');
     const button=element('button','mvn-clean-btn mvn-clean-primary','ADD TO CART');button.type='button';button.disabled=true;
-    const availability=waLink('Order on WhatsApp','Hi Max Volume Nutrition, I would like to enquire about '+item.name+' '+item.pack+'.');
-    availability.classList.add('mvn-card-whatsapp');
+    
     const status=element('p','mvn-clean-status','Checking price and stock…');status.setAttribute('role','status');
     body.append(priceBox,giftsText,button,status);card.append(media,body);grid.append(card);
     let ready=false;
@@ -254,45 +205,38 @@
     });
     const refresh=()=>{ready=true;update();};cardRefreshers.push(refresh);update();return {card,refresh};
   }
-  root.append(categorySection);
   if(active){
-    const comboSection=section('christmas-combos','CHRISTMAS COMBO STACKS','Four free gifts per combo · Ends 31 Dec 2026.','/shop.html?brand=unicorn',true);
-    for(const item of combos)drawCard(item,comboSection.grid);
+    const banner=element('section','mvn-festive-banner');banner.id='christmas-combos';
+    banner.setAttribute('aria-labelledby','mvn-festive-title');
+    const title=element('h1','','CHRISTMAS & NEW YEAR SPECIAL');title.id='mvn-festive-title';
+    const intro=element('div','mvn-festive-heading');intro.append(title,element('p','','Until 31 December 2026'));
+    banner.append(intro);
+    const whey=element('div','mvn-festive-whey');banner.append(whey);
+    drawCard({...combos[0],name:'Potency Whey'},whey);
+    const mass=element('div','mvn-festive-mass');
+    const massHeading=element('h2','','NITRO MASS COMBOS');banner.append(massHeading,mass);
+    for(const [i,item] of combos.slice(1).entries()){
+      const {card}=drawCard({...item,name:i===0?'3 kg':'5 kg'},mass);
+      card.classList.add('mvn-festive-compact');
+    }
+    root.append(banner);
   }
-  const best=section('mvnBestSellersClean','BEST SELLERS',active?'Featured Canadian supplement offers.':'Explore our featured supplements.','/shop');
-  if(active){
-    for(const item of globtech.slice(0,3))drawCard(item,best.grid);
-    const [pineapple,berry]=globtech.slice(3);
-    drawCard({...pineapple,name:'Force 1 Pre-Workout',variants:[pineapple,berry].map(v=>({sku:v.sku,pack:v.pack,image:v.image}))},best.grid);
-  }
-  const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
+  const best=section('mvnBestSellersClean','SHOP THE COLLECTION','','/shop.html');
+  const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-3kg':'assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
   const renderRegularBest=()=>{
-    for(const id of ['potency-whey','nitro-mass','pro-creatine','sturdy-pre']){
+    for(const id of ['potency-whey','nitro-mass','globtech-creatine','globtech-force-1']){
       const p=catalog.find(p=>p.id===id);if(!p)continue;
-      const variants=(p.variants||[]).filter(v=>validPrice(v.pricePaise));
+      const variants=(p.variants||[]).filter(v=>!v.id.startsWith('xmas26-')&&validPrice(v.pricePaise));
       const v=variants.find(v=>v.stock>0&&regularImage(p,v))||variants.find(v=>regularImage(p,v))||variants[0];if(!v)continue;
       drawCard({brand:p.brand,name:p.name,pack:v.label,sku:v.id,image:regularImage(p,v),variants:[v,...variants.filter(other=>other.id!==v.id)].map(v=>({sku:v.id,pack:v.label,image:regularImage(p,v)}))},best.grid);
     }
   };
-  getCatalog().then(products=>{indexCatalog(products);if(!active)renderRegularBest();cardRefreshers.forEach(refresh=>refresh());})
-    .catch(()=>{cardRefreshers.forEach(refresh=>refresh());});
-  const brand=element('section','mvn-clean-section mvn-origin-highlight');
-  brand.setAttribute('aria-labelledby','mvn-origin-title');
-  const brandCopy=element('div');const brandTitle=element('h2','','GLOB-TECH NUTRITION · CANADA');brandTitle.id='mvn-origin-title';
-  brandCopy.append(brandTitle,element('p','','Explore the Canadian performance nutrition range.'),link('SHOP GLOB-TECH','/shop.html?brand=globtech',true));
-  brand.append(brandCopy);root.append(brand);
-  const oldTrust=document.querySelector('.mvn-shop-guide');if(oldTrust)oldTrust.remove();
-  const trust=element('section','mvn-clean-section mvn-authenticity-strip');
-  trust.id='verify-authenticity';
-  trust.append(element('h2','','OFFICIAL DISTRIBUTOR CERTIFICATES'));
-  const trustLinks=element('div','mvn-authenticity-links');
-  for(const [label,href] of [['Unicorn Pro Series · Verify certificate','/certificate.html'],['Globe-Tech Nutrition · Verify certificate','/globtech-certificate.html'],['Know your supplement · Read the blog','/blog']]){
-    const a=element('a','',label);a.href=href;trustLinks.append(a);
-  }
-  trust.append(trustLinks);root.append(trust);
-
+  getCatalog().then(products=>{indexCatalog(products);renderRegularBest();cardRefreshers.forEach(refresh=>refresh());})
+    .catch(()=>{cardRefreshers.forEach(refresh=>refresh());best.grid.append(element('p','','Catalogue temporarily unavailable. Please open Shop.'));});
+  document.querySelector('.mvn-shop-guide')?.remove();
+  byId('mvnApprovedWholesaleTitle')?.closest('section')?.remove();
+  // All certificate, wholesale and account pages remain available through navigation.
   // Keep one customer-facing WhatsApp support link, not a purchase shortcut.
-  // The existing cart checkout still uses WhatsApp for order confirmation.
   for(const a of document.querySelectorAll('footer a[href^="https://wa.me/"]')){
     a.href='/support.html';a.textContent='Order support';
   }
@@ -302,10 +246,7 @@
   const path=document.createElementNS(ns,'path');path.setAttribute('fill','currentColor');path.setAttribute('d','M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.5 14.8l-.3-.2-2.7.7.7-2.6-.2-.4A8.1 8.1 0 0 1 12 3.9Zm-3.3 4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.6l-.8-1.7Z');svg.append(path);floating.append(svg);document.body.append(floating);
   // Stop festive sales at midnight IST, including already-open tabs.
   if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{
-    byId('christmas-combos')?.remove();best.grid.replaceChildren();const bestCopy=best.s.querySelector('p');if(bestCopy)bestCopy.textContent='Explore our featured supplements.';renderRegularBest();cardRefreshers.forEach(refresh=>refresh());
-    hero.classList.remove('mvn-clean-seasonal');h1.textContent='Fuel your training.';
-    heroText.textContent='Explore authentic supplements, current prices and pack details.';
-    heroShop.textContent='SHOP THE COLLECTION';heroShop.href='/shop.html';for(const a of document.querySelectorAll('.mvn-festive-combo-link')){a.href='/shop';a.textContent='Shop offers';}
-    for(const a of document.querySelectorAll('.mvn-emblem-panel a[href="/#christmas-combos"]')){a.href='/shop.html';a.textContent='Shop offers';}
+    byId('christmas-combos')?.remove();
+    for(const a of document.querySelectorAll('.mvn-festive-combo-link,.mvn-emblem-panel a[href="#christmas-combos"]')){a.href='/shop.html';a.textContent='Shop all';}
   },delay+1000);}
 })();
