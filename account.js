@@ -72,7 +72,7 @@ async function refresh(){
   form.elements.personalizeShopping.checked=response.personalizationConfigured&&!draft;
   renderShoppingFollowUp(response.shoppingFollowUp);
   if(location.hash==='#marketingTitle'||location.hash==='#shoppingFollowUp'){
-    document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
+    const target=document.getElementById(location.hash.slice(1));if(target?.closest('details'))target.closest('details').open=true;target?.scrollIntoView({block:'start'});
   }
 
   let saved;
@@ -122,6 +122,7 @@ for(const name of ['register','login','password']){
     event.preventDefault();
     const form=event.currentTarget;
     const data=formObject(form);
+    if(name==='register'){data.acceptedTerms=form.elements.acceptedTerms.checked;data.marketingEmail=form.elements.marketingEmail.checked;}
     const button=event.submitter||form.querySelector('button[type="submit"]');
     void perform(button,async()=>{
       await api('/api/'+name,data);
