@@ -40,7 +40,7 @@
   const unicornShaker=ownerGift('Unicorn Shaker','/assets/unicorn-pro-series-shakers-cutout.png');
   const oats=ownerGift('MB Oats 50 g','/assets/mvn-owner-mb-oats-50g.webp');
   const massOats=ownerGift('MB Oats 50 g','/assets/mvn-mb-oats-50g-cutout-300.webp');
-  const bar=ownerGift('MB Protein Bar · 20 g protein','/assets/mvn-mb-protein-bar-cutout-300.webp');
+  const bar=ownerGift('MB Protein Bar · 20 g protein','/assets/mvn-owner-mb-bar-choco-almond.webp');
   const multi=ownerGift('Musclevite Multivitamin','/assets/mvn-owner-musclevite-60-tabs.webp');
   const creatineGift=ownerGift('Unicorn Pro Creatine 100 g','/assets/mvn-owner-pro-creatine-blueberry-100g.png');
   const combos=[
@@ -59,11 +59,15 @@
     .forEach(node=>node?.remove());
 
   const categorySection=element('nav','mvn-quick-categories');
-  categorySection.setAttribute('aria-label','Shop by category');
-  for(const [key,label] of [['whey','Whey'],['mass','Gainers'],['creatine','Creatine'],['pre','Pre-workout']]){
-    const a=element('a','',label);a.href='/shop.html?cat='+key;categorySection.append(a);
+  categorySection.id='shop-by-category';categorySection.setAttribute('aria-label','Shop by category');
+  for(const [key,label,src] of [
+    ['whey','Whey','/assets/mvn-owner-potency-whey-coffee-5lb.webp'],
+    ['mass','Gainers','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'],
+    ['creatine','Creatine','/assets/globtech-creatine-monohydrate-official.webp'],
+    ['pre','Pre-workout','/assets/globtech-f1-2-official.webp']
+  ]){
+    const a=element('a','mvn-category-shortcut');a.href='/shop.html?cat='+key;a.append(photo(src,label),element('span','',label));categorySection.append(a);
   }
-  root.append(categorySection);
   for(const a of document.querySelectorAll('a[href="#verify-authenticity"]'))a.href='/certificate.html';
   const section = (id,title,description,viewAll,combos=false) => {
     const s=element('section','mvn-clean-section');s.id=id;
@@ -221,6 +225,7 @@
     }
     root.append(banner);
   }
+  root.append(categorySection);
   const best=section('mvnBestSellersClean','SHOP THE COLLECTION','','/shop.html');
   const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-3kg':'assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
   const renderRegularBest=()=>{
