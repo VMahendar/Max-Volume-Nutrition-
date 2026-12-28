@@ -87,7 +87,7 @@ function finderPackFacts(v){
  return {size,flavour};
 }
 function finderStock(v){return v.stock===0?'out':v.stock>0&&Number.isFinite(v.price)?'stock':'confirm'}
-function finderStockLabel(v){return !finderLive?'':({stock:'In stock',out:'Out of stock',confirm:'Confirm availability'})[finderStock(v)]}
+function finderStockLabel(v){return !finderLive?'':({stock:'In stock',out:'Out of stock',confirm:'Temporarily unavailable'})[finderStock(v)]}
 function matchesFinder(p,v){
  if(!finder)return true;
  const budget=finderBudget.valueAsNumber;
@@ -168,7 +168,7 @@ function getItem(k){if(!/^[a-z0-9-]+\|[0-9]+$/.test(k))return null;const [id,i]=
 cart=Object.fromEntries(Object.entries(cart).filter(([k,v])=>/^[a-z0-9-]+\|[0-9]+$/.test(k)&&Number.isSafeInteger(v)&&v>0&&v<=999));
 function persist(){try{localStorage.setItem("mvn-cart-v2",JSON.stringify(cart))}catch{}drawCart()}
 function packCartQuantity(variantId){return Object.entries(cart).reduce((sum,[key,qty])=>{const [id,i]=key.split('|');return sum+(retailVariantIds[id]?.[Number(i)]===variantId?qty:0)},0)}
-function cartLimit(v){return Number.isSafeInteger(v.stock)?Math.min(100,Math.max(0,v.stock)):100}
+function cartLimit(v){return Number.isSafeInteger(v.stock)?Math.min(99,Math.max(0,v.stock)):0}
 async function addVerifiedPack(variantId,quantity=1,expectedPrice){
  await refreshRetailPrices();
  const pack=purchasedPack(variantId);
@@ -498,9 +498,9 @@ for(const [k,qty] of Object.entries(cart)){
  const image=coverImage(p,k.split('|')[1]);
  const photo=image?'<img class="cart-pack-photo" src="'+safe(image)+'" alt="" width="64" height="64" style="flex:none;object-fit:contain">':'';
  html+='<div class="row"><div style="display:flex;align-items:center;gap:12px">'+photo+
-  '<div><b>'+safe(p.name)+'</b><small>'+safe(mvnDisplayPackWeight(v.label))+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Stock and gifts confirmed by our team':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
+  '<div><b>'+safe(p.name)+'</b><small>'+safe(mvnDisplayPackWeight(v.label))+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Temporarily unavailable':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
   '<div class="qty"><button data-minus="'+k+'" aria-label="Decrease quantity">−</button><span>'+qty+
-  '</span><button data-plus="'+k+'" aria-label="Increase quantity"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button><strong>'+money(v.price*qty)+'</strong></div></div>';
+  '</span><button data-plus="'+k+'" aria-label="Increase quantity"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button><strong>'+money(v.price*qty)+'</strong><button type="button" data-remove-invalid="'+safe(k)+'" aria-label="Remove '+safe(p.name)+'">Remove</button></div></div>';
 }
 const items=$("items");
 items.innerHTML=window.mvnSafeHTML(html);
@@ -509,7 +509,7 @@ for(const img of items.querySelectorAll(".cart-pack-photo")){
  if(img.complete&&!img.naturalWidth)img.remove();
 }
 $("cart-totals").innerHTML=window.mvnSafeHTML(n?'<div><span>Subtotal</span><b>'+money(subtotal)+'</b></div>'+(discount?'<div><span>Offer savings</span><b>−'+money(discount)+'</b></div><div><span>Products total</span><b>'+money(total)+'</b></div>':''):"");
-$("send").disabled=!n||Object.entries(cart).some(([k,qty])=>{const item=getItem(k);return item&&qty>cartLimit(item.v)});
+$("send").disabled=!n||Object.entries(cart).some(([k,qty])=>{const item=getItem(k);return !item||qty>cartLimit(item.v)});
 document.querySelectorAll("[data-remove-invalid]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.removeInvalid];persist()});
 document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{const k=b.dataset.minus;cart[k]-=1;if(cart[k]<=0)delete cart[k];persist()});
 document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{const k=b.dataset.plus;const item=getItem(k);if(item&&cart[k]<cartLimit(item.v)){cart[k]++;persist()}});
@@ -657,7 +657,7 @@ document.addEventListener('mvn:finder-add',async ({detail})=>{
  try{
   await refreshRetailPrices();
   const pack=purchasedPack(variantId);
-  if(!pack||(!(pack.v.stock>0)&&!(allowUnknown&&pack.v.stock===null)))throw Error('This pack is unavailable now. Please check stock.');
+  if(!pack||!(pack.v.stock>0))throw Error('This pack is unavailable now. Please check stock.');
   if(Math.round(pack.v.price*100)!==pricePaise)throw Error('The price changed. Rerun the quiz for the current price.');
   const key=pack.p.id+'|'+pack.i;
   const otherQuantity=Object.entries(cart).reduce((total,[item,quantity])=>{
