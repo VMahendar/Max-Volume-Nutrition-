@@ -126,3 +126,22 @@ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-hom
 #mvn-clean-home .mvn-quick-categories{margin:14px 0 0;gap:8px;border-bottom:0}
 #mvn-clean-home .mvn-quick-categories .mvn-category-shortcut{display:flex;flex-direction:column;align-items:center;gap:5px;background:#fafafa;border:1px solid #e8e8e8;padding:6px 3px 10px;border-radius:5px}
 #mvn-clean-home .mvn-quick-categories .mvn-category-shortcut img{display:block;width:100%;height:clamp(50px,7vw,90px);object-fit:contain;object-position:center;transform:none;max-width:none}
+
+/* Override the legacy homepage-only rules that hid navigation and stretched gift rows. */
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #shop-by-category.mvn-quick-categories {
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;position:static!important;visibility:visible!important;height:auto!important;max-height:none!important;width:100%!important;overflow:visible!important;margin:14px 0 0!important;padding:0!important;gap:8px!important;
+}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #shop-by-category .mvn-category-shortcut {display:flex!important;visibility:visible!important;min-width:0!important;text-align:center!important;justify-content:center!important;position:static!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #shop-by-category .mvn-category-shortcut img {display:block!important;width:100%!important;height:clamp(52px,8vw,90px)!important;object-fit:contain!important;object-view-box:none!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-name{font-size:clamp(30px,5.8vw,62px)!important;line-height:.98!important;min-height:0!important;align-self:start!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-gift-group{height:auto!important;min-height:0!important;max-height:none!important;grid-auto-rows:auto!important;grid-template-rows:auto auto!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start!important;align-content:start!important;justify-items:stretch!important;gap:3px!important;padding:7px!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-gift-heading{grid-column:1/-1!important;min-height:0!important;height:auto!important;padding:2px 0!important;margin:0!important;font-size:13px!important;text-align:left!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-gift-group figure{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:2px!important;gap:3px!important;align-items:center!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-gift-group figure img{height:54px!important;width:100%!important;max-height:54px!important;object-fit:contain!important;transform:none!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-gift-group figcaption{min-height:0!important;line-height:1.15!important;font-size:10px!important;margin:0!important;text-align:center!important}
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-unicorn-single-shaker{object-view-box:inset(0% 51.04% 0% 8.53%)!important;clip-path:inset(0 0 0 0)!important}
+@media(max-width:760px){
+ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-name{font-size:clamp(27px,7.8vw,44px)!important}
+ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-whey .mvn-clean-card .mvn-clean-gift-group figure img{height:44px!important;max-height:44px!important}
+ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #shop-by-category .mvn-category-shortcut{font-size:11px!important;white-space:normal!important}
+}
