@@ -94,7 +94,16 @@ export function captureReviewDelivery(C,kind,sourceId,now=Date.now()){
   userId=p.user_id;productIds=[p.product_id];delivered=Date.parse(p.delivered+'T12:00:00+05:30');
  }else if(kind==='order'){
   const o=C.db.prepare("SELECT * FROM orders WHERE id=? AND status='paid' AND fulfilment='delivered'").get(sourceId);if(!o?.user_id)return;
-  userId=o.user_id;const variants=new Set(JSON.parse(o.payload).lines.map(l=>l.variantId));
+  userId=o.user_id;const order=JSON.parse(o.payload),choice=order.reviewRequests;
+  if(choice){
+   if(!choice.whatsapp&&!choice.sms)return;
+   const current=C.db.prepare('SELECT * FROM review_request_consent WHERE user_id=?').get(userId);
+   const orderPhone=phone(order.customer.phone);
+   if(current&&current.updated>=o.created){if(current.phone!==orderPhone||!(choice.whatsapp&&current.whatsapp||choice.sms&&current.sms))return;}
+   else {const user=C.db.prepare('SELECT email FROM users WHERE id=? AND role<>?').get(userId,'admin');if(!user||user.email!==String(order.customer.email).toLowerCase())return;
+    saveReviewConsent(C,userId,{email:user.email,phone:orderPhone,whatsapp:choice.whatsapp,sms:choice.sms,explicitConsent:true,evidence:'Customer chose review messages at checkout for '+o.id+'.'},now);}
+  }
+  const variants=new Set(order.lines.map(l=>l.variantId));
   productIds=C.catalogue(null).filter(p=>p.variants.some(v=>variants.has(v.id))).map(p=>p.id);delivered=now;
  }else fail(400,'Invalid completed purchase source.');
  for(const productId of productIds)C.db.prepare('INSERT OR IGNORE INTO review_request_events(id,source_kind,source_id,user_id,product_id,delivered,created,token) VALUES(?,?,?,?,?,?,?,?)').run(digest(kind+'|'+sourceId+'|'+productId),kind,sourceId,userId,productId,nowIso(delivered),nowIso(now),token());
@@ -108,6 +117,7 @@ export function enqueueReviewRequests(C,now=Date.now()){
   if(!consent||!sourceValid(C,e)||submitted(C,e))continue;
   for(const channel of ['whatsapp','sms']){
    if(!consent[channel])continue;
+   if(e.source_kind==='order'){const o=C.db.prepare('SELECT payload FROM orders WHERE id=?').get(e.source_id);const selected=o&&JSON.parse(o.payload).reviewRequests;if(selected&&!selected[channel])continue;}
    const initial=C.db.prepare("SELECT * FROM review_request_outbox WHERE event_id=? AND channel=? AND stage='request'").get(e.id,channel);
    const stage=initial?'reminder':'request';
    if(initial&&(!['accepted','sent','delivered','read'].includes(initial.status)||now-Date.parse(initial.accepted)<5*DAY))continue;
