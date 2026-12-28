@@ -197,11 +197,12 @@
       const canBuy=!!hit&&hit.v.stock>0;
       button.hidden=false;
       button.disabled=!canBuy;
-      button.textContent=ready&&!(hit?.v.stock>0)?'OUT OF STOCK':'ADD TO CART';
+      const confirmedStock=Number.isInteger(hit?.v.stock)&&hit.v.stock>=0;
+      button.textContent=ready&&!canBuy?(confirmedStock?'OUT OF STOCK':'STOCK TO CONFIRM'):'ADD TO CART';
       if(!ready)setStatus('Checking price and stock…');
       else if(canBuy)setStatus('');
-      else if(!(hit?.v.stock>0))setStatus('Currently unavailable.');
-      else setStatus('Currently unavailable.');
+      else if(confirmedStock)setStatus('Currently unavailable.');
+      else setStatus(item.gift?'Gift stock confirmation required.':'Stock confirmation required.');
     };
     if(select)select.addEventListener('change',update);
     button.addEventListener('click',async()=>{
@@ -236,8 +237,8 @@
   const headline=element('h1','','');headline.id='mvn-sale-title';hero.setAttribute('aria-labelledby',headline.id);
   const heroDetails=element('p','mvn-sale-details'),heroValues=element('div','mvn-sale-values'),heroCta=link('SHOP SALE OFFERS','#christmas-combos',true);
   heroCopy.append(headline,heroDetails,heroValues,heroCta);
-  const heroPhoto=(src,alt,cls)=>{const img=photo(src,alt,true);img.classList.add(cls);return img;};
-  const normalHeroPics=()=>{const primary=heroPhoto(combos[0].image,'Potency Whey','mvn-sale-pack');primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer','mvn-sale-pack')];};
+  const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(cls);if(fallback){img.addEventListener('error',()=>{img.src=fallback;},{once:true});}return img;};
+  const normalHeroPics=()=>{const primary=heroPhoto('/assets/mvn-hero-whey-cutout.png','Potency Whey','mvn-sale-pack',combos[0].image);primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer','mvn-sale-pack')];};
   let visualSeasonal=null;
   const drawHero=()=>{
     const seasonal=Date.now()<END;
@@ -245,7 +246,7 @@
     heroDetails.textContent=seasonal?'Choose a whey or gainer bundle. Each includes a free shaker, protein bar and oats. Ends 31 December 2026.':'Explore authentic whey, mass gainers, creatine and training essentials.';
     heroCta.textContent=seasonal?'SHOP SALE OFFERS':'SHOP ALL PRODUCTS';heroCta.href=seasonal?'#christmas-combos':'/shop.html';
     visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());
-      if(seasonal){const gifts=element('div','mvn-sale-hero-gifts');for(const gift of [unicornShaker,oats,bar])gifts.append(heroPhoto(gift.src,gift.name,'mvn-sale-gift'));heroScene.append(gifts);}}
+      if(seasonal){const gifts=element('div','mvn-sale-hero-gifts');for(const [gift,cutout] of [[unicornShaker,unicornShaker.src],[oats,'/assets/mvn-mb-oats-50g-cutout-300.webp'],[bar,'/assets/mvn-mb-protein-bar-cutout-300.webp']])gifts.append(heroPhoto(cutout,gift.name,'mvn-sale-gift',cutout===gift.src?null:gift.src));heroScene.append(gifts);}}
     heroValues.replaceChildren();
     if(!seasonal)return;
     for(const item of combos){
@@ -259,7 +260,7 @@
       amounts.append(element('strong','','Now '+rupees(price)));
       if(validPrice(mrp)&&mrp>price)amounts.append(element('span','mvn-sale-saving','Save '+rupees(mrp-price)));
       row.append(amounts);
-      if(!(hit.v.stock>0))row.append(element('small','mvn-sale-stock','Currently unavailable'));
+      if(!(hit.v.stock>0))row.append(element('small','mvn-sale-stock',Number.isInteger(hit.v.stock)?'Currently unavailable':'Gift stock confirmation required'));
       heroValues.append(row);
     }
     if(!heroValues.childElementCount)heroValues.append(element('p','','Checking current offers…'));
