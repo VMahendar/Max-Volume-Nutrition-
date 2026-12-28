@@ -242,7 +242,7 @@
     root.append(banner);
   }
   // Small trust strip and brand links; no changes to catalog or fulfilment.
-  const trust=element('nav','mvn-trust-strip');trust.setAttribute('aria-label','Store information');
+  const trust=element('nav','mvn-trust-strip');trust.id='mvnStoreTrust';trust.setAttribute('aria-label','Store information');
   for(const [label,href,d] of [
     ['Authenticity','/certificate.html','M12 3 4 6v6c0 4 3.5 7 8 9 4.5-2 8-5 8-9V6L12 3Zm-4 9 3 3 5-6'],
     ['Delivery info','/support.html','M3 5h12v12H3zM15 9h3l3 4v4h-6M6 17v3m12-3v3'],

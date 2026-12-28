@@ -38,7 +38,10 @@ test('decluttered festive homepage: one banner, three combos, four regular cards
  const {document,events}=fixture(Date.parse('2026-12-21T12:00:00+05:30'));
  await new Promise(resolve=>setImmediate(resolve));
  const root=document.getElementById('mvn-clean-home');
- assert.deepEqual(root.children.map(x=>x.id),['shop-by-category','christmas-combos','mvnBestSellersClean']);
+ assert.deepEqual(root.children.map(x=>x.id),['shop-by-category','christmas-combos','mvnStoreTrust','mvnBestSellersClean','mvnTopBrands']);
+ assert.equal(document.getElementById('mvnStoreTrust').querySelectorAll('a').length,4);
+ assert.equal(document.getElementById('mvnTopBrands').querySelector('h2').textContent,'TOP BRANDS');
+ assert.equal(document.getElementById('mvnTopBrands').querySelectorAll('.mvn-brand-entry').length,2);
  assert.equal(root.querySelector('h1').textContent,'CHRISTMAS & NEW YEAR SPECIAL');
  assert.equal(root.querySelectorAll('.mvn-category-shortcut').length,4);
  const combos=document.getElementById('christmas-combos').querySelectorAll('.mvn-clean-card');
