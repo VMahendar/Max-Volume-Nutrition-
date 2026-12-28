@@ -18,9 +18,10 @@
  const send=document.getElementById('send'),originalLabel=send.textContent,consent=document.getElementById('leadConsent'),consentText=consent?.nextSibling,originalConsent=consentText?.textContent;
  const notice=form.querySelector('.checkout-message'),noticeSmall=notice?.nextElementSibling;
  let ready=false,busy=false,attempt=null;
+ preference.replaceChildren(option);preference.value=option.value;
  const online=()=>preference.value==='secure-online';
  function mode(){fields.hidden=!online();email.disabled=terms.disabled=!online();send.textContent=online()?'REVIEW SECURE PAYMENT →':originalLabel;if(notice)notice.hidden=online();if(noticeSmall?.tagName==='SMALL')noticeSmall.hidden=online();if(consentText&&originalConsent)consentText.textContent=online()?' I understand Max Volume Nutrition will save my order and delivery details to process this purchase. This does not subscribe me to marketing messages.':originalConsent;review.replaceChildren();}
- preference.addEventListener('change',mode);
+ preference.addEventListener('change',mode);mode();
  form.addEventListener('input',()=>review.replaceChildren());
  const format=paise=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(paise/100);
  async function api(path,body,headers={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});const b=await r.json();if(!r.ok)throw Error(b.error||'Request failed.');return b;}
@@ -28,10 +29,10 @@
  function remember(order){try{localStorage.setItem('mvn-order',JSON.stringify({id:order.id,token:order.token}));}catch{}}
  async function openPayment(order,customer,snapshot){
   busy=true;send.disabled=true;review.querySelector('button').disabled=true;note.textContent='Opening Razorpay. Enter payment details only inside the secure provider window.';
-  const unlock=()=>{busy=false;send.disabled=!Object.keys(cart).length;const button=review.querySelector('button');if(button)button.disabled=false;};
+  const unlock=()=>{busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});const button=review.querySelector('button');if(button)button.disabled=false;};
   try{
    await sdk();
-   const payment=new window.Razorpay({key:order.key,amount:order.amount,currency:order.currency,order_id:order.providerOrderId,name:'Max Volume Nutrition',description:order.id,prefill:{name:customer.name,email:customer.email,contact:customer.phone},theme:{color:'#1859ea'},
+   const payment=new window.Razorpay({key:order.key,amount:order.amount,currency:order.currency,order_id:order.providerOrderId,name:'Max Volume Nutrition',description:order.id,prefill:{name:customer.name,email:customer.email,contact:customer.phone},theme:{color:'#BF9964'},
     handler:async response=>{
      try{const verified=await api('/api/verify',{id:order.id,token:order.token,...response});if(verified.status!=='paid')throw Error('Payment confirmation is pending. Contact the store before paying again.');
       for(const [key,quantity] of Object.entries(snapshot)){if(cart[key]){cart[key]-=quantity;if(cart[key]<=0)delete cart[key];}}persist();review.replaceChildren();note.textContent='Payment verified. Order '+order.id+'. Delivery updates will appear in your account or can be requested from the store.';attempt=null;try{sessionStorage.removeItem('mvn-payment-attempt');}catch{}
@@ -42,12 +43,14 @@
   }catch(error){note.textContent=error.message+' Order '+order.id;unlock();}
  }
  form.addEventListener('submit',async event=>{
-  if(!online())return;event.preventDefault();event.stopImmediatePropagation();if(busy||!ready||!form.reportValidity())return;
-  if(document.getElementById('offerCode').value.trim()){note.textContent='Offer-code orders currently use WhatsApp confirmation. Choose a WhatsApp payment preference to keep your offer.';return;}
+  if(!online())return;event.preventDefault();event.stopImmediatePropagation();if(busy||!form.reportValidity())return;
+  if(document.getElementById('offerCode').value.trim()){note.textContent='Offer codes cannot yet be applied to online payments. Remove the code to continue, or contact MVN support for help with your offer.';return;}
   busy=true;send.disabled=true;review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
   try{
    const response=await fetch('/api/retail/catalog',{cache:'no-store'});if(!response.ok)throw Error('Current payment readiness could not be checked.');const current=await response.json();if(current.paymentReady!==true)throw Error('Online payments are unavailable. No payment has been taken.');
-   const snapshot=Object.fromEntries(Object.entries(cart).filter(([key])=>getItem(key)));
+   await refreshRetailPrices();drawCart();
+   if(Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);}))throw Error('An item is unavailable or exceeds available stock. Remove or reduce that item in your cart.');
+   const snapshot=Object.fromEntries(Object.entries(cart));
    const items=Object.entries(snapshot).map(([key,quantity])=>{const [id,index]=key.split('|');return {variantId:retailVariantIds[id]?.[Number(index)],quantity};});if(!items.length)throw Error('Add products to your cart first.');
    const customer=Object.fromEntries([['name','customerName'],['phone','customerPhone'],['address','customerAddress'],['city','customerCity'],['state','customerState'],['pincode','customerPincode']].map(([key,id])=>[key,document.getElementById(id).value.trim()]));customer.email=email.value.trim();
    const payload={items,customer,acceptedTerms:terms.checked,pricing:'retail'};
@@ -61,6 +64,6 @@
   }catch(error){note.textContent=error.message;}
   finally{busy=false;send.disabled=!Object.keys(cart).length;}
  },true);
- fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();if(data.paymentReady===true){ready=true;preference.append(option);}}).catch(()=>{});
+ fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();if(data.paymentReady===true){ready=true;preference.replaceChildren(option);preference.value=option.value;mode();}}).catch(()=>{});
  fetch('/api/session',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.user){email.value=data.user.email;email.readOnly=true;}}).catch(()=>{});
 })();
