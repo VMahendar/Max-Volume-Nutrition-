@@ -6,13 +6,15 @@
  const option=document.createElement('option');option.value='secure-online';option.textContent='Pay securely online with Razorpay';
  const fields=document.createElement('fieldset');fields.hidden=true;fields.className='secure-payment-fields';
  const legend=document.createElement('legend');legend.textContent='Secure online payment';
- const emailLabel=document.createElement('label');emailLabel.textContent='Email for your order';
+ const emailLabel=document.createElement('label');emailLabel.textContent='Email for your order *';
  const email=document.createElement('input');email.type='email';email.autocomplete='email';email.maxLength=199;email.required=true;email.disabled=true;email.id='paymentEmail';emailLabel.append(email);
  const termsLabel=document.createElement('label'),terms=document.createElement('input');terms.type='checkbox';terms.required=true;terms.disabled=true;terms.id='paymentTerms';terms.style.width='auto';
  termsLabel.append(terms,document.createTextNode(' I accept the '));
  for(const [index,[label,href]] of [['Terms','terms.html'],['Shipping policy','shipping.html'],['Returns policy','returns.html']].entries()){
   if(index)termsLabel.append(document.createTextNode(' · '));const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener noreferrer';termsLabel.append(a);
  }
+ const requiredHint=document.createElement('p');requiredHint.className='mvn-required-hint';requiredHint.textContent='* Required fields';form.querySelector('.checkout-heading')?.after(requiredHint);
+ for(const label of form.querySelectorAll('label')){const control=label.querySelector('input[required]:not([type=checkbox]),textarea[required],select[required]');if(control&&!label.firstChild?.textContent.includes('*'))label.insertBefore(document.createTextNode(' * '),control);}
  const note=document.createElement('p'),review=document.createElement('div');note.id='securePaymentMessage';note.setAttribute('role','status');review.id='securePaymentReview';
  fields.append(legend,emailLabel,termsLabel);preference.parentElement.after(fields);
  const send=document.getElementById('send'),originalLabel=send.textContent,consent=document.getElementById('leadConsent'),consentText=consent?.nextSibling,originalConsent=consentText?.textContent;
@@ -32,7 +34,7 @@
   Object.assign(send.style,{width:'100%',minHeight:'48px',display:'flex',alignItems:'center',justifyContent:'center',background:'#111',color:'#fff',margin:'0'});
   Object.assign(note.style,{margin:'0',fontSize:'13px',overflowWrap:'anywhere'});
   Object.assign(review.style,{fontSize:'13px',overflowWrap:'anywhere'});
-  bar.append(note,send,review);drawer.append(bar);
+  const reassurance=document.createElement('p');reassurance.className='mvn-payment-reassurance';reassurance.append(document.createTextNode('Secure payment via Razorpay · '));const support=document.createElement('a');support.href='/support.html';support.textContent='Need help?';reassurance.append(support);bar.append(note,send,reassurance,review);drawer.append(bar);
  }else send.after(note,review);
  note.setAttribute('aria-live','polite');
  function reveal(element){element.scrollIntoView({block:'nearest'});}
