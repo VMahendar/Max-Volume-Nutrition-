@@ -34,29 +34,30 @@ function fixture(now){
  runInNewContext(source,{document,Date:Clock,Intl,AbortSignal,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},fetch:async url=>({ok:true,json:async()=>url.includes('/api/reviews')?{reviews:[]}:{tier:'retail',products}}),setTimeout:()=>1,clearTimeout:()=>{}});
  return {document,events,body};
 }
-test('decluttered festive homepage: three combos, four featured cards and exactly one cart event per selection',async()=>{
+test('decluttered festive homepage: one banner, three combos, four regular cards and exactly one cart event per selection',async()=>{
  const {document,events}=fixture(Date.parse('2026-12-21T12:00:00+05:30'));
  await new Promise(resolve=>setImmediate(resolve));
  const root=document.getElementById('mvn-clean-home');
- assert.deepEqual(root.children.map(x=>x.id),['','christmas-combos','shop-by-category','mvnBestSellersClean','verify-authenticity']);
- assert.equal(root.querySelector('h1').textContent,'TRAIN WITH INTENT.');
- assert.equal(root.querySelector('.mvn-hero-actions').children[0].href,'/shop.html');
- assert.equal(root.querySelectorAll('.mvn-category-tile').length,4);
+ assert.deepEqual(root.children.map(x=>x.id),['christmas-combos','shop-by-category','mvnBestSellersClean']);
+ assert.equal(root.querySelector('h1').textContent,'CHRISTMAS & NEW YEAR SPECIAL');
+ assert.equal(root.querySelectorAll('.mvn-category-shortcut').length,4);
  const combos=document.getElementById('christmas-combos').querySelectorAll('.mvn-clean-card');
  const imports=document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card');
  assert.equal(combos.length,3);assert.equal(imports.length,4);
  const cards=[...combos,...imports];
- assert.deepEqual(cards.map(c=>c.querySelectorAll('figure').length),[4,4,4,1,3,3,3]);
+ assert.deepEqual(cards.map(c=>c.querySelectorAll('figure').length),[4,4,4,0,0,0,0]);
  assert.match(combos[0].textContent,/₹4,600.*₹8,599/);
  assert.match(combos[1].textContent,/₹2,099.*₹4,299/);
  assert.match(combos[2].textContent,/₹3,099.*₹6,580/);
  assert.match(combos[2].textContent,/52% OFF/);
  for(const card of cards){assert.equal(card.querySelector('button').textContent,'ADD TO CART');assert.equal(card.querySelector('button').disabled,false);assert.equal(card.querySelector('.mvn-card-whatsapp'),null);assert.equal(card.querySelector('.mvn-clean-status').hidden,true);}
  for(const img of root.querySelectorAll('img')){assert.ok(img.src,'no empty src');assert.ok(existsSync('public'+img.src),img.src);}
- const force=imports[3].querySelector('select');force.value='xmas26-force-berry';force.listeners.change();
+ const force=imports[3].querySelector('select');force.value='globtech-force-berry';force.listeners.change();
  assert.match(imports[3].textContent,/Red Fusion Berry/);
  const buy=imports[3].querySelector('button');await buy.listeners.click();
- assert.equal(events[0].type,'mvn:finder-add');assert.equal(events[0].detail.variantId,'xmas26-force-berry');assert.equal(events[0].detail.pricePaise,259900);
+ assert.equal(events[0].type,'mvn:finder-add');assert.equal(events[0].detail.variantId,'globtech-force-berry');assert.equal(events[0].detail.pricePaise,260000);
+ await combos[0].querySelector('button').listeners.click();
+ assert.equal(events.length,2);assert.equal(events[1].detail.variantId,'xmas26-whey-coffee-combo');assert.equal(events[1].detail.pricePaise,460000);
  assert.equal(document.getElementById('full-collection'),null);
  assert.equal(document.getElementById('mvn-christmas-offers'),null);
  assert.equal(document.getElementById('mvn-force-landscape'),null);
