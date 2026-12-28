@@ -31,16 +31,17 @@ export function evaluateLaunch({env={},products=[],store={},tax={},databaseExist
   return !verified(image);
  }).map(({p,v})=>p.name+' / '+v.label);
  add('pack_photographs',all.length>=8&&missingImages.length===0,missingImages.length?missingImages.join('; '):'All current variants have a verified current pack image');
- const missingGallery=all.filter(({p,v})=>{
+ const missingGallery=all.flatMap(({p,v})=>{
   const gallery=Object.hasOwn(v,'images')?v.images:p.images;
-  if(!Array.isArray(gallery))return true;
-  const labels=gallery.map(x=>typeof x==='object'&&x?String(x.label||'').toLowerCase():'');
-  return !['front','back','ingredients'].every(required=>labels.some(label=>label.includes(required)));
- }).map(({p,v})=>p.name+' / '+v.label);
- add('product_labels',all.length>=8&&missingGallery.length===0,'Pack-specific front, back and ingredient-label photos confirmed for all variants');
+  const labels=Array.isArray(gallery)?gallery.filter(x=>typeof x==='object'&&x&&verified(x.src)).map(x=>String(x.label||'').toLowerCase()):[];
+  const missing=['front','back','ingredients'].filter(required=>!labels.some(label=>label.includes(required)));
+  return missing.length?[p.name+' / '+v.label+': '+missing.join(', ')]:[];
+ });
+ add('product_labels',all.length>=8&&missingGallery.length===0,missingGallery.length?'Missing pack-specific photographs: '+missingGallery.join('; '):'Pack-specific front, back and ingredient-label photos confirmed for all variants');
  const stock=all.every(({v})=>Number.isSafeInteger(v.stock)&&v.stock>=0);
  add('stock_counts',stock,'Admin has entered verified on-hand quantities (including intentional zero stock) for every SKU');
- add('verified_email_recovery',yes(env.ACCOUNT_EMAIL_VERIFICATION_TESTED)&&yes(env.PASSWORD_RESET_TESTED),'Verified customer email ownership and self-service account recovery tested');
+ const emailConfigured=env.STAGING_MODE!=='true'&&yes(env.ACCOUNT_EMAIL_ENABLED)&&verified(env.RESEND_API_KEY)&&verified(env.ACCOUNT_EMAIL_FROM);
+ add('verified_email_recovery',emailConfigured&&yes(env.ACCOUNT_EMAIL_VERIFICATION_TESTED)&&yes(env.PASSWORD_RESET_TESTED),!emailConfigured?'Email recovery not configured: connect Resend and a verified sender address, then test both flows.':'Customer email verification and self-service password reset must both pass an end-to-end test.');
  return {ready:checks.every(c=>c.ready),passed:checks.filter(c=>c.ready).length,total:checks.length,checks};
 }
 
