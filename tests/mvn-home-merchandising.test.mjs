@@ -23,7 +23,8 @@ class El {
  querySelector(q){return this.querySelectorAll(q)[0]||null;}
  scrollIntoView(){} focus(){}
 }
-function fixture(now){
+function fixture(now,unavailable=false){
+ const liveProducts=products.map(p=>({...p,variants:p.variants.map(v=>({...v,stock:unavailable?null:10}))}));
  const body=new El('body','mvn-showcase-home');
  for(const id of ['mvn-dual-holiday','mvn-force-landscape','mvn-unicorn-festive-banner','mvnEditorial','mvn-christmas-offers','unicorn-combo-offer'])body.append(new El('section','',id));
  for(const cls of ['mvn-preview-best','mvn-home-trustline','mvn-category-home','mvn-goal-section','mvn-home-stack','mvn-home-brands','mvn-learn-home','mvn-shop-guide'])body.append(new El('section',cls));
@@ -31,7 +32,7 @@ function fixture(now){
  const events=[];
  const document={body,createElement:t=>new El(t),createElementNS:(_n,t)=>new El(t),getElementById:id=>body.querySelector('#'+id),querySelector:q=>body.querySelector(q),querySelectorAll:q=>body.querySelectorAll(q),dispatchEvent:e=>{events.push(e);e.detail.complete('');}};
  class Clock extends Date{static now(){return now;}}
- runInNewContext(source,{document,Date:Clock,Intl,AbortSignal,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},fetch:async url=>({ok:true,json:async()=>url.includes('/api/reviews')?{reviews:[]}:{tier:'retail',products}}),setTimeout:()=>1,clearTimeout:()=>{}});
+ runInNewContext(source,{document,Date:Clock,Intl,AbortSignal,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},fetch:async url=>({ok:true,json:async()=>url.includes('/api/reviews')?{reviews:[]}:{tier:'retail',products:liveProducts}}),setTimeout:()=>1,clearTimeout:()=>{}});
  return {document,events,body};
 }
 test('decluttered festive homepage: one banner, three combos, four regular cards and exactly one cart event per selection',async()=>{
@@ -87,4 +88,13 @@ test('closed dialogs and one-row header are guarded by the homepage CSS, and edu
  assert.match(html,/mvn-festive-mobile-nav/);
  assert.match(readFileSync('public/blog.html','utf8'),/Know your supplement/i);
  assert.equal(html,readFileSync('index.html','utf8'));
+});
+
+test('unknown stock cannot be added to an online cart',async()=>{
+ const {document,events}=fixture(Date.parse('2026-12-21T12:00:00+05:30'),true);
+ await new Promise(resolve=>setImmediate(resolve));
+ const combo=document.getElementById('christmas-combos').querySelector('.mvn-clean-card');
+ assert.equal(combo.querySelector('button').disabled,true);
+ assert.equal(combo.querySelector('button').textContent,'OUT OF STOCK');
+ assert.equal(events.length,0);
 });
