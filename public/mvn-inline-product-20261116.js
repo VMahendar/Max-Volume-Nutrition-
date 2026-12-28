@@ -48,9 +48,15 @@
     fields.discount.textContent = fields.mrp.hidden ? '' : `${Math.floor(100 * (selected.mrpPaise - selected.pricePaise) / selected.mrpPaise)}% off`;
     fields.quantity.textContent = String(quantity);
     fields.minus.disabled = quantity <= 1;
-    fields.plus.disabled = quantity >= Math.min(99,selected.stock ?? 99);
-    fields.add.disabled=selected.stock===0||quantity>(selected.stock??99);
-    fields.status.textContent=selected.stock===0?'Out of stock':selected.stock===null?'Stock and final delivery details confirmed by our team':'In stock';
+    const available=Number.isSafeInteger(selected.stock)?Math.max(0,selected.stock):0;
+    quantity=Math.min(quantity,Math.max(1,available));
+    fields.quantity.textContent=String(quantity);
+    fields.minus.disabled=quantity<=1;
+    fields.plus.disabled=quantity>=Math.min(99,available);
+    fields.add.disabled=available<quantity;
+    fields.whatsapp.setAttribute('aria-disabled',String(available<quantity));
+    fields.whatsapp.hidden=false;
+    fields.status.textContent=selected.stock===0?'Out of stock':!Number.isSafeInteger(selected.stock)?'Temporarily unavailable':'In stock';
     fields.total.textContent = money(selected.pricePaise * quantity);
     const photo = selected.image || (selected.id === root.dataset.primaryVariant ? primaryPhoto : '');
     if (image) {
@@ -82,12 +88,10 @@
       const choice = card.querySelector('.nitro-pack-select');
       if (choice) choice.textContent = active ? 'Selected pack' : 'View this pack';
     }
-    fields.whatsapp.href = 'https://wa.me/917708830513?text=' + encodeURIComponent([
-      'Hi Max Volume Nutrition, please confirm this pack:',
-      productName, selected.label, `Quantity: ${quantity}`,
-      `Product subtotal: ${money(selected.pricePaise * quantity)}`,
-      'Please confirm current stock and delivery charges.',
-    ].join('\n'));
+    fields.whatsapp.removeAttribute('target');
+    fields.whatsapp.removeAttribute('rel');
+    fields.whatsapp.textContent='Buy now';
+    fields.whatsapp.href='/shop.html?open=cart';
   }
 
   function updateFlavors(size, variantId) {
@@ -104,15 +108,18 @@
   });
   fields.minus.addEventListener('click', () => { if (quantity > 1) { quantity--; update(); } });
   fields.plus.addEventListener('click', () => { if (quantity < 99) { quantity++; update(); } });
-  fields.add.addEventListener('click', () => {
-    if (!selected) return;
+  function addToCart(event) {
+    event.preventDefault();
+    if (!selected || fields.add.disabled) return;
     try {
       sessionStorage.setItem(orderKey, JSON.stringify({ id:selected.id, quantity }));
       location.assign('/shop.html?open=cart');
     } catch {
-      fields.status.textContent = 'Your browser blocked the cart. You can continue with WhatsApp.';
+      fields.status.textContent = 'Your browser blocked the cart. Open the shop and add the item again.';
     }
-  });
+  }
+  fields.add.addEventListener('click',addToCart);
+  fields.whatsapp.addEventListener('click',addToCart);
 
   async function init() {
     const response = await fetch('/api/retail/catalog', { cache:'no-store', signal:AbortSignal.timeout(8000) });
