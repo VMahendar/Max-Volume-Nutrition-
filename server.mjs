@@ -704,7 +704,11 @@ if(u.pathname==='/layout-editor.html'){
 }
 if(['GET','HEAD'].includes(req.method)&&['/shop','/blog'].includes(u.pathname)){res.writeHead(308,{Location:u.pathname+'.html'+u.search});return res.end();}
 if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const path=resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!path.startsWith(root+sep))fail(403,'Forbidden');let file;try{if(!realpathSync(path).startsWith(root+sep))fail(403,'Forbidden');file=readFileSync(path);
-if(extname(path)==='.html')file=Buffer.from(nonceTemplateScripts(file.toString('utf8'),scriptNonce));
+if(extname(path)==='.html'){
+ // Refresh checkout-critical assets for browsers that cached the prior stock flow.
+ const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-shared-stock-1$2');
+ file=Buffer.from(nonceTemplateScripts(html,scriptNonce));
+}
 if(['/', '/index.html'].includes(u.pathname)){
  const design=C.setting('homepagePublishedV2');
  const serialized=JSON.stringify(design).replace(/</g,'\\u003c');
