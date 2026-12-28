@@ -1,3 +1,5 @@
+
+const mvnDisplayPackWeight = value => String(value??'').replace(/(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b/gi,(_,n)=>Number((Number(n)*0.45359237).toFixed(2))+' kg').replace(/(\d+(?:\.\d+)?\s*(?:kg|g))\s+(?:bucket|jar|tub)\b/gi,'$1');
 /* Max Volume Nutrition — customer storefront and dealer enquiries.
    Prices are customer-facing INR amounts. Wholesale prices must NEVER be embedded in public JS. */
 const PHONE="917708830513";
@@ -265,10 +267,9 @@ function shopCardFacts(p,index){
  return facts.replace(/^Pack label: /,'').split(' · ').filter(Boolean).map(fact=>'<span class="shop-fact-pill">'+safe(fact)+'</span>').join('');
 }
 
-const formatDisplayPackWeight = label => String(label ?? '').replace(/\b(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b/gi, (_,value)=>Number((Number(value)*0.45359237).toFixed(2))+' kg').replace(/\b(\d+(?:\.\d+)?)\s*(kg|g)\s*(?:bucket|jar|tub)\b/gi, '$1 $2').replace(/\b(\d+(?:\.\d+)?)\s*(kg|g)\b/gi,(_,value,unit)=>value+' '+unit.toLowerCase());
 function card(p){
 const featured=displayVariant(p);const originalCover=coverImage(p,featured);const cover=failedPackPhotos.has(originalCover)?'':originalCover;const thumbnail=smallCardImages[cover]||cover;const pic=cover?'<img loading="lazy" decoding="async" src="'+safe(thumbnail)+'"'+(thumbnail!==cover?' srcset="'+safe(thumbnail)+' 1x, '+safe(cover)+' 2x"':'')+' alt="'+safe(p.name)+'"><div class="placeholder" hidden><b>'+safe(p.name)+'</b>Photo coming soon</div>':'<div class="placeholder"><b>'+safe(p.name)+'</b>Correct pack photo being verified</div>';
-return '<article class="card"><div class="photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+pic+'</div><div class="info"><small>'+safe(p.brand||'Unicorn Pro Series')+'</small><h3>'+(seoProductDetailUrls[p.id]?'<a href="'+safe(seoProductDetailUrls[p.id])+'">'+safe(p.name)+'</a>':safe(p.name))+'</h3><p>'+safe(p.desc)+'</p><label class="variant-label" for="v-'+p.id+'">FLAVOUR / PACK SIZE</label><select id="v-'+p.id+'" class="variant">'+finderOptionsFor(p).map(({v,i})=>'<option value="'+i+'"'+(i===featured?' selected':'')+'>'+safe(formatDisplayPackWeight(v.label))+'</option>').join("")+'</select><div class="price" id="price-'+p.id+'">'+shopCardPrice(p,featured)+'</div>'+'<p class="finder-stock">'+(finderStockLabel(p.variants[featured])||'Confirm availability')+'</p>'+'<p class="pack-label-facts">'+shopCardFacts(p,featured)+'</p><button class="details-link" type="button" data-detail="'+p.id+'">VIEW PRODUCT DETAILS →</button><button class="add" data-id="'+p.id+'"'+(p.variants[featured].price===null?' hidden':'')+(p.variants[featured].stock===0?' disabled':'')+'>'+ (p.variants[featured].stock===0?'OUT OF STOCK':'ADD TO CART')+'</button><a class="quote-action" href="'+safe(enquiryURL(p,p.variants[featured]))+'" target="_blank" rel="noopener noreferrer"'+(p.variants[featured].price===null?'':' hidden')+'>'+'ASK FOR PRICE ON WHATSAPP ↗'+'</a></div></article>';
+return '<article class="card"><div class="photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+pic+'</div><div class="info"><small>'+safe(p.brand||'Unicorn Pro Series')+'</small><h3>'+(seoProductDetailUrls[p.id]?'<a href="'+safe(seoProductDetailUrls[p.id])+'">'+safe(p.name)+'</a>':safe(p.name))+'</h3><p>'+safe(p.desc)+'</p><label class="variant-label" for="v-'+p.id+'">FLAVOUR / PACK SIZE</label><select id="v-'+p.id+'" class="variant">'+finderOptionsFor(p).map(({v,i})=>'<option value="'+i+'"'+(i===featured?' selected':'')+'>'+safe(mvnDisplayPackWeight(v.label))+'</option>').join("")+'</select><div class="price" id="price-'+p.id+'">'+shopCardPrice(p,featured)+'</div>'+'<p class="finder-stock">'+(finderStockLabel(p.variants[featured])||'Confirm availability')+'</p>'+'<p class="pack-label-facts">'+shopCardFacts(p,featured)+'</p><button class="details-link" type="button" data-detail="'+p.id+'">VIEW PRODUCT DETAILS →</button><button class="add" data-id="'+p.id+'"'+(p.variants[featured].price===null?' hidden':'')+(p.variants[featured].stock===0?' disabled':'')+'>'+ (p.variants[featured].stock===0?'OUT OF STOCK':'ADD TO CART')+'</button><a class="quote-action" href="'+safe(enquiryURL(p,p.variants[featured]))+'" target="_blank" rel="noopener noreferrer"'+(p.variants[featured].price===null?'':' hidden')+'>'+'ASK FOR PRICE ON WHATSAPP ↗'+'</a></div></article>';
 }
 
 function installCategoryShortcuts(){
@@ -307,9 +308,9 @@ function renderPurchasedPacks(){
  else if(sort==='name')filtered.sort((a,b)=>(a.p.name+' '+a.v.label).localeCompare(b.p.name+' '+b.v.label));
  const cards=filtered.map(({p,v,i})=>{
   const image=coverImage(p,i),src=failedPackPhotos.has(image)?'':image,label=p.name+' · '+v.label;
-  const photo=src?'<img src="'+safe(src)+'" alt="'+safe(label)+' verified variant photograph" loading="lazy"><div class="mvn-hd-placeholder" hidden><strong>'+safe(p.name)+'</strong><span>Correct high-resolution pack photo requested</span></div>':'<div class="mvn-hd-placeholder"><span>UNICORN PRO SERIES</span><strong>'+safe(p.name)+'</strong><em>'+safe(v.label)+'</em><small>1080 × 1080 product photo pending</small></div>';
+  const photo=src?'<img src="'+safe(src)+'" alt="'+safe(label)+' verified variant photograph" loading="lazy"><div class="mvn-hd-placeholder" hidden><strong>'+safe(p.name)+'</strong><span>Correct high-resolution pack photo requested</span></div>':'<div class="mvn-hd-placeholder"><span>UNICORN PRO SERIES</span><strong>'+safe(p.name)+'</strong><em>'+safe(mvnDisplayPackWeight(v.label))+'</em><small>1080 × 1080 product photo pending</small></div>';
   const text='Hello Max Volume Nutrition, please confirm the exact pack, current stock and delivery for '+label+'.';
-  return {cat:p.cat,markup:'<article class="mvn-purchased-card product-card" data-purchase-pack="'+safe(retailVariantIds[p.id]?.[i]||'')+'"><div class="mvn-purchased-photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+photo+'</div><div class="mvn-purchased-details"><span class="mvn-purchased-brand product-series">'+safe(p.brand||'Unicorn Pro Series')+'</span><h3 class="product-name">'+safe(p.name)+'</h3><p class="product-variant">'+safe(formatDisplayPackWeight(v.label))+'</p><div class="mvn-purchased-price product-prices">'+appPriceMarkup(v)+'</div><div class="mvn-purchased-actions product-actions"><button type="button" '+(v.price===null?'hidden':'')+' class="product-button product-button--cart" data-pack-add="'+safe(p.id)+'" data-index="'+i+'" data-add="'+safe(retailVariantIds[p.id]?.[i]||'')+'" aria-label="Add '+safe(label)+' to cart">Add to Cart</button><button type="button" class="mvn-detail-btn product-button product-button--details" data-pack-details="'+safe(p.id)+'" data-index="'+i+'" data-details="'+safe(retailVariantIds[p.id]?.[i]||'')+'" aria-label="Details for '+safe(label)+'">Details</button></div><div class="mvn-purchased-secondary"><a href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)+'" rel="noopener noreferrer" target="_blank" aria-label="Ask on WhatsApp about '+safe(label)+'">WhatsApp enquiry ↗</a><a href="tel:+917708830513" aria-label="Call about '+safe(label)+'">Call ↗</a></div></div></article>'};
+  return {cat:p.cat,markup:'<article class="mvn-purchased-card product-card" data-purchase-pack="'+safe(retailVariantIds[p.id]?.[i]||'')+'"><div class="mvn-purchased-photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+photo+'</div><div class="mvn-purchased-details"><span class="mvn-purchased-brand product-series">'+safe(p.brand||'Unicorn Pro Series')+'</span><h3 class="product-name">'+safe(p.name)+'</h3><p class="product-variant">'+safe(mvnDisplayPackWeight(v.label))+'</p><div class="mvn-purchased-price product-prices">'+appPriceMarkup(v)+'</div><div class="mvn-purchased-actions product-actions"><button type="button" '+(v.price===null?'hidden':'')+' class="product-button product-button--cart" data-pack-add="'+safe(p.id)+'" data-index="'+i+'" data-add="'+safe(retailVariantIds[p.id]?.[i]||'')+'" aria-label="Add '+safe(label)+' to cart">Add to Cart</button><button type="button" class="mvn-detail-btn product-button product-button--details" data-pack-details="'+safe(p.id)+'" data-index="'+i+'" data-details="'+safe(retailVariantIds[p.id]?.[i]||'')+'" aria-label="Details for '+safe(label)+'">Details</button></div><div class="mvn-purchased-secondary"><a href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)+'" rel="noopener noreferrer" target="_blank" aria-label="Ask on WhatsApp about '+safe(label)+'">WhatsApp enquiry ↗</a><a href="tel:+917708830513" aria-label="Call about '+safe(label)+'">Call ↗</a></div></div></article>'};
  });
  const html=cat==='all'
   ? Array.from(new Set(['whey','mass','creatine','pre','vitamins',...cards.map(item=>item.cat)]))
@@ -362,7 +363,7 @@ function renderAppProduct(){
   <div class="app-product-summary">
    <p class="app-product-kicker">FEATURED COLLECTION</p>
    <h1>${safe(p.name)}</h1>
-   <p class="app-product-pack">${safe(formatDisplayPackWeight(v.label))}</p>
+   <p class="app-product-pack">${safe(mvnDisplayPackWeight(v.label))}</p>
    <div class="app-product-price">${priceMarkup(v)}</div>
    <div class="app-product-picker" role="group" aria-label="Choose a featured pack">
     ${packs.map(item=>`<button type="button" data-feature-pack="${safe(item.key)}" aria-pressed="${item.key===key}"><img src="${safe(coverImage(item.p,item.i))}" alt=""><span>${safe(item.p.name)}<small>${safe(item.v.label)}</small></span></button>`).join("")}
@@ -410,7 +411,7 @@ function renderSpotlight(){
     (photo?'<img src="'+safe(photo)+'" alt="" loading="lazy">':'')+'<span>'+safe(product.name)+'</span></button>';
  }).join(''));
  $('mvnSpotlightTabs').querySelectorAll('[data-mvn-product]').forEach(button=>button.onclick=()=>{spotlightProduct=button.dataset.mvnProduct;spotlightVariant=null;spotlightQty=1;renderSpotlight()});
- $('mvnSpotlightVariants').innerHTML=window.mvnSafeHTML(options.map(({v,i})=>'<button type="button" data-mvn-variant="'+i+'" aria-pressed="'+String(i===item.i)+'"><span>'+safe(v.label)+'</span><b>'+money(v.price)+'</b></button>').join(''));
+ $('mvnSpotlightVariants').innerHTML=window.mvnSafeHTML(options.map(({v,i})=>'<button type="button" data-mvn-variant="'+i+'" aria-pressed="'+String(i===item.i)+'"><span>'+safe(mvnDisplayPackWeight(v.label))+'</span><b>'+money(v.price)+'</b></button>').join(''));
  $('mvnSpotlightVariants').querySelectorAll('[data-mvn-variant]').forEach(button=>button.onclick=()=>{spotlightVariant=Number(button.dataset.mvnVariant);spotlightQty=1;renderSpotlight()});
  $('mvnSpotlightMinus').onclick=()=>{spotlightQty=Math.max(1,spotlightQty-1);renderSpotlight()};
  $('mvnSpotlightPlus').onclick=()=>{spotlightQty=Math.min(99,spotlightQty+1);renderSpotlight()};
@@ -443,26 +444,16 @@ function compactShopFilters(){
  const aside=shop.querySelector('.collection-filters');if(aside)aside.hidden=true;
  shop.classList.add('mvn-compact-filters-ready');
 }
-function syncShopCardBadge(card){
- if(!isFullShop||document.body.classList.contains('app-store')||!card)return;
- const photo=card.querySelector('.photo');if(!photo)return;
- photo.querySelector('.mvn-shop-photo-badge')?.remove();
- const percent=card.querySelector('.info .mvn-card-percent');
- if(percent){percent.classList.add('mvn-shop-photo-badge');photo.append(percent);}
-}
 function compactShopCards(){
  if(!isFullShop||document.body.classList.contains('app-store'))return;
  for(const card of document.querySelectorAll('#grid>article.card')){
   const photo=card.querySelector('.photo'),details=card.querySelector('.details-link'),select=card.querySelector('select.variant'),label=card.querySelector('.variant-label');
   if(!photo||!details||!select)continue;
   card.classList.add('mvn-compact-shop-card');
-  syncShopCardBadge(card);
   const name=card.querySelector('h3')?.textContent||'product';
-  details.textContent='View details';details.setAttribute('aria-label','View '+name+' details');photo.append(details);
-  const slot=document.createElement('div');slot.className='mvn-shop-pack-slot';select.before(slot);slot.append(select);
-  if(select.options.length===1){const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.options[0].textContent;slot.append(pack);select.hidden=true;if(label)label.hidden=true;}
+  details.textContent='View '+name;details.setAttribute('aria-label','View '+name+' details');photo.append(details);
+  if(select.options.length===1){const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.options[0].textContent;select.before(pack);select.hidden=true;if(label)label.hidden=true;}
   else if(label){label.classList.add('mvn-visually-hidden');}
-  const description=card.querySelector('.info>p:not([class])');if(description)description.classList.add('mvn-card-description');
  }
 }
 
@@ -487,7 +478,7 @@ document.querySelectorAll("[data-cat]").forEach(button=>{const active=button.dat
 const filters=$("activeFilters");if(filters){filters.replaceChildren();for(const [label,clear] of [[q?"Search: "+q:"",()=>{q="";$("q").value="";}],[priceRange!=="all"?priceLabels[priceRange]:"",()=>{priceRange="all";$("priceRange").value="all";}]]){if(!label)continue;const button=document.createElement("button");button.type="button";button.textContent=label+" ×";button.setAttribute("aria-label","Clear "+label);button.onclick=()=>{clear();render()};filters.append(button)}filters.hidden=!filters.childElementCount;}
  document.querySelectorAll(".photo img").forEach(img=>img.addEventListener("error",()=>hideFailedPackPhoto(img)));
 $("resultText").textContent=items.length+" product range"+(items.length===1?"":"s")+" · choose pack and flavour";
-document.querySelectorAll(".variant").forEach(s=>s.addEventListener("change",()=>{const p=P.find(x=>x.id===s.id.slice(2));$("price-"+p.id).innerHTML=window.mvnSafeHTML(shopCardPrice(p,s.value));const facts=s.closest(".card").querySelector(".pack-label-facts");if(facts)facts.innerHTML=window.mvnSafeHTML(shopCardFacts(p,s.value));swapPhoto(s.closest(".card").querySelector(".photo"),coverImage(p,s.value),p.name);const v=p.variants[Number(s.value)],card=s.closest(".card");syncShopCardBadge(card);const availability=card.querySelector(".finder-stock");if(availability)availability.textContent=finderStockLabel(v);const add=card.querySelector('.add');add.hidden=v.price===null;add.disabled=v.stock===0;add.textContent=v.stock===0?'OUT OF STOCK':'ADD TO CART';const quote=card.querySelector(".quote-action");quote.hidden=v.price!==null;quote.href=enquiryURL(p,v)}));
+document.querySelectorAll(".variant").forEach(s=>s.addEventListener("change",()=>{const p=P.find(x=>x.id===s.id.slice(2));$("price-"+p.id).innerHTML=window.mvnSafeHTML(shopCardPrice(p,s.value));const facts=s.closest(".card").querySelector(".pack-label-facts");if(facts)facts.innerHTML=window.mvnSafeHTML(shopCardFacts(p,s.value));swapPhoto(s.closest(".card").querySelector(".photo"),coverImage(p,s.value),p.name);const v=p.variants[Number(s.value)],card=s.closest(".card");const availability=card.querySelector(".finder-stock");if(availability)availability.textContent=finderStockLabel(v);const add=card.querySelector('.add');add.hidden=v.price===null;add.disabled=v.stock===0;add.textContent=v.stock===0?'OUT OF STOCK':'ADD TO CART';const quote=card.querySelector(".quote-action");quote.hidden=v.price!==null;quote.href=enquiryURL(p,v)}));
 compactShopCards();
 document.querySelectorAll(".details-link").forEach(b=>b.addEventListener("click",()=>showDetail(b.dataset.detail,Number($("v-"+b.dataset.detail).value))));
 document.querySelectorAll("#grid button.add").forEach(b=>b.addEventListener("click",async()=>{const id=b.dataset.id,i=Number($("v-"+id).value),v=P.find(p=>p.id===id)?.variants[i];if(!v)return;b.disabled=true;
@@ -507,7 +498,7 @@ for(const [k,qty] of Object.entries(cart)){
  const image=coverImage(p,k.split('|')[1]);
  const photo=image?'<img class="cart-pack-photo" src="'+safe(image)+'" alt="" width="64" height="64" style="flex:none;object-fit:contain">':'';
  html+='<div class="row"><div style="display:flex;align-items:center;gap:12px">'+photo+
-  '<div><b>'+safe(p.name)+'</b><small>'+safe(v.label)+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Stock and gifts confirmed by our team':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
+  '<div><b>'+safe(p.name)+'</b><small>'+safe(mvnDisplayPackWeight(v.label))+' · '+money(v.price)+'</small><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Stock and gifts confirmed by our team':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
   '<div class="qty"><button data-minus="'+k+'" aria-label="Decrease quantity">−</button><span>'+qty+
   '</span><button data-plus="'+k+'" aria-label="Increase quantity"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button><strong>'+money(v.price*qty)+'</strong></div></div>';
 }
@@ -698,7 +689,7 @@ function enhanceHomeBestSellers(){
   const label=create('label','mvn-home-variant-label','Flavour / pack size');
   const select=create('select','mvn-home-variant');
   select.id='home-variant-'+p.id;label.htmlFor=select.id;
-  for(const {v,i} of options){const option=create('option','',v.catalogLabel||v.label);option.value=String(i);select.append(option);}
+  for(const {v,i} of options){const option=create('option','',mvnDisplayPackWeight(v.catalogLabel||v.label));option.value=String(i);select.append(option);}
   select.value=String(options.find(x=>x.i===(p.featuredIndex||0))?.i??options[0].i);
   const prices=create('div','mvn-home-live-price');
   const facts=create('div','mvn-home-pack-facts');
@@ -732,7 +723,7 @@ function enhanceHomeBestSellers(){
      prices.append(create('span','mvn-home-per-serving',''+money(Math.round(v.price/Number(verifiedServings[1])))+'/serving'));
     }
    }else prices.append(create('span','','Price confirmation required'));
-   pack.textContent=v?.catalogLabel||v?.label||'';
+   pack.textContent=mvnDisplayPackWeight(v?.catalogLabel||v?.label||'');
    const verifiedFacts=packFacts(p,i).replace(/^Pack label: /,'').split(' · ').filter(Boolean);
    facts.textContent=verifiedFacts.filter(fact=>!/BCAAs/i.test(fact)).map(fact=>fact).join(' · ');
    facts.hidden=!verifiedFacts.length;
@@ -886,7 +877,7 @@ function showWebsiteProductDetail(p,options,initialIndex,dlg,root){
   if(/front|official|pack/.test(label))return (variant.catalogLabel||variant.label)+'. '+(p.desc||'View the original product pack.');
   return p.desc||'An additional original photo of the selected product.';
  };
- const optionButtons=options.map(({v,i})=>'<button type="button" class="mvn-pack-choice" data-mvn-pack="'+i+'" aria-pressed="'+(i===initialIndex)+'"><span>'+safe(v.label)+'</span><strong>'+money(v.price)+'</strong></button>').join('');
+ const optionButtons=options.map(({v,i})=>'<button type="button" class="mvn-pack-choice" data-mvn-pack="'+i+'" aria-pressed="'+(i===initialIndex)+'"><span>'+safe(mvnDisplayPackWeight(v.label))+'</span><strong>'+money(v.price)+'</strong></button>').join('');
  root.innerHTML=window.mvnSafeHTML('<div class="mvn-detail-layout"><section class="mvn-detail-gallery" aria-label="Product photographs"><div class="mvn-detail-stage mvn-product-story-stage" aria-live="polite"></div><div class="mvn-detail-thumbnails" aria-label="Original product photos"></div><p class="mvn-detail-gallery-note"></p></section><section class="mvn-detail-content"><span class="mvn-detail-brand">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p class="mvn-detail-description">'+safe(p.desc)+'</p><div class="mvn-detail-price price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><p class="pack-label-facts" id="detail-pack-facts"'+(packFacts(p,initialIndex)?'':' hidden')+'>'+safe(packFacts(p,initialIndex))+'</p><div class="mvn-detail-step"><b>01</b><span>SELECT FLAVOUR / PACK SIZE</span></div><div class="mvn-pack-choices" aria-label="Choose the exact product pack">'+optionButtons+'</div><div class="mvn-detail-step"><b>02</b><span>QUANTITY</span></div><div class="mvn-quantity-row"><div class="mvn-quantity" aria-label="Quantity"><button type="button" data-mvn-qty="-1" aria-label="Decrease quantity">−</button><output id="mvn-detail-quantity" aria-live="polite">1</output><button type="button" data-mvn-qty="1" aria-label="Increase quantity">+</button></div><span>Stock confirmed with our team before fulfilment</span></div><button type="button" class="mvn-detail-cart" id="detail-add">ADD TO CART · '+money(p.variants[initialIndex].price)+'</button><button type="button" class="mvn-detail-checkout" id="detail-buy">REVIEW ORDER DETAILS</button><p class="mvn-detail-order-note">Review your cart and send your order request on WhatsApp. Our team will confirm available payment options.</p><details class="mvn-detail-accordion"><summary>About this product</summary><p>'+safe(p.desc)+'</p></details><details class="mvn-detail-accordion" id="mvn-globtech-nutrition" hidden><summary>Ingredients &amp; nutrition information</summary><div class="mvn-globtech-nutrition-content"></div></details><details class="mvn-detail-accordion"><summary>Pack labels and availability</summary><p>Our team confirms the selected flavour, size and current stock before accepting your order. Request the current product label if needed.</p></details></section></div>');
  const stage=root.querySelector('.mvn-detail-stage'),packButtons=[...root.querySelectorAll('[data-mvn-pack]')],photoHost=root.querySelector('.mvn-detail-thumbnails'),note=root.querySelector('.mvn-detail-gallery-note');
  const update=()=>{
@@ -924,7 +915,7 @@ function showDetail(id,chosenIndex){
  if(p.variants[initialIndex].price===null)return showQuoteProductDetail(p,options,initialIndex,dlg,root);
  if(!document.body.classList.contains('app-store'))return showWebsiteProductDetail(p,options,initialIndex,dlg,root);
  const cover=coverImage(p,initialIndex);const photo=cover?'<img src="'+safe(cover)+'" alt="'+safe(p.name)+'" loading="lazy"><div class="placeholder" hidden>Verified product image pending</div>':'<div class="placeholder"><b>'+safe(p.name)+'</b>Verified product image pending</div>';
- root.innerHTML=window.mvnSafeHTML('<div class="detail-layout"><div class="detail-photo">'+photo+'</div><div class="detail-copy"><span class="eyebrow dark">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.desc)+'</p><p class="detail-note">Product pack and flavour availability are confirmed before fulfilment. Front/back pack-label and ingredient photos will be added after verification; please request the current label when ordering.</p><label for="detail-variant">FLAVOUR / PACK SIZE</label><select id="detail-variant">'+options.map(({v,i})=>'<option value="'+i+'"'+(i===initialIndex?' selected':'')+'>'+safe(formatDisplayPackWeight(v.label))+'</option>').join("")+'</select><div class="price detail-price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><button class="primary" id="detail-add">ADD TO CART +</button></div></div>');
+ root.innerHTML=window.mvnSafeHTML('<div class="detail-layout"><div class="detail-photo">'+photo+'</div><div class="detail-copy"><span class="eyebrow dark">'+safe(p.brand||'Unicorn Pro Series')+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.desc)+'</p><p class="detail-note">Product pack and flavour availability are confirmed before fulfilment. Front/back pack-label and ingredient photos will be added after verification; please request the current label when ordering.</p><label for="detail-variant">FLAVOUR / PACK SIZE</label><select id="detail-variant">'+options.map(({v,i})=>'<option value="'+i+'"'+(i===initialIndex?' selected':'')+'>'+safe(mvnDisplayPackWeight(v.label))+'</option>').join("")+'</select><div class="price detail-price" id="detail-price">'+priceMarkup(p.variants[initialIndex])+'</div><button class="primary" id="detail-add">ADD TO CART +</button></div></div>');
  swapPhoto(root.querySelector(".detail-photo"),coverImage(p,initialIndex),p.name);
  const sel=$("detail-variant");sel.onchange=()=>{$("detail-price").innerHTML=window.mvnSafeHTML(priceMarkup(p.variants[Number(sel.value)]));swapPhoto(root.querySelector(".detail-photo"),coverImage(p,sel.value),p.name)};
  $("detail-add").onclick=async()=>{const i=Number(sel.value);try{await addVerifiedPack(retailVariantIds[p.id][i],1,Math.round(p.variants[i].price*100));dlg.close()}catch(error){alert(error.message)}};
@@ -935,7 +926,7 @@ $("detailClose").onclick=()=>$("productDialog").close();
 document.querySelectorAll(".hero-visual img,.detail-photo img").forEach(img=>img.addEventListener("error",()=>{img.hidden=true}));
 
 function showQuoteProductDetail(p,options,initialIndex,dlg,root){
- root.innerHTML=window.mvnSafeHTML('<div class="gt-quote-detail"><div class="gt-pack"><img alt="'+safe(p.brand+' '+p.name)+'"></div><section><span class="gt-kicker">'+safe(p.brand)+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.desc)+'</p><label for="gt-quote-variant">CHOOSE YOUR PACK</label><select id="gt-quote-variant">'+options.map(({v,i})=>'<option value="'+i+'"'+(i===initialIndex?' selected':'')+'>'+safe(formatDisplayPackWeight(v.label))+'</option>').join('')+'</select><div class="price">'+priceMarkup(p.variants[initialIndex])+'</div><a class="quote-action" target="_blank" rel="noopener noreferrer">ASK FOR PRICE ON WHATSAPP ↗</a><p class="fine">Globe-Tech products are available now. Message us on WhatsApp for current prices and order details.</p></section></div>');
+ root.innerHTML=window.mvnSafeHTML('<div class="gt-quote-detail"><div class="gt-pack"><img alt="'+safe(p.brand+' '+p.name)+'"></div><section><span class="gt-kicker">'+safe(p.brand)+'</span><h2>'+safe(p.name)+'</h2><p>'+safe(p.desc)+'</p><label for="gt-quote-variant">CHOOSE YOUR PACK</label><select id="gt-quote-variant">'+options.map(({v,i})=>'<option value="'+i+'"'+(i===initialIndex?' selected':'')+'>'+safe(mvnDisplayPackWeight(v.label))+'</option>').join('')+'</select><div class="price">'+priceMarkup(p.variants[initialIndex])+'</div><a class="quote-action" target="_blank" rel="noopener noreferrer">ASK FOR PRICE ON WHATSAPP ↗</a><p class="fine">Globe-Tech products are available now. Message us on WhatsApp for current prices and order details.</p></section></div>');
  const select=root.querySelector('select'),image=root.querySelector('img'),link=root.querySelector('a');
  const update=()=>{const v=p.variants[Number(select.value)];image.src=v.img||p.img;image.alt=p.brand+' '+p.name+' — '+v.label;link.href=enquiryURL(p,v);};
  select.onchange=update;update();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
