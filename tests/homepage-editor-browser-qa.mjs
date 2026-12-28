@@ -30,16 +30,15 @@ try{
  const originalStore=await context.newPage();
  const imageRequests=[];originalStore.on('request',r=>{if(r.resourceType()==='image')imageRequests.push(r.url());});
  await originalStore.goto(origin+'/',{waitUntil:'domcontentloaded'});
- await originalStore.waitForFunction(()=>{const image=document.querySelector('.mvn-campaign-stage img');return image?.complete&&image.naturalWidth>0;},null,{timeout:15000});
+ await originalStore.waitForFunction(()=>{const image=document.querySelector('#mvnSalePrimaryImage');return image?.complete&&image.naturalWidth>0;},null,{timeout:15000});
  assert.equal(await originalStore.locator('.storehead .original-brand-logo').count(),1,'one customer-facing logo');
- assert.equal(await originalStore.locator('.mvn-campaign-carousel').count(),1,'one hydrated carousel');
- assert.equal(await originalStore.locator('.mvn-campaign-slide').count(),5,'all configured campaign slides');
- assert.ok(!imageRequests.some(url=>/mvn-orange-lineup-20261117(?:-768)?\.webp/.test(url)),'hidden editor montage consumes no image request');
+ assert.equal(await originalStore.locator('#mvnSaleHero').count(),1,'one sale hero');
+ assert.equal(await originalStore.locator('#mvnSaleHero .mvn-sale-pack').count(),2,'both current pack images');
+ assert.ok(await originalStore.locator('#mvnSaleHero .mvn-clean-primary').isVisible(),'sale CTA visible');
  await originalStore.close();
  const noScriptContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
  const noScript=await noScriptContext.newPage();await noScript.goto(origin+'/');
- assert.equal(await noScript.locator('[data-server-rendered] .mvn-campaign-title').innerText(),'YOUR DAILY\nPROTEIN.','real first banner exists before hydration');
- assert.ok(await noScript.locator('[data-server-rendered] .mvn-campaign-cta').isVisible(),'first-banner link works without scripts');
+ assert.ok(await noScript.locator('.mvn-noscript-fallback a[href="/shop.html"]').isVisible(),'shop link works without scripts');
  await noScriptContext.close();
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>{errors.push('editor: '+error.message);console.log('EDITOR_JS_ERROR',error.message);});
@@ -56,16 +55,16 @@ try{
  assert.ok(await page.locator('#media').isVisible(),'visible banner replacement controls');
  assert.equal(await page.locator('#currentPhoto').isVisible(),true);
  const changeRange=async(selector,value)=>page.locator(selector).evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))},value);
- console.log('EDITOR_FRAME_METRICS',await page.locator('#preview').evaluate(frame=>{const e=frame.contentDocument?.querySelector('#mvnEditorial'),r=e?.getBoundingClientRect();return {viewport:frame.contentWindow.innerWidth,client:frame.contentDocument.documentElement.clientWidth,hero:r?{x:r.x,width:r.width,right:r.right}:null};}));
+ console.log('EDITOR_FRAME_METRICS',await page.locator('#preview').evaluate(frame=>{const e=frame.contentDocument?.querySelector('#mvnSaleHero'),r=e?.getBoundingClientRect();return {viewport:frame.contentWindow.innerWidth,client:frame.contentDocument.documentElement.clientWidth,hero:r?{x:r.x,width:r.width,right:r.right}:null};}));
  // Direct manipulation must work in the real iframe, not only via sliders.
  await page.locator('#field-heroFullWidth').uncheck();
  await page.locator('#field-heroFullWidth').check();
- await page.waitForFunction(()=>document.querySelector('#preview').contentDocument?.querySelector('#mvnEditorial')?.style.width==='100vw',null,{timeout:15000});
- const fullWidthMetrics=await page.locator('#preview').evaluate(frame=>{const e=frame.contentDocument.querySelector('#mvnEditorial'),r=e.getBoundingClientRect();return {viewport:frame.contentWindow.innerWidth,client:frame.contentDocument.documentElement.clientWidth,scroll:frame.contentWindow.scrollX,x:r.x,width:r.width,right:r.right,style:e.getAttribute('style'),body:frame.contentDocument.body.getBoundingClientRect().toJSON()};});
+ await page.waitForFunction(()=>document.querySelector('#preview').contentDocument?.querySelector('#mvnSaleHero')?.style.width==='100vw',null,{timeout:15000});
+ const fullWidthMetrics=await page.locator('#preview').evaluate(frame=>{const e=frame.contentDocument.querySelector('#mvnSaleHero'),r=e.getBoundingClientRect();return {viewport:frame.contentWindow.innerWidth,client:frame.contentDocument.documentElement.clientWidth,scroll:frame.contentWindow.scrollX,x:r.x,width:r.width,right:r.right,style:e.getAttribute('style'),body:frame.contentDocument.body.getBoundingClientRect().toJSON()};});
  console.log('EDITOR_FULL_WIDTH_METRICS',JSON.stringify(fullWidthMetrics));
  assert.ok(fullWidthMetrics.width>=fullWidthMetrics.viewport*.98&&fullWidthMetrics.x>=-20&&fullWidthMetrics.right<=fullWidthMetrics.viewport+20,'full-width preview fits its viewport');
  const iframe=page.frameLocator('#preview');
- const imgDrag=iframe.locator('.mvn-owner-banner-img');
+ const imgDrag=iframe.locator('#mvnSalePrimaryImage');
  // Hover waits for the editor's smooth section scrolling to settle before sampling drag coordinates.
  await imgDrag.hover();
  const initial=await imgDrag.boundingBox();
@@ -88,12 +87,12 @@ try{
  await changeRange('#field-bannerX',-16);
  await changeRange('#field-bannerY',10);
 
- await iframe.locator('.mvn-owner-banner-img').waitFor({state:'visible'});
+ await iframe.locator('#mvnSalePrimaryImage').waitFor({state:'visible'});
  await page.waitForFunction(()=>{
-  const img=document.querySelector('#preview').contentDocument?.querySelector('.mvn-owner-banner-img');
+  const img=document.querySelector('#preview').contentDocument?.querySelector('#mvnSalePrimaryImage');
   return img?.style.transform.includes('scale(1.9)');
  },null,{timeout:15000});
- assert.match(await iframe.locator('.mvn-owner-banner-img').evaluate(el=>el.style.transform),/scale\(1\.9\)/,'banner zoom reflects in real preview');
+ assert.match(await iframe.locator('#mvnSalePrimaryImage').evaluate(el=>el.style.transform),/scale\(1\.9\)/,'banner zoom reflects in real preview');
  const png=readFileSync('public/icons/app-192.png');
  // The one-tap toolbar action should open the same upload control for the selected banner.
  assert.ok(await page.locator('#uploadPhotoQuick').isVisible(),'prominent Upload Photo action exists');
@@ -118,8 +117,8 @@ try{
  const publicPage=await context.newPage();
  publicPage.on('pageerror',error=>errors.push('store: '+error.message));
  await publicPage.goto(origin+'/',{waitUntil:'domcontentloaded'});
- await publicPage.waitForFunction(()=>document.querySelector('.mvn-owner-banner-img')?.style.transform.includes('scale(1.9)'),null,{timeout:15000});
- assert.equal(await publicPage.locator('.mvn-owner-banner-img').getAttribute('src'),newImage,'published banner matches upload');
+ await publicPage.waitForFunction(()=>document.querySelector('#mvnSalePrimaryImage')?.style.transform.includes('scale(1.9)'),null,{timeout:15000});
+ assert.equal(await publicPage.locator('#mvnSalePrimaryImage').getAttribute('src'),newImage,'published banner matches upload');
  assert.deepEqual(errors,[],'homepage editor and published storefront have no page exceptions');
  console.log('HOMEPAGE_EDITOR_BROWSER_QA PASSED: sign in, preview zoom, upload, draft, publish, mobile and storefront');
  await context.close();
