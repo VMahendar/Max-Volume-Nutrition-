@@ -30,9 +30,18 @@ try{
   await page.locator('#mvn-clean-home').waitFor({state:'visible'});
   await page.locator('#mvnBestSellersClean .mvn-clean-card').first().waitFor({state:'visible'});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+3),'Home must fit viewport');
-  await page.locator('#mvn-chat-open').click();await page.locator('#mvn-chat input').fill('Wrong damaged product return');
-  await page.locator('#mvn-chat form button').click();assert.match(await page.locator('#mvn-chat [role=log]').innerText(),/48 hours/);
-  await page.locator('#mvn-chat [data-close]').click();await page.screenshot({path:'reports/visual-qa/commerce-home-'+viewport.width+'.png',fullPage:true});
+  // The owner requested one floating WhatsApp support control instead of the old header chat.
+  const support=page.getByRole('link',{name:'WhatsApp customer support',exact:true});
+  await support.waitFor({state:'visible'});
+  assert.equal(await support.count(),1);
+  const supportURL=new URL(await support.getAttribute('href'));
+  assert.equal(supportURL.origin,'https://wa.me');
+  assert.equal(supportURL.pathname,'/917708830513');
+  assert.ok(supportURL.searchParams.get('text'));
+  await page.screenshot({path:'reports/visual-qa/commerce-home-'+viewport.width+'.png',fullPage:true});
+  // Verify the promised returns advice through the actual policy, without sending WhatsApp messages.
+  assert.equal((await page.goto(origin+'/returns.html',{waitUntil:'networkidle'})).status(),200);
+  assert.match(await page.locator('body').innerText(),/damaged parcel or wrong product within 48 hours/i);
   assert.deepEqual(errors,[]);console.log('MVN commerce verified at width '+viewport.width);await page.close();
  }
 }finally{await browser?.close();app.kill();await delay(250);rmSync(folder,{recursive:true,force:true})}
