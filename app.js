@@ -449,9 +449,11 @@ function compactShopCards(){
   if(!photo||!details||!select)continue;
   card.classList.add('mvn-compact-shop-card');
   const name=card.querySelector('h3')?.textContent||'product';
-  details.textContent='View '+name;details.setAttribute('aria-label','View '+name+' details');photo.append(details);
-  if(select.options.length===1){const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.options[0].textContent;select.before(pack);select.hidden=true;if(label)label.hidden=true;}
+  details.textContent='View details';details.setAttribute('aria-label','View '+name+' details');photo.append(details);
+  const slot=document.createElement('div');slot.className='mvn-shop-pack-slot';select.before(slot);slot.append(select);
+  if(select.options.length===1){const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.options[0].textContent;slot.append(pack);select.hidden=true;if(label)label.hidden=true;}
   else if(label){label.classList.add('mvn-visually-hidden');}
+  const description=card.querySelector('.info>p:not([class])');if(description)description.classList.add('mvn-card-description');
  }
 }
 
