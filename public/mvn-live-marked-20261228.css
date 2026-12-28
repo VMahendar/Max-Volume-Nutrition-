@@ -37,3 +37,8 @@ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-emblem-header.storehead 
 html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-primary,
 html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-compact .mvn-clean-primary,
 html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .info button.add{border-radius:999px!important}
+
+/* Shop compact-card overrides: match the verified homepage finish. */
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid#grid article.card .mvn-card-percent{background:#17643c!important;color:#fff!important;border-color:#17643c!important;border-radius:5px!important;font-family:'MVN Athletic','Arial Narrow',Arial,sans-serif!important;font-weight:800!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid#grid article.card .add{border-radius:999px!important;font-family:'MVN Athletic','Arial Narrow',Arial,sans-serif!important;font-weight:800!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop#shop #grid#grid article.card .info>small{font-family:'MVN Athletic','Arial Narrow',Arial,sans-serif!important;font-weight:800!important;text-transform:uppercase!important}
