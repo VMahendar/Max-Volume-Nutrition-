@@ -706,7 +706,7 @@ if(['GET','HEAD'].includes(req.method)&&['/shop','/blog'].includes(u.pathname)){
 if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const path=resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!path.startsWith(root+sep))fail(403,'Forbidden');let file;try{if(!realpathSync(path).startsWith(root+sep))fail(403,'Forbidden');file=readFileSync(path);
 if(extname(path)==='.html'){
  // Refresh checkout-critical assets for browsers that cached the prior stock flow.
- const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-razorpay-only-2$2');
+ const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|mvn-inline-product-20261116\.js|mvn-cart-entry-20261116\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-visible-checkout-3$2');
  file=Buffer.from(nonceTemplateScripts(html,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
@@ -785,7 +785,9 @@ if(process.env.STAGING_MODE==='true'&&u.pathname==='/admin.html'){
 // so only dated media/icons get the longest cache period.
 const extension=extname(path);
 if(process.env.STAGING_MODE!=='true'){
- if(extension==='.woff2'){
+ if(['/secure-payments.js','/app.js','/mvn-inline-product-20261116.js','/mvn-cart-entry-20261116.js','/mvn-home-clean.js'].includes(u.pathname)){
+  res.setHeader('Cache-Control','no-store');
+ }else if(extension==='.woff2'){
   res.setHeader('Cache-Control','public, max-age=604800, must-revalidate');
  }else if(['.css','.js'].includes(extension)){
   const versioned=u.searchParams.has('v')||/mvn-shopping-bundle-\d+\.css$/.test(u.pathname);
