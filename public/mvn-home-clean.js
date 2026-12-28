@@ -66,7 +66,7 @@
     ['creatine','Creatine','/assets/globtech-creatine-monohydrate-official.webp'],
     ['pre','Pre-workout','/assets/globtech-f1-2-official.webp']
   ]){
-    const a=element('a','mvn-category-shortcut');a.href='/shop.html?cat='+key;a.append(photo(src,label),element('span','',label));categorySection.append(a);
+    const a=element('a','mvn-category-shortcut');a.href='/shop.html?cat='+key;a.append(element('span','',label));categorySection.append(a);
   }
   for(const a of document.querySelectorAll('a[href="#verify-authenticity"]'))a.href='/certificate.html';
   const section = (id,title,description,viewAll,combos=false) => {
@@ -108,7 +108,25 @@
     const media=element('div','mvn-clean-media');
     const ribbon=element('span','mvn-xmas-ribbon','');ribbon.hidden=true;card.append(ribbon);if(item.gift)card.classList.add('mvn-clean-offer-card');
     let main=null;
-    const drawMain = (src, label) => {
+    const drawMain = (src, label, showGifts=false) => {
+      if(item.heroComposition&&src){
+        media.classList.add('mvn-composition-media');
+        const stage=element('div','mvn-festive-composition');
+        stage.setAttribute('role','img');stage.setAttribute('aria-label',label+(showGifts?' with four included gifts':''));
+        const pack=photo('/assets/mvn-hero-whey-cutout.png','',true);pack.classList.add('mvn-composition-pack');stage.append(pack);
+        if(showGifts){
+          for(const [cls,path] of [
+            ['shaker','/assets/unicorn-pro-series-shakers-cutout.png'],
+            ['creatine','/assets/mvn-owner-pro-creatine-blueberry-100g.png'],
+            ['oats','/assets/mvn-mb-oats-50g-cutout-300.webp'],
+            ['bar','/assets/mvn-mb-protein-bar-cutout-300.webp']
+          ]){
+            const wrap=element('div','mvn-composition-'+cls);
+            wrap.append(photo(path,'',true));stage.append(wrap);
+          }
+        }
+        media.replaceChildren(stage);return;
+      }
       main=src?photo(src,label):element('div','mvn-pack-pending','Pack photograph unavailable');
       main.classList.add('mvn-clean-main');
       main.setAttribute('aria-label',label);
@@ -139,23 +157,19 @@
     const setStatus=(message,error=false)=>{status.textContent=message;status.hidden=!message;status.dataset.error=String(error);};
     const update=()=>{
       if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=current.pack;}
-      drawMain(imagePath(current.image),item.name+' · '+current.pack);
-      body.querySelector('.mvn-clean-gift-group')?.remove();
       const hit=selectedRecord(item,current);
+      drawMain(imagePath(current.image),item.name+' · '+current.pack,!!hit);
+      body.querySelector('.mvn-festive-gift-checklist')?.remove();
+      delete card.dataset.giftCount;
       if(item.gift&&hit){
-        const group=element('div','mvn-clean-gift-group');
-        // These are the owner's requested homepage images, not modifications to the order SKU.
-        for(const g of item.gift){
-          const figure=element('figure');
-          const image=photo(g.src,g.name);if(g===unicornShaker)image.classList.add('mvn-unicorn-single-shaker');
-          image.addEventListener('error',()=>image.remove(),{once:true});
-          figure.append(image,element('figcaption','',g.name));group.append(figure);
-        }
-        group.dataset.giftCount=String(item.gift.length);
-        group.append(element('div','mvn-gift-heading','INCLUDED FREE · '+item.gift.length+' GIFT'+(item.gift.length===1?'':'S')));
-        group.prepend(group.lastElementChild);
-        body.insertBefore(group,button);
         card.dataset.giftCount=String(item.gift.length);
+        if(item.heroComposition){
+          const group=element('div','mvn-festive-gift-checklist');
+          group.append(element('h4','',item.gift.length+' free gifts'));
+          const list=element('ul');
+          for(const g of item.gift)list.append(element('li','',g.name));
+          group.append(list);body.insertBefore(group,button);
+        }
       }
       const price=hit?.v.pricePaise;
       // Whey bundle MRP is the exact same 5 lb Coffee base pack MRP, verified live.
@@ -209,6 +223,7 @@
     });
     const refresh=()=>{ready=true;update();};cardRefreshers.push(refresh);update();return {card,refresh};
   }
+  root.append(categorySection);
   if(active){
     const banner=element('section','mvn-festive-banner');banner.id='christmas-combos';
     banner.setAttribute('aria-labelledby','mvn-festive-title');
@@ -216,7 +231,7 @@
     const intro=element('div','mvn-festive-heading');intro.append(title,element('p','','Until 31 December 2026'));
     banner.append(intro);
     const whey=element('div','mvn-festive-whey');banner.append(whey);
-    drawCard({...combos[0],name:'Potency Whey'},whey);
+    drawCard({...combos[0],name:'Potency Whey',heroComposition:true},whey);
     const mass=element('div','mvn-festive-mass');
     const massHeading=element('h2','','NITRO MASS COMBOS');banner.append(massHeading,mass);
     for(const [i,item] of combos.slice(1).entries()){
@@ -225,8 +240,7 @@
     }
     root.append(banner);
   }
-  root.append(categorySection);
-  const best=section('mvnBestSellersClean','SHOP THE COLLECTION','','/shop.html');
+  const best=section('mvnBestSellersClean','BEST SELLERS','','/shop.html');
   const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-3kg':'assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
   const renderRegularBest=()=>{
     for(const id of ['potency-whey','nitro-mass','globtech-creatine','globtech-force-1']){
