@@ -17,10 +17,11 @@ test('owner-approved Christmas photos are byte-exact and correctly assigned',()=
   assert.equal(createHash('sha256').update(readFileSync('public/assets/'+name)).digest('hex'),sha);
   assert.ok(combo.includes('/assets/'+name),name+' appears in the original combo photo stage');
  }
- assert.ok(js.includes("element('h1','','TRAIN WITH INTENT.')"));
+ assert.ok(js.includes("element('h1','','CHRISTMAS & NEW YEAR SPECIAL')"));
  assert.ok(js.includes("active?'#christmas-combos'"));
- assert.ok(js.includes("heroFigure.append(photo('/assets/globtech-f1-2-official.webp'"));
- assert.match(js,/section\('christmas-combos'/);
+ assert.ok(js.includes("/assets/mvn-owner-potency-whey-coffee-5lb.webp"));
+ assert.ok(js.includes("/assets/mvn-owner-mb-bar-choco-almond.webp"));
+ assert.match(js,/banner\.id='christmas-combos'/);
  assert.match(js,/mvn:finder-add/);
  assert.ok(html.includes('src="mvn-app-header-logo.webp"'));
  assert.ok(combo.includes('FREE MB BAR × 1'));
