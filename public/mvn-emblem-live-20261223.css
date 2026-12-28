@@ -99,3 +99,18 @@ html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .
 html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .mvn-card-percent{background:#f3e8d8!important;color:#75401e!important}
 html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .mvn-card-savings{background:#e6f1e8!important;color:#175737!important}
 html body[data-mvn-page] :is(footer.mvn-home-contact,footer.mvn-compact-footer){border-top-color:#d6bca1!important}
+
+/* Unified MVN retail card and detail styling (presentation only). */
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card{border-radius:10px!important;overflow:hidden!important;border-color:#e6e4df!important;box-shadow:none!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .add{border-radius:7px!important;background:#111!important;color:#fff!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card :is(h2,h3,.name){font-family:Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+html body.mvn-fitness-product>main :is(.media,.panel){border-radius:12px!important;border-color:#e6e4df!important}
+html body.mvn-fitness-product>main :is(h1,h2,h3){font-family:Arial,sans-serif!important;text-transform:none!important;letter-spacing:-.025em!important}
+html body.mvn-fitness-product .mvn-inline-order :is(.mvn-launch-primary,.button){border-radius:7px!important}
+@media(max-width:999px){
+ html body[data-mvn-page] #mvn-emblem-header.storehead{grid-template-columns:minmax(0,1fr) auto auto!important;gap:3px!important}
+ html body[data-mvn-page] #mvn-emblem-header>.brand{grid-column:1!important;justify-self:start!important}
+ html body[data-mvn-page] #mvn-emblem-header>.mvn-emblem-left{grid-column:2!important;justify-content:flex-end!important}
+ html body[data-mvn-page] #mvn-emblem-header>.head-actions{grid-column:3!important}
+ html body[data-mvn-page] #mvn-emblem-header .mvn-emblem-menu{order:2!important}
+}
