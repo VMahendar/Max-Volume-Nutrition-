@@ -17,6 +17,7 @@
   const updateNav = () => {for(const a of document.querySelectorAll('.mvn-festive-combo-link,.mvn-emblem-panel a[href="/#christmas-combos"]')){a.href=active?'#christmas-combos':'/shop';if(!active)a.textContent='Shop offers';}};updateNav();
   const mobileMenu=document.querySelector('.mvn-festive-mobile-nav');
   if(mobileMenu)for(const a of mobileMenu.querySelectorAll('a'))a.addEventListener('click',()=>{mobileMenu.open=false;});
+  const formatDisplayPackWeight = label => String(label ?? '').replace(/\b(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b/gi, (_,value)=>Number((Number(value)*0.45359237).toFixed(2))+' kg').replace(/\b(\d+(?:\.\d+)?)\s*(kg|g)\s*(?:bucket|jar|tub)\b/gi, '$1 $2').replace(/\b(\d+(?:\.\d+)?)\s*(kg|g)\b/gi,(_,value,unit)=>value+' '+unit.toLowerCase());
   const rupees = paise => new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0}).format(paise/100);
   const element = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -61,14 +62,14 @@
   const categorySection=element('nav','mvn-quick-categories');
   categorySection.id='shop-by-category';categorySection.setAttribute('aria-label','Shop by category');
   for(const [key,label,src] of [
-    ['whey','Whey','/assets/mvn-owner-potency-whey-coffee-5lb.webp'],
-    ['mass','Gainers','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'],
+    ['whey','Whey protein','/assets/mvn-owner-potency-whey-coffee-5lb.webp'],
+    ['mass','Mass gainers','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'],
     ['creatine','Creatine','/assets/globtech-creatine-monohydrate-official.webp'],
     ['pre','Pre-workout','/assets/globtech-f1-2-official.webp'],
     ['amino','Amino','/assets/globtech-amino-lean-edge-official.webp'],
     ['vitamins','Multivitamins','/assets/mvn-owner-musclevite-60-tabs.webp']
   ]){
-    const a=element('a','mvn-category-shortcut');a.href='/shop.html?cat='+key;a.append(photo(src,label),element('span','',label));categorySection.append(a);
+    const a=element('a','mvn-category-shortcut');a.href='/shop.html?cat='+key;const visual=element('span','mvn-category-visual');visual.append(photo(src,label));a.append(visual,element('span','mvn-category-label',label));categorySection.append(a);
   }
   for(const a of document.querySelectorAll('a[href="#verify-authenticity"]'))a.href='/certificate.html';
   const section = (id,title,description,viewAll,combos=false) => {
@@ -138,7 +139,7 @@
     drawMain(imagePath(item.image),item.name+' · '+item.pack);
     const body=element('div','mvn-clean-card-body');
     const name=element('h3','mvn-clean-name',item.name);
-    const pack=element('p','mvn-clean-pack',item.pack);
+    const pack=element('p','mvn-clean-pack',formatDisplayPackWeight(item.pack));
     body.append(element('span','mvn-clean-brand',item.brand),name);
     const packSlot=element('div','mvn-clean-pack-slot');
     body.append(packSlot);
@@ -147,7 +148,7 @@
     let select=null;
     if(options.length>1){
       select=element('select','mvn-clean-variant');select.setAttribute('aria-label',item.name+' flavour / pack');
-      for(const option of options){const o=element('option','',option.pack);o.value=option.sku;select.append(o);}
+      for(const option of options){const o=element('option','',formatDisplayPackWeight(option.pack));o.value=option.sku;select.append(o);}
       packSlot.append(select);
     } else {packSlot.append(pack);}
     const priceBox=element('div','mvn-clean-pricing');
@@ -160,7 +161,7 @@
     let ready=false;
     const setStatus=(message,error=false)=>{status.textContent=message;status.hidden=!message;status.dataset.error=String(error);};
     const update=()=>{
-      if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=current.pack;}
+      if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=formatDisplayPackWeight(current.pack);}
       const hit=selectedRecord(item,current);
       drawMain(imagePath(current.image),item.name+' · '+current.pack,!!hit);
       body.querySelector('.mvn-festive-gift-checklist')?.remove();
