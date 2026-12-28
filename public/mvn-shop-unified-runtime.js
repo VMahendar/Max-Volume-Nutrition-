@@ -9,7 +9,7 @@
  function normalize(){
   if(!isShop())return;
   const emblem=!!document.getElementById('mvn-emblem-header');
-  set('header.storehead',{'background-color':emblem?'#fff':'#080808','background-image':'none','border-bottom':emblem?'1px solid #e7e7e7':'1px solid #3e3e3e'});
+  set('header.storehead',{'background-color':emblem?'#111':'#080808','background-image':'none','border-bottom':emblem?'1px solid #403528':'1px solid #3e3e3e'});
   set('#shop',{'background-color':emblem?'#fff':'#F8F7F5','background-image':'none',width:'100%','max-width':'none',margin:'0'});
   set('#shop>.section-title',{
    display:'flex','background-color':emblem?'#fff':'#080808',background:emblem?'#fff':'#080808',
