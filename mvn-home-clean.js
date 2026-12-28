@@ -229,15 +229,15 @@
     const refresh=()=>{ready=true;update();};cardRefreshers.push(refresh);update();return {card,refresh};
   }
   // MVN's own editorial storefront, derived from the requested browsing flow.
-  const hero=element('section','mvn-market-hero');hero.id='christmas-combos';
+  const hero=element('section','mvn-market-hero');hero.id='mvn-market-hero';
   const copy=element('div','mvn-market-copy');
-  const title=element('h1','',active?'Christmas & New Year special':'Your training starts here.');
+  const title=element('h1','',active?'CHRISTMAS & NEW YEAR SPECIAL':'Your training starts here.');
   copy.append(element('p','mvn-market-eyebrow',active?'FESTIVE OFFERS · UNTIL 31 DEC':'MAX VOLUME NUTRITION'),title,
     element('p','mvn-market-desc',active?'Shop eligible Unicorn combos with included free gifts.':'Authentic sports nutrition, retail and wholesale.'));
   const heroShop=link('Shop supplements','/shop.html',true);
   let offerDetails;
   if(active){
-    offerDetails=element('details','mvn-market-offers');
+    offerDetails=element('details','mvn-market-offers');offerDetails.id='christmas-combos';
     const summary=element('summary','mvn-market-offer-toggle','Explore Christmas offers');
     const grid=element('div','mvn-market-offer-grid mvn-clean-grid');
     offerDetails.append(summary,grid);
@@ -250,7 +250,12 @@
     ['/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','Unicorn Nitro Mass'],
     ['/assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','Unicorn Nitro Mass 3 kg']
   ])stage.append(photo(src,alt,true));
-  hero.append(copy,stage);root.append(hero);if(offerDetails)root.append(offerDetails);
+  hero.append(copy,stage);root.append(hero);if(offerDetails){
+    root.append(offerDetails);
+    // The festive nav must open the actual offer list.
+    for(const a of document.querySelectorAll('a[href="#christmas-combos"],a[href="/#christmas-combos"]'))a.addEventListener('click',()=>{offerDetails.open=true;});
+    if(typeof location!=='undefined'&&location.hash==='#christmas-combos')offerDetails.open=true;
+  }
   // Main search is directly accessible without opening a drawer.
   const searchBlock=element('section','mvn-market-search');
   searchBlock.append(element('h2','','Find your next supplement'));
