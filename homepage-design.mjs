@@ -48,5 +48,6 @@ export function validateHomepageDesign(value,validImage){
   else if(editableHomepageImages.some(id=>key===id+'Image')){if(typeof item!=='string'||!validImage(item))throw Error('Invalid image.');output[key]=item;}
   else throw Error('Unknown homepage setting: '+key);
  }
- return {version:2,fields:output,order:[...value.order]};
+ if(value.layout!==undefined&&value.layout!=='sale-first-v1')throw Error('Invalid homepage layout.');
+ return {version:2,...(value.layout?{layout:value.layout}:{}),fields:output,order:[...value.order]};
 }
