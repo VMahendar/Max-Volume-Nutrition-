@@ -2,6 +2,8 @@ name: Store completion acceptance
 on:
   push:
     branches: [fix/store-completion-20261117, main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
