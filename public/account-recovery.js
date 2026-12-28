@@ -14,7 +14,7 @@ async function refresh(){
  show('resetPassword',!!reset);
  if(verify&&!s.eligible){say('Sign in to the requesting customer account, then reopen the link from your email.');return;}
  if(verify||reset){say('Complete the requested account security action below.');return;}
- say(s.verified?'Your email address is verified.':s.configured?'Verify your email or request a password reset.':'Email delivery is not configured yet. Please contact store support if you need assistance.');
+ say(s.verified?'Your email address is verified.':s.configured?'Verify your email or request a password reset.':'Self-service email recovery is temporarily unavailable. Contact MVN support for help accessing your account.');
 }
 $('sendVerification').onclick=()=>void run($('sendVerification'),async()=>{await api('/api/account-recovery/request-verification',{});say('If verification is needed, check your inbox for the verification link.');});
 $('requestReset').onsubmit=e=>{e.preventDefault();void run(e.submitter,async()=>{await api('/api/account-recovery/request-reset',formObject(e.currentTarget));say('If the address belongs to a verified customer account, check your inbox for a reset link.');});};

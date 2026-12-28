@@ -17,7 +17,7 @@ try{
  commerceBrowser(browser);
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
- const registration=await context.request.post(base+'/api/register',{headers:{Origin:base},data:{name:'Fixture Owner',email:'owner-browser@example.com',password:'owner-browser-fixture-password'}});assert.equal(registration.status(),200);
+ const registration=await context.request.post(base+'/api/register',{headers:{Origin:base},data:{acceptedTerms:true,name:'Fixture Owner',email:'owner-browser@example.com',password:'owner-browser-fixture-password'}});assert.equal(registration.status(),200);
  db.prepare("UPDATE users SET role='admin' WHERE email='owner-browser@example.com'").run();
  await context.request.post(base+'/api/logout',{headers:{Origin:base},data:{}});
  await page.goto(base+'/admin.html#my-work');await page.locator('#ownerLoginForm').waitFor({state:'visible'});assert.equal(await page.locator('.admin-topbar .owner-preview-status').count(),1);assert.equal(await page.locator('.admin-page-heading').isVisible(),false);assert.equal(await page.locator('#adminMenuToggle').isVisible(),false);assert.equal(await page.locator('.admin-header-brand').innerText(),'MVN Owner');

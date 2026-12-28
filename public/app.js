@@ -29,7 +29,10 @@ async function refreshRetailPrices(){
  const mappedIds=new Set(Object.entries(retailVariantIds).filter(([id])=>!id.startsWith('catalog-')).flatMap(([,ids])=>ids));
  for(const product of data.products){
   const packs=(product.variants||[]).filter(v=>v.pricePaise===null||(Number.isSafeInteger(v.pricePaise)&&v.pricePaise>0));
-  if(!packs.length||packs.every(v=>mappedIds.has(v.id)))continue;
+  if(!packs.length)continue;
+  const core=P.find(p=>!p.id.startsWith('catalog-')&&packs.some(v=>retailVariantIds[p.id]?.includes(v.id)));
+  if(core){if(core.name!==product.name||core.brand!==product.brand)changed=true;core.name=product.name;core.brand=product.brand;for(const [i,v] of core.variants.entries()){const current=packs.find(pack=>pack.id===retailVariantIds[core.id][i]);const uploaded=current?.image||((packs.length===1)?product.image:'');if(/^assets\/updates\//.test(uploaded||'')){if(v.img!==uploaded)changed=true;v.img=uploaded;v.images=current?.images||[];}}}
+  if(packs.every(v=>mappedIds.has(v.id)))continue;
   const id='catalog-'+product.id;if(!/^[a-z0-9-]+$/.test(id))continue;
   let item=P.find(p=>p.id===id);if(!item){item={id,name:product.name,brand:product.brand,cat:({'protein':'whey','mass gainer':'mass','pre-workout':'pre','multivitamin':'vitamins','vitamins':'vitamins','whey':'whey','mass':'mass','pre':'pre','creatine':'creatine','amino':'amino'})[String(product.category).toLowerCase()]||'other',desc:product.description||product.subtitle||'',img:product.image||'',variants:[]};P.push(item);changed=true;}
   if(item.name!==product.name||item.brand!==product.brand||item.desc!==(product.description||product.subtitle||'')||item.img!==(product.image||''))changed=true;
