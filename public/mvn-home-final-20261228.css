@@ -284,3 +284,10 @@ html body[data-mvn-page] #mvn-emblem-header #count{background:#111!important;col
 /* A usable evergreen fallback when JavaScript is turned off. */
 .mvn-noscript-fallback{padding:24px;max-width:1240px;margin:16px auto;background:#111;color:#fff}.mvn-noscript-fallback h1{color:#BF9964}.mvn-noscript-fallback a{display:inline-block;background:#BF9964;color:#111;padding:12px 20px;text-decoration:none;font-weight:bold}
 body:has(.mvn-noscript-fallback) :is(#mvn-static-festive,#mvn-dual-holiday,#mvn-force-landscape,#mvn-unicorn-festive-banner,#mvnEditorial,#mvn-christmas-offers,#unicorn-combo-offer){display:none!important}
+
+/* Single product scene: transparent original pack photographs, no individual white photo tiles. */
+#mvn-clean-home .mvn-sale-scene{position:relative;background:radial-gradient(ellipse at 50% 45%,#f4e5c9 0%,#d8b989 46%,#917044 100%)!important;border:1px solid #a9824d;border-radius:8px;gap:0;padding:14px 12px 10px;align-content:center;overflow:hidden;isolation:isolate}
+#mvn-clean-home .mvn-sale-scene .mvn-sale-pack{height:clamp(160px,25vw,320px)!important;object-fit:contain!important;object-position:center bottom;background:transparent!important;filter:drop-shadow(0 9px 8px #3c291e38);margin:0!important}
+#mvn-clean-home .mvn-sale-hero-gifts{border:0!important;gap:2px;padding:0 5px!important;margin-top:-10px;align-items:end;z-index:1}
+#mvn-clean-home .mvn-sale-hero-gifts .mvn-sale-gift{height:clamp(55px,10vw,110px)!important;object-position:center bottom;background:transparent!important;filter:drop-shadow(0 4px 4px #3c291e38);margin:0!important}
+@media(max-width:760px){#mvn-clean-home .mvn-sale-scene{padding:8px 10px 6px;gap:0}#mvn-clean-home .mvn-sale-scene .mvn-sale-pack{height:clamp(105px,32vw,155px)!important}#mvn-clean-home .mvn-sale-hero-gifts{margin-top:-5px}#mvn-clean-home .mvn-sale-hero-gifts .mvn-sale-gift{height:clamp(48px,15vw,75px)!important}}

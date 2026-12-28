@@ -16,14 +16,21 @@ try{
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   assert.equal((await page.goto(origin+'/shop.html',{waitUntil:'networkidle'})).status(),200);
-  await page.waitForSelector('#grid article.card [data-tool="save"]:enabled');
-  const item=page.locator('#grid article.card').first();
-  await item.locator('[data-tool="save"]').click();await page.getByRole('button',{name:'Saved (1)',exact:true}).click();
-  await page.locator('.mvn-tool-pack').first().waitFor({state:'visible'});assert.equal(await page.locator('.mvn-tool-pack').count(),1);
-  await item.locator('[data-tool="compare"]').click();await page.getByRole('button',{name:'Compare (1/3)',exact:true}).click();
-  assert.equal(await page.locator('.mvn-tool-pack').count(),1);
+  await page.waitForSelector('#grid article.card button.add:visible');
+  assert.equal(await page.locator('.mvn-shopping-tools, .mvn-card-tools, [data-tool="save"], [data-tool="compare"]').count(),0,'Removed shopping tools must not render');
+  assert.equal(await page.locator('#shop > .section-title > p, .mvn-shop-story-copy > p').count(),0,'Only necessary collection and brand content');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Shop must fit viewport');
+  const footer=page.locator('.mvn-compact-footer-links a');
+  assert.equal(await footer.count(),5);
+  for(const link of await footer.all()){
+   assert.ok(await link.isVisible(),'Policy link stays visible');
+   const details=await link.evaluate(el=>({background:getComputedStyle(el).backgroundColor,height:el.getBoundingClientRect().height}));
+   assert.equal(details.background,'rgba(0, 0, 0, 0)','Footer links are plain text, not black buttons');
+   assert.ok(details.height>=43,'Footer links have accessible touch targets');
+  }
   await page.screenshot({path:'reports/visual-qa/commerce-shop-'+viewport.width+'.png',fullPage:true});
-  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Saved (1)',exact:true}).waitFor();
+  await page.reload({waitUntil:'networkidle'});await page.waitForSelector('#grid article.card button.add:visible');
+  assert.equal(await page.locator('.mvn-shopping-tools, .mvn-card-tools').count(),0,'The removed tools stay gone after reload');
   const add=page.locator('#grid button.add:enabled:visible').first();await add.click();await page.waitForFunction(()=>document.getElementById('drawer').classList.contains('open'));
   assert.ok(Number(await page.locator('#count').innerText())>=1);
   const cart=page.locator('#drawer');

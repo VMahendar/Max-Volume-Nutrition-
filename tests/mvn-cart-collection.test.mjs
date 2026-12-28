@@ -38,6 +38,7 @@ test('cart shows free delivery only for a known zero charge and no false savings
  assert.equal(cartFixture({qty:4,stock:3}).nodes.send.disabled,true);
 });
 test('collection filters and mobile cart layout use the existing controls',()=>{
+ assert.doesNotMatch(shop,/<script[^>]*mvn-shopping-tools\.js/,'Save and Compare controls are not inserted in collection');
  assert.match(shop,/SHOP ALL <strong>SUPPLEMENTS/);assert.match(shop,/SHOP GLOBE-TECH/);assert.match(shop,/SHOP UNICORN PRO/);
  assert.match(app,/goalCategories\[shopGoal\]/);assert.match(app,/finderAvailability/);
  assert.match(css,/\.mvn-cart-remove\{[^}]*min-height:44px/);assert.match(css,/#mvnShopFilters\{position:sticky/);
