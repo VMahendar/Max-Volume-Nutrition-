@@ -245,7 +245,7 @@ if(path==='/api/promotion-quote'&&req.method==='POST'){
  const b=JSON.parse(await body(req));try{return json(res,200,campaignQuote({campaigns:C.setting('campaigns'),products:C.catalogue(null),items:b.items,code:b.code,surface:b.surface}));}catch(error){fail(400,error.message);}
 }
 if(path==='/api/homepage-carousel'&&req.method==='GET')return json(res,200,{carousel:C.setting('homepageCarouselPublishedV1')||defaultCarousel});
-if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',serviceStates:C.setting('store').serviceStates,paymentReady:!!enabled()});
+if(path==='/api/retail/catalog'&&req.method==='GET')return json(res,200,{products:C.catalogue(null),tier:'retail',serviceStates:C.setting('store').serviceStates,shippingPaise:C.setting('store').shippingPaise,paymentReady:!!enabled()});
 if(path==='/api/dealer/catalog'&&req.method==='GET'){requireUser(user);return json(res,200,{products:approvedTradeCatalogue(C,user),tier:C.pricingTier(user)});}
 if(path==='/api/dealer/quote'&&req.method==='POST'){requireUser(user);if(!rate('dealer-quote:'+user.id,60))fail(429,'Please wait before requesting another quote.');const b=JSON.parse(await body(req,10000));return json(res,200,quoteTrade(C,user,b.items));}
 if(path==='/api/account-recovery/status'&&req.method==='GET')return json(res,200,accountRecovery.status(user));
