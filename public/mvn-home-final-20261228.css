@@ -280,3 +280,7 @@ html body[data-mvn-page] #mvn-emblem-header #count{background:#111!important;col
  html body #mvn-emblem-header :is(summary,.account-link,#bag)>svg{width:28px!important;height:28px!important}
  html body #mvn-emblem-header>.mvn-emblem-left,html body #mvn-emblem-header>.head-actions{gap:2px!important}
 }
+
+/* A usable evergreen fallback when JavaScript is turned off. */
+.mvn-noscript-fallback{padding:24px;max-width:1240px;margin:16px auto;background:#111;color:#fff}.mvn-noscript-fallback h1{color:#BF9964}.mvn-noscript-fallback a{display:inline-block;background:#BF9964;color:#111;padding:12px 20px;text-decoration:none;font-weight:bold}
+body:has(.mvn-noscript-fallback) :is(#mvn-static-festive,#mvn-dual-holiday,#mvn-force-landscape,#mvn-unicorn-festive-banner,#mvnEditorial,#mvn-christmas-offers,#unicorn-combo-offer){display:none!important}
