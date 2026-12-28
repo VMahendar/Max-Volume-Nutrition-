@@ -237,14 +237,14 @@
   const heroDetails=element('p','mvn-sale-details'),heroValues=element('div','mvn-sale-values'),heroCta=link('SHOP SALE OFFERS','#christmas-combos',true);
   heroCopy.append(headline,heroDetails,heroValues,heroCta);
   const heroPhoto=(src,alt,cls)=>{const img=photo(src,alt,true);img.classList.add(cls);return img;};
-  const normalHeroPics=()=>[heroPhoto(combos[0].image,'Potency Whey','mvn-sale-pack'),heroPhoto(combos[2].image,'Nitro Mass Gainer','mvn-sale-pack')];
+  const normalHeroPics=()=>{const primary=heroPhoto(combos[0].image,'Potency Whey','mvn-sale-pack');primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer','mvn-sale-pack')];};
   let visualSeasonal=null;
   const drawHero=()=>{
     const seasonal=Date.now()<END;
-    headline.textContent=seasonal?'WHEY & GAINER SALE':'PERFORMANCE NUTRITION';
+    if(visualSeasonal!==seasonal){headline.textContent=seasonal?'WHEY & GAINER SALE':'PERFORMANCE NUTRITION';
     heroDetails.textContent=seasonal?'Choose a whey or gainer bundle. Each includes a free shaker, protein bar and oats. Ends 31 December 2026.':'Explore authentic whey, mass gainers, creatine and training essentials.';
     heroCta.textContent=seasonal?'SHOP SALE OFFERS':'SHOP ALL PRODUCTS';heroCta.href=seasonal?'#christmas-combos':'/shop.html';
-    if(visualSeasonal!==seasonal){visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());
+    visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());
       if(seasonal){const gifts=element('div','mvn-sale-hero-gifts');for(const gift of [unicornShaker,oats,bar])gifts.append(heroPhoto(gift.src,gift.name,'mvn-sale-gift'));heroScene.append(gifts);}}
     heroValues.replaceChildren();
     if(!seasonal)return;
@@ -329,7 +329,7 @@
     reviewSection.hidden=!grid.childElementCount;
   };
   getCatalog().then(products=>{indexCatalog(products);renderRegularBest();renderAdditionalOffers();cardRefreshers.forEach(refresh=>refresh());loadVerifiedReviews();})
-    .catch(()=>{cardRefreshers.forEach(refresh=>refresh());best.grid.append(element('p','','Catalogue temporarily unavailable. Please open Shop.'));});
+    .catch(()=>{cardRefreshers.forEach(refresh=>refresh());best.grid.append(element('p','','Catalogue temporarily unavailable. Please open Shop.'));}).finally(()=>{root.dataset.mvnReady='true';});
   document.querySelector('.mvn-shop-guide')?.remove();
   byId('mvnApprovedWholesaleTitle')?.closest('section')?.remove();
   // All certificate, wholesale and account pages remain available through navigation.
