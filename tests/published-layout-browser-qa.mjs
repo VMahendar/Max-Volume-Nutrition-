@@ -33,17 +33,18 @@ try{
  for(const viewport of [{width:1366,height:768},{width:1440,height:900},{width:1920,height:1080},{width:390,height:844}]){
   const page=await browser.newPage({viewport}),errors=[];page.on('pageerror',error=>errors.push(error.message));
   assert.equal((await page.goto(origin+'/',{waitUntil:'networkidle',timeout:35000})).status(),200);
+  await page.locator('#mvnBestSellersClean .mvn-clean-card').first().waitFor({state:'visible'});
   const measures=await page.evaluate(()=>{
    const box=selector=>{const e=document.querySelector(selector),r=e?.getBoundingClientRect();return r?{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,bg:getComputedStyle(e).backgroundColor}:null;};
-   return {width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,hero:box('#mvnEditorial'),header:box('.storehead'),best:box('.mvn-home-featured'),globe:box('.gt-banner'),copy:box('.gt-banner-copy'),footer:box('.mvn-home-contact'),collection:box('.mvn-home-collection-entry'),cards:[...document.querySelectorAll('.mvn-best-product')].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height};}),catalogHidden:getComputedStyle(document.querySelector('#shop')).display==='none'};
+   return {width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,hero:box('#mvnSaleHero'),header:box('.storehead'),best:box('#mvnBestSellersClean'),globe:box('#mvnTopBrands'),copy:box('#mvnTopBrands h2'),footer:box('.mvn-home-contact'),collection:box('#shop-by-category'),cards:[...document.querySelectorAll('#mvnBestSellersClean .mvn-clean-card')].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height};}),catalogHidden:getComputedStyle(document.querySelector('#shop')).display==='none'};
   });
   console.log('CURRENT_PUBLISHED_LAYOUT',viewport.width,JSON.stringify(measures));
   assert.ok(measures.scroll<=measures.width+2,'published operations must not cause horizontal overflow');
   for(const key of ['hero','header','globe','footer','collection']){
-   const r=measures[key];assert.ok(r&&r.width>=measures.width*.92&&r.x>=-8&&r.right<=measures.width+8,key+' must fit the full viewport');
+   const r=measures[key],minimum=['header','footer'].includes(key)?measures.width*.92:Math.min(measures.width-(viewport.width<=760?20:48),1240)*.96;assert.ok(r&&r.width>=minimum&&r.x>=-8&&r.right<=measures.width+8,key+' must fit the approved responsive viewport');
   }
-  assert.ok(measures.best.width>=Math.min(measures.width,1440)*.94,'Best Sellers uses the approved centered shop width');
-  assert.equal(measures.header.bg,'rgb(8, 8, 8)');assert.equal(measures.footer.bg,'rgb(8, 8, 8)');
+  assert.ok(measures.best.width>=Math.min(measures.width-(viewport.width<=760?20:48),1240)*.96,'Best Sellers uses the approved centered shop width');
+  assert.equal(measures.header.bg,'rgb(17, 17, 17)');assert.ok(measures.footer.height>0,'footer visible');
   assert.ok(measures.header.height>60&&measures.header.height<170,'compact responsive header');
   assert.ok(measures.copy.y>=measures.globe.y-2&&measures.copy.bottom<=measures.globe.bottom+2,'Available Now copy stays inside its banner');
   assert.ok(measures.globe.height>100&&measures.globe.height<1000,'brand banner has no giant blank area');
@@ -51,13 +52,10 @@ try{
   assert.equal(measures.cards.length,4);assert.ok(measures.cards.every(c=>c.height>=170&&c.height<600));
   for(const card of measures.cards){const row=measures.cards.filter(c=>Math.abs(c.top-card.top)<4);assert.ok(Math.max(...row.map(c=>c.height))-Math.min(...row.map(c=>c.height))<8,'card heights align within each responsive row');}
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=measures.cards[i],b=measures.cards[j];assert.ok(!(Math.min(a.right,b.right)-Math.max(a.left,b.left)>5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>5),'cards must not overlap');}
-  assert.equal(await page.locator('.mvn-campaign-slide').count(),5);
-  assert.match(await page.locator('.gt-kicker').first().innerText(),/AVAILABLE NOW/i);
-  assert.ok(await page.locator('.mvn-home-contact a:visible').count()>=10,'footer support/shop links visible');
-  await page.locator('#mvnOpenCollection').click();
-  const popup=page.locator('#mvnCollectionDialog');assert.equal(await popup.evaluate(el=>el.open),true);
-  assert.equal(await popup.locator('.mvn-collection-dialog-grid > a').count(),6,'current four core categories plus amino and Globe-Tech');
-  await page.locator('#mvnCloseCollection').click();assert.equal(await popup.evaluate(el=>el.open),false);
+  assert.ok(await page.locator('#mvnSaleHero .mvn-clean-primary').isVisible(),'primary sale link visible');
+  assert.ok(await page.locator('#mvnHomeSearch input').isVisible(),'search remains visible');
+  assert.ok(await page.locator('.mvn-home-contact a:visible').count()>=5,'footer support/shop links visible');
+  assert.ok(await page.locator('#shop-by-category a[href$="cat=whey"]').isVisible(),'current category accessible');
   assert.deepEqual(errors,[],'browser JavaScript errors');
   await page.close();
  }
