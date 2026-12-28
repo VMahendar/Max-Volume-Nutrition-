@@ -28,14 +28,14 @@ try{
  await page.locator('#loginForm button').click();
  await page.locator('#workspace').waitFor({state:'visible',timeout:15000});
  const iframe=page.frameLocator('#preview');
- await iframe.locator('#mvnEditorialTitle').waitFor({state:'visible',timeout:15000});
- await iframe.locator('#mvnEditorialTitle').click({force:true});
+ await iframe.locator('#mvn-sale-title').waitFor({state:'visible',timeout:15000});
+ await iframe.locator('#mvn-sale-title').click({force:true});
  // Directly dragging the selected heading must move the object even without using a handle.
- const headingBox=await iframe.locator('#mvnEditorialTitle').boundingBox();
+ const headingBox=await iframe.locator('#mvn-sale-title').boundingBox();
  assert.ok(headingBox&&headingBox.width>20,'editable headline exists');
  await page.mouse.move(headingBox.x+headingBox.width*.35,headingBox.y+headingBox.height*.5);
  await page.mouse.down();await page.mouse.move(headingBox.x+headingBox.width*.35+42,headingBox.y+headingBox.height*.5+18,{steps:9});await page.mouse.up();
- await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvnEditorialTitle')?.style.transform?.includes('translate('),null,{timeout:15000});
+ await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvn-sale-title')?.style.transform?.includes('translate('),null,{timeout:15000});
 
  await page.locator('#propertyControls').waitFor({state:'visible',timeout:15000});
  assert.match(await page.locator('#selectionName').innerText(),/H1|EM/);
@@ -43,12 +43,12 @@ try{
  await page.locator('#setText').click();
  await page.waitForFunction(()=>{
   const inside=document.querySelector('#preview')?.contentDocument;
-  return inside?.querySelector('#mvnEditorialTitle')?.textContent==='YOUR CUSTOM MVN HERO';
+  return inside?.querySelector('#mvn-sale-title')?.textContent==='YOUR CUSTOM MVN HERO';
  },null,{timeout:15000});
  await page.locator('#width').fill('510');
  await page.locator('#height').fill('160');
  await page.locator('#applyStyle').click();
- await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvnEditorialTitle')?.style.getPropertyValue('width')==='510px',null,{timeout:15000});
+ await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvn-sale-title')?.style.getPropertyValue('width')==='510px',null,{timeout:15000});
  // All four resize handles must exist and drag the actual selected object.
  const handle=iframe.locator('[data-handle="se"]');
  await handle.waitFor({state:'visible'});
@@ -57,7 +57,7 @@ try{
  assert.ok(box,'resize corner visible');
  await page.mouse.move(box.x+12,box.y+12);await page.mouse.down();
  await page.mouse.move(box.x+54,box.y+32,{steps:6});await page.mouse.up();
- await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvnEditorialTitle')?.style.width&&Number.parseInt(document.querySelector('#preview').contentDocument.querySelector('#mvnEditorialTitle').style.width,10)>510,null,{timeout:15000});
+ await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvn-sale-title')?.style.width&&Number.parseInt(document.querySelector('#preview').contentDocument.querySelector('#mvn-sale-title').style.width,10)>510,null,{timeout:15000});
  await page.locator('#addButton').click();
  await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('[data-mvn-builder-created]'),null,{timeout:15000});
  // Cut and paste should duplicate a design block and hide its old position, not change commerce data.
@@ -66,28 +66,28 @@ try{
  await page.locator('#paste').click();
  await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelectorAll('[data-mvn-builder-created]').length>=2,null,{timeout:15000});
  // Upload a replacement to the existing group banner rather than creating a new product.
- await iframe.locator('.mvn-owner-banner-img').evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})));
+ await iframe.locator('#mvnSalePrimaryImage').evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})));
  await page.waitForFunction(()=>document.querySelector('#selectionName')?.textContent.includes('IMG'),null,{timeout:15000});
  const imageBytes=readFileSync('public/icons/app-192.png');
  await page.locator('#fileUpload').setInputFiles({name:'visual-banner.png',mimeType:'image/png',buffer:imageBytes});
  await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('Photo uploaded'),null,{timeout:15000});
- await page.waitForFunction(()=>/assets\/homepage\/[a-f0-9]{64}\.png/.test(document.querySelector('#preview')?.contentDocument?.querySelector('.mvn-owner-banner-img')?.getAttribute('src')||''),null,{timeout:15000});
+ await page.waitForFunction(()=>/assets\/homepage\/[a-f0-9]{64}\.png/.test(document.querySelector('#preview')?.contentDocument?.querySelector('#mvnSalePrimaryImage')?.getAttribute('src')||''),null,{timeout:15000});
  // One-click edge-to-edge section control must remove the banner's constrained white margins.
  assert.equal(await page.locator('#replaceSelected').isVisible(),true,'selected image has a visible Replace Photo button');
  await page.locator('#fullBleed').click();
  await page.waitForFunction(()=>{
-  const hero=document.querySelector('#preview')?.contentDocument?.querySelector('#mvnEditorial');
+  const hero=document.querySelector('#preview')?.contentDocument?.querySelector('#mvnSaleHero');
   return hero?.style.getPropertyValue('width')==='100vw';
  },null,{timeout:15000});
- assert.match(await iframe.locator('#mvnEditorial').getAttribute('style'),/width: 100vw/);
+ assert.match(await iframe.locator('#mvnSaleHero').getAttribute('style'),/width: 100vw/);
  // Unlock clipping/size restrictions on selected banner and test dimensions above old maximums.
  await page.locator('#unlockLayout').click();
- await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('.mvn-owner-banner-img')?.style.getPropertyValue('max-height')==='none',null,{timeout:15000});
+ await page.waitForFunction(()=>document.querySelector('#preview')?.contentDocument?.querySelector('#mvnSalePrimaryImage')?.style.getPropertyValue('max-height')==='none',null,{timeout:15000});
  await page.locator('#height').fill('2600');
  await page.locator('#x').fill('12000');
  await page.locator('#applyStyle').click();
  await page.waitForFunction(()=>{
-  const image=document.querySelector('#preview')?.contentDocument?.querySelector('.mvn-owner-banner-img');
+  const image=document.querySelector('#preview')?.contentDocument?.querySelector('#mvnSalePrimaryImage');
   return image?.style.getPropertyValue('height')==='2600px';
  },null,{timeout:15000});
  assert.equal(await page.locator('#height').inputValue(),'2600','height has no former 1600px cap');
@@ -104,8 +104,8 @@ try{
  assert.equal(C.setting('visualBuilderPublishedV1'),null,'editing draft cannot change customer store');
  const publicHome=await context.newPage();
  await publicHome.goto(origin+'/',{waitUntil:'domcontentloaded'});
- assert.equal(await publicHome.locator('#mvnEditorialTitle').count(),1);
- assert.notEqual(await publicHome.locator('#mvnEditorialTitle').innerText(),'YOUR CUSTOM MVN HERO','private draft not public');
+ assert.equal(await publicHome.locator('#mvn-sale-title').count(),1);
+ assert.notEqual(await publicHome.locator('#mvn-sale-title').innerText(),'YOUR CUSTOM MVN HERO','private draft not public');
  await page.locator('#page').selectOption('/about.html');
  await iframe.locator('body').waitFor({state:'visible'});
  await page.locator('#addText').click();
@@ -118,7 +118,7 @@ try{
  assert.ok(published.pages['/about.html']?.length>0);
  assert.equal(published.pages['/'],undefined,'home is not published when about is selected');
  await publicHome.reload();
- assert.notEqual(await publicHome.locator('#mvnEditorialTitle').innerText(),'YOUR CUSTOM MVN HERO','homepage remains original');
+ assert.notEqual(await publicHome.locator('#mvn-sale-title').innerText(),'YOUR CUSTOM MVN HERO','homepage remains original');
  await page.locator('[data-view="mobile"]').click();
  assert.ok(await page.locator('#preview').evaluate(el=>el.classList.contains('mobile')));
  assert.deepEqual(errors,[],'builder must not raise browser JavaScript errors');
