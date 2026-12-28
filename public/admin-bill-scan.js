@@ -38,9 +38,10 @@ function parseUnitPrice(line){
  return m?moneyNumber(m[1]):'';
 }
 function findRows(text,products){
- const lines=text.split(/\\r?\\n/).map(x=>x.replace(/\\s+/g,' ').trim()).filter(Boolean);
+ const lines=text.split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
  const hits=new Map();
  for(const product of products){
+  if(product.id?.startsWith('xmas26-'))continue; // Promotions use the physical product inventory.
   const nameTokens=tokens(product.name);
   if(!nameTokens.length)continue;
   for(let i=0;i<lines.length;i++){
