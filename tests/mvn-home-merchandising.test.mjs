@@ -35,26 +35,26 @@ function fixture(now,unavailable=false){
  runInNewContext(source,{document,Date:Clock,Intl,AbortSignal,CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},fetch:async url=>({ok:true,json:async()=>url.includes('/api/reviews')?{reviews:[]}:{tier:'retail',products:liveProducts}}),setTimeout:()=>1,clearTimeout:()=>{}});
  return {document,events,body};
 }
-test('decluttered festive homepage: one banner, three combos, four regular cards and exactly one cart event per selection',async()=>{
+test('sale-first homepage: one hero, seven combos, four regular cards and one cart event per selection',async()=>{
  const {document,events}=fixture(Date.parse('2026-12-21T12:00:00+05:30'));
  await new Promise(resolve=>setImmediate(resolve));
  const root=document.getElementById('mvn-clean-home');
- assert.deepEqual(root.children.map(x=>x.id),['shop-by-category','christmas-combos','mvnStoreTrust','mvnBestSellersClean','mvnTopBrands']);
+ assert.deepEqual(root.children.map(x=>x.id),['mvnSaleHero','mvnHomeSearch','mvnStoreTrust','mvnBestSellersClean','christmas-combos','','shop-by-category','mvnHomeGoals','mvnTopBrands','mvnHomeReviews','mvnHomeDelivery']);
  assert.equal(document.getElementById('mvnStoreTrust').querySelectorAll('a').length,4);
  assert.equal(document.getElementById('mvnTopBrands').querySelector('h2').textContent,'TOP BRANDS');
  assert.equal(document.getElementById('mvnTopBrands').querySelectorAll('.mvn-brand-entry').length,2);
- assert.equal(root.querySelector('h1').textContent,'CHRISTMAS & NEW YEAR SPECIAL');
- assert.equal(root.querySelectorAll('.mvn-category-shortcut').length,4);
+ assert.equal(root.querySelector('h1').textContent,'WHEY & GAINER SALE');
+ assert.equal(root.querySelectorAll('.mvn-category-shortcut').length,6);
  const combos=document.getElementById('christmas-combos').querySelectorAll('.mvn-clean-card');
  const imports=document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card');
- assert.equal(combos.length,3);assert.equal(imports.length,4);
+ assert.equal(combos.length,7);assert.equal(imports.length,4);
  const cards=[...combos,...imports];
- assert.deepEqual(cards.map(c=>c.querySelectorAll('figure').length),[0,0,0,0,0,0,0]);
- assert.equal(combos[0].querySelector('.mvn-festive-composition').querySelectorAll('img').length,5);
+ assert.equal(cards.every(c=>c.querySelectorAll('figure').length===0),true);
+ assert.equal(root.querySelector('.mvn-sale-scene').querySelectorAll('img').length,5);
  assert.equal(combos[0].querySelector('.mvn-festive-gift-checklist').querySelectorAll('li').length,4);
- assert.deepEqual(combos.map(c=>c.dataset.giftCount),['4','4','4']);
+ assert.deepEqual(combos.map(c=>c.dataset.giftCount),['4','4','4','1','3','3','3']);
  assert.equal(root.querySelector('#mvnBestSellersClean').querySelector('h2').textContent,'BEST SELLERS');
- assert.match(combos[0].textContent,/₹4,600.*₹8,599/);
+ assert.match(combos[0].textContent,/₹4,600.*₹8,599/);assert.match(root.querySelector('.mvn-sale-values').textContent,/MRP ₹8,599Now ₹4,600Save ₹3,999/);
  assert.match(combos[1].textContent,/₹2,099.*₹4,299/);
  assert.match(combos[2].textContent,/₹3,099.*₹6,580/);
  assert.match(combos[2].textContent,/52% OFF/);
@@ -75,6 +75,8 @@ test('festive sections are absent from the new year; four regular best sellers r
  const {document}=fixture(Date.parse('2027-01-01T00:00:00+05:30'));
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(document.getElementById('christmas-combos'),null);
+ assert.equal(document.getElementById('mvnSaleHero').querySelector('h1').textContent,'PERFORMANCE NUTRITION');
+ assert.equal(document.getElementById('mvnSaleHero').querySelector('.mvn-clean-btn').href,'/shop.html');
  assert.equal(document.getElementById('mvn-christmas-offers'),null);
  assert.equal(document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card').length,4);
 });
