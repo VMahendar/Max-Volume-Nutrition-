@@ -130,6 +130,7 @@ const failedPackPhotos=new Set();
 function visiblePackOptions(p){
  // A missing or broken photograph must not hide a real, priced supplement.
  // Keep exact-size/flavour product photos optional; never substitute another pack.
+ if(document.body.dataset.mvnPage==="shop"&&p.id.startsWith("catalog-xmas26-"))return [];
  return p.variants.map((v,i)=>({v,i})).filter(({v})=>v.price===null?(!p.id.startsWith("catalog-xmas26-")&&v.stock!==0):(Number.isFinite(v.price)&&v.price>0));
 }
 function displayVariant(p){
