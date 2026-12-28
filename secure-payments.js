@@ -14,13 +14,23 @@
   if(index)termsLabel.append(document.createTextNode(' · '));const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener noreferrer';termsLabel.append(a);
  }
  const note=document.createElement('p'),review=document.createElement('div');note.id='securePaymentMessage';note.setAttribute('role','status');review.id='securePaymentReview';
- fields.append(legend,emailLabel,termsLabel,note,review);preference.parentElement.after(fields);
+ fields.append(legend,emailLabel,termsLabel);preference.parentElement.after(fields);
  const send=document.getElementById('send'),originalLabel=send.textContent,consent=document.getElementById('leadConsent'),consentText=consent?.nextSibling,originalConsent=consentText?.textContent;
  const notice=form.querySelector('.checkout-message'),noticeSmall=notice?.nextElementSibling;
  let ready=false,busy=false,attempt=null;
+ send.after(note,review);
+ note.setAttribute('aria-live','polite');
+ function reveal(element){element.scrollIntoView({block:'nearest'});}
+ form.addEventListener('invalid',event=>{note.textContent='Please complete '+(event.target.closest('label')?.textContent.trim().slice(0,80)||'the required checkout details')+'.';},true);
+ const stateInput=document.getElementById('customerState');
+ function setStates(states){if(!Array.isArray(states)||!states.length||stateInput.tagName==='SELECT'||!stateInput.isConnected)return;const select=document.createElement('select');select.id=stateInput.id;select.required=true;select.autocomplete='address-level1';const empty=document.createElement('option');empty.value='';empty.textContent='Select delivery state';select.append(empty);for(const name of states){const option=document.createElement('option');option.value=name;option.textContent=name;select.append(option);}const match=states.find(name=>name.toLowerCase()===stateInput.value.trim().toLowerCase());select.value=match||'';stateInput.replaceWith(select);}
+ const phone=document.getElementById('customerPhone');phone.pattern='[6-9][0-9]{9}';document.getElementById('customerName').minLength=2;document.getElementById('customerAddress').minLength=8;document.getElementById('customerCity').minLength=2;
+ const waChoice=document.getElementById('orderWhatsappChoice');if(waChoice){waChoice.remove();}
+ const lead=document.getElementById('leadConsent');if(lead){lead.required=false;lead.closest('label').hidden=true;lead.closest('label').style.display='none';}
+ termsLabel.append(document.createTextNode(' and understand my order and delivery details are saved to process my purchase.'));
  preference.replaceChildren(option);preference.value=option.value;
  const online=()=>preference.value==='secure-online';
- function mode(){fields.hidden=!online();email.disabled=terms.disabled=!online();send.textContent=online()?'REVIEW SECURE PAYMENT →':originalLabel;if(notice)notice.hidden=online();if(noticeSmall?.tagName==='SMALL')noticeSmall.hidden=online();if(consentText&&originalConsent)consentText.textContent=online()?' I understand Max Volume Nutrition will save my order and delivery details to process this purchase. This does not subscribe me to marketing messages.':originalConsent;review.replaceChildren();}
+ function mode(){fields.hidden=!online();email.disabled=terms.disabled=!online();send.textContent=online()?'CONTINUE TO PAYMENT →':originalLabel;if(notice)notice.hidden=online();if(noticeSmall?.tagName==='SMALL')noticeSmall.hidden=online();if(consentText&&originalConsent)consentText.textContent=online()?' I understand Max Volume Nutrition will save my order and delivery details to process this purchase. This does not subscribe me to marketing messages.':originalConsent;review.replaceChildren();}
  preference.addEventListener('change',mode);mode();
  form.addEventListener('input',()=>review.replaceChildren());
  const format=paise=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(paise/100);
@@ -43,11 +53,11 @@
   }catch(error){note.textContent=error.message+' Order '+order.id;unlock();}
  }
  form.addEventListener('submit',async event=>{
-  if(!online())return;event.preventDefault();event.stopImmediatePropagation();if(busy||!form.reportValidity())return;
-  if(document.getElementById('offerCode').value.trim()){note.textContent='Offer codes cannot yet be applied to online payments. Remove the code to continue, or contact MVN support for help with your offer.';return;}
+  event.preventDefault();event.stopImmediatePropagation();if(busy||!form.reportValidity())return;
+  if(document.getElementById('offerCode').value.trim()){note.textContent='Remove the offer code to continue with Razorpay. Product sale prices and included gifts still apply.';reveal(note);return;}
   busy=true;send.disabled=true;review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
   try{
-   const response=await fetch('/api/retail/catalog',{cache:'no-store'});if(!response.ok)throw Error('Current payment readiness could not be checked.');const current=await response.json();if(current.paymentReady!==true)throw Error('Online payments are unavailable. No payment has been taken.');
+   const response=await fetch('/api/retail/catalog',{cache:'no-store'});if(!response.ok)throw Error('Current payment readiness could not be checked.');const current=await response.json();setStates(current.serviceStates);if(!form.reportValidity())throw Error('Select your delivery state and complete the required fields.');if(current.paymentReady!==true)throw Error('Online payments are unavailable. No payment has been taken.');
    await refreshRetailPrices();drawCart();
    if(Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);}))throw Error('An item is unavailable or exceeds available stock. Remove or reduce that item in your cart.');
    const snapshot=Object.fromEntries(Object.entries(cart));
@@ -60,10 +70,10 @@
    const order=await api('/api/checkout',payload,{'Idempotency-Key':attempt.key});remember(order);
    const summary=document.createElement('p');summary.textContent='Server-confirmed total: '+format(order.amount)+' including the configured delivery charge and applicable taxes. Review this total before continuing.';
    const button=document.createElement('button');button.type='button';button.textContent='Continue to Razorpay · '+format(order.amount);
-   button.onclick=()=>{if(!busy)openPayment(order,customer,snapshot);};review.append(summary,button);note.textContent='Order '+order.id+' is prepared. Payment has not been taken.';
-  }catch(error){note.textContent=error.message;}
-  finally{busy=false;send.disabled=!Object.keys(cart).length;}
+   button.className='primary send';button.onclick=()=>{if(busy)return;if(JSON.stringify(cart)!==JSON.stringify(snapshot)){review.replaceChildren();note.textContent='Your cart changed. Review the updated order before paying.';return;}openPayment(order,customer,snapshot);};review.append(summary,button);note.textContent='Order '+order.id+' is prepared. Payment has not been taken.';button.focus({preventScroll:true});reveal(button);
+  }catch(error){note.textContent=error.message;reveal(note);}
+  finally{busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});}
  },true);
- fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();if(data.paymentReady===true){ready=true;preference.replaceChildren(option);preference.value=option.value;mode();}}).catch(()=>{});
+ fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();setStates(data.serviceStates);if(data.paymentReady===true)ready=true;}).catch(()=>{});
  fetch('/api/session',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.user){email.value=data.user.email;email.readOnly=true;}}).catch(()=>{});
 })();
