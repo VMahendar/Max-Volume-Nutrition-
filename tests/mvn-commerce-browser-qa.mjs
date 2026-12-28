@@ -33,6 +33,16 @@ try{
   assert.ok(size.quantity.width>=43&&size.quantity.height>=43,'Quantity targets fit the minimum touch area');
   assert.ok(size.scroll.bottom<=size.action.top+1,'Payment action does not cover cart content');
   assert.match(await cart.locator('#cart-totals').innerText(),/Delivery/);
+  assert.equal(await cart.locator('#cart-totals').getAttribute('aria-live'),'polite');
+  const plus=cart.locator('[data-plus]:enabled').first();
+  if(await plus.count()){
+   const key=await plus.getAttribute('data-plus'),before=Number(await page.locator('#count').innerText());
+   await plus.focus();await page.keyboard.press('Enter');
+   assert.equal(Number(await page.locator('#count').innerText()),before+1);
+   assert.ok(await page.evaluate(key=>Object.values(document.activeElement.dataset).includes(key),key),'Keyboard focus remains on the edited cart line');
+   await cart.locator('[data-minus]').first().click();
+   assert.equal(Number(await page.locator('#count').innerText()),before);
+  }
   assert.equal(await cart.locator('#customerState').evaluate(el=>el.tagName),'SELECT');
   await page.screenshot({path:'reports/visual-qa/commerce-cart-'+viewport.width+'.png',fullPage:true});
   console.log('MVN new cart checks passed at width '+viewport.width,JSON.stringify(size));

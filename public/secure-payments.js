@@ -20,6 +20,16 @@
  const send=document.getElementById('send'),originalLabel=send.textContent,consent=document.getElementById('leadConsent'),consentText=consent?.nextSibling,originalConsent=consentText?.textContent;
  const notice=form.querySelector('.checkout-message'),noticeSmall=notice?.nextElementSibling;
  let ready=false,busy=false,attempt=null;
+ // Keep the submit button locked even if the cart is redrawn during a request.
+ function setBusy(value){
+  busy=value;
+  if(value){send.dataset.checkoutBusy='true';send.disabled=true;}
+  else{delete send.dataset.checkoutBusy;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});}
+ }
+ function checkoutCustomer(){
+  const customer=Object.fromEntries([['name','customerName'],['phone','customerPhone'],['address','customerAddress'],['city','customerCity'],['state','customerState'],['pincode','customerPincode']].map(([key,id])=>[key,document.getElementById(id).value.trim()]));
+  customer.email=email.value.trim();return customer;
+ }
  // Keep checkout action visible while cart and delivery details scroll independently.
  const drawer=document.getElementById('drawer'),items=document.getElementById('items'),foot=form.closest('.drawerfoot');
  if(drawer&&items&&foot&&items.parentElement===drawer&&foot.parentElement===drawer){
@@ -54,11 +64,12 @@
  async function api(path,body,headers={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});const b=await r.json();if(!r.ok)throw Error(b.error||'Request failed.');return b;}
  function sdk(){if(window.Razorpay)return Promise.resolve();return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://checkout.razorpay.com/v1/checkout.js';script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Secure payment could not load. Your cart is saved.'));};document.head.append(script);});}
  function remember(order){try{localStorage.setItem('mvn-order',JSON.stringify({id:order.id,token:order.token}));}catch{}}
- async function openPayment(order,customer,snapshot){
-  busy=true;send.disabled=true;const retry=review.querySelector('button');if(retry)retry.disabled=true;note.textContent='Opening Razorpay. Enter payment details only inside the secure provider window.';
-  const unlock=()=>{busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});const button=review.querySelector('button');if(button)button.disabled=false;};
+ async function openPayment(order,customer,snapshot,unchanged){
+  setBusy(true);const retry=review.querySelector('button');if(retry)retry.disabled=true;note.textContent='Opening Razorpay. Enter payment details only inside the secure provider window.';
+  const unlock=()=>{setBusy(false);const button=review.querySelector('button');if(button)button.disabled=false;};
   try{
    await sdk();
+   if(!unchanged()){review.replaceChildren();throw Error('Your cart or delivery details changed. Review your updated checkout before paying.');}
    const payment=new window.Razorpay({key:order.key,amount:order.amount,currency:order.currency,order_id:order.providerOrderId,name:'Max Volume Nutrition',description:order.id,prefill:{name:customer.name,email:customer.email,contact:customer.phone},theme:{color:'#BF9964'},
     handler:async response=>{
      try{const verified=await api('/api/verify',{id:order.id,token:order.token,...response});if(verified.status!=='paid')throw Error('Payment confirmation is pending. Contact the store before paying again.');
@@ -72,24 +83,31 @@
  form.addEventListener('submit',async event=>{
   event.preventDefault();event.stopImmediatePropagation();if(busy||!form.reportValidity())return;
   if(document.getElementById('offerCode').value.trim()){note.textContent='Remove the offer code to continue with Razorpay. Product sale prices and included gifts still apply.';reveal(note);return;}
-  let openingPayment=false;busy=true;send.disabled=true;review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
+  let openingPayment=false;setBusy(true);review.replaceChildren();note.textContent='Checking current prices, stock and delivery charges…';
   try{
    const response=await fetch('/api/retail/catalog',{cache:'no-store'});if(!response.ok)throw Error('Current payment readiness could not be checked.');const current=await response.json();setStates(current.serviceStates);if(!form.reportValidity())throw Error('Select your delivery state and complete the required fields.');if(current.paymentReady!==true)throw Error('Online payments are unavailable. No payment has been taken.');
    await refreshRetailPrices();drawCart();
    if(Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);}))throw Error('An item is unavailable or exceeds available stock. Remove or reduce that item in your cart.');
    const snapshot=Object.fromEntries(Object.entries(cart));
    const items=Object.entries(snapshot).map(([key,quantity])=>{const [id,index]=key.split('|');return {variantId:retailVariantIds[id]?.[Number(index)],quantity};});if(!items.length)throw Error('Add products to your cart first.');
-   const customer=Object.fromEntries([['name','customerName'],['phone','customerPhone'],['address','customerAddress'],['city','customerCity'],['state','customerState'],['pincode','customerPincode']].map(([key,id])=>[key,document.getElementById(id).value.trim()]));customer.email=email.value.trim();
+   const customer=checkoutCustomer();
+   const signature=cartSignature(),shipping=retailShippingPaise;
+   const unchanged=()=>cartSignature()===signature&&retailShippingPaise===shipping&&JSON.stringify(checkoutCustomer())===JSON.stringify(customer)&&terms.checked&&!document.getElementById('offerCode').value.trim();
    const payload={items,customer,acceptedTerms:terms.checked,pricing:'retail'};
    const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(payload))))].map(n=>n.toString(16).padStart(2,'0')).join('');
    if(!attempt){try{attempt=JSON.parse(sessionStorage.getItem('mvn-payment-attempt')||'null');}catch{}}
-   if(!attempt||attempt.digest!==digest)attempt={digest,key:crypto.randomUUID()};try{sessionStorage.setItem('mvn-payment-attempt',JSON.stringify(attempt));}catch{}
+   // Keep the existing valid request key verbatim so retries reconcile the same
+   // order; discard malformed session data before sending it to the server.
+   if(!attempt||attempt.digest!==digest||typeof attempt.key!=='string'||!/^[a-f0-9-]{32,64}$/i.test(attempt.key))attempt={digest,key:crypto.randomUUID()};
+   try{sessionStorage.setItem('mvn-payment-attempt',JSON.stringify(attempt));}catch{}
+   if(!unchanged())throw Error('Your cart or delivery details changed. Review your updated checkout before paying.');
    const order=await api('/api/checkout',payload,{'Idempotency-Key':attempt.key});remember(order);
+   if(!unchanged())throw Error('Your cart or delivery details changed. Order '+order.id+' was prepared, but payment has not been opened. Review your updated checkout.');
    const summary=document.createElement('p');summary.textContent='Server-confirmed total: '+format(order.amount)+' including the configured delivery charge and applicable taxes. Review this total before continuing.';
    const button=document.createElement('button');button.type='button';button.textContent='Continue to Razorpay · '+format(order.amount);
-   button.className='primary send';button.onclick=()=>{if(busy)return;if(JSON.stringify(cart)!==JSON.stringify(snapshot)){review.replaceChildren();note.textContent='Your cart changed. Review the updated order before paying.';return;}openPayment(order,customer,snapshot);};review.append(summary,button);note.textContent='Order '+order.id+' is prepared. Payment has not been taken.';openingPayment=true;await openPayment(order,customer,snapshot);
+   button.className='primary send';button.onclick=()=>{if(busy)return;if(!unchanged()){review.replaceChildren();note.textContent='Your cart or delivery details changed. Review your updated checkout before paying.';return;}openPayment(order,customer,snapshot,unchanged);};review.append(summary,button);note.textContent='Order '+order.id+' is prepared. Payment has not been taken.';openingPayment=true;await openPayment(order,customer,snapshot,unchanged);
   }catch(error){note.textContent=error.message;reveal(note);}
-  finally{if(!openingPayment){busy=false;send.disabled=!Object.keys(cart).length||Object.entries(cart).some(([key,quantity])=>{const item=getItem(key);return !item||quantity>cartLimit(item.v);});}}
+  finally{if(!openingPayment)setBusy(false);}
  },true);
  fetch('/api/retail/catalog',{cache:'no-store'}).then(async response=>{if(!response.ok)return;const data=await response.json();setStates(data.serviceStates);if(data.paymentReady===true)ready=true;}).catch(()=>{});
  fetch('/api/session',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(data?.user){email.value=data.user.email;email.readOnly=true;}}).catch(()=>{});
