@@ -329,3 +329,8 @@ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-emblem-header.storehead>
 html body.mvn-showcase-home[data-mvn-page="index"] #mvn-emblem-header.storehead .mvn-emblem-menu{display:block!important}
 html body.mvn-showcase-home[data-mvn-page="index"] #mvn-emblem-header.storehead .mvn-header-search-popover{left:0!important;right:auto!important}
 }
+
+/* Final live-cascade fix: keep retail and festive add buttons consistently rounded. */
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-primary,
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #christmas-combos .mvn-festive-compact .mvn-clean-primary,
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .info button.add{border-radius:999px!important}
