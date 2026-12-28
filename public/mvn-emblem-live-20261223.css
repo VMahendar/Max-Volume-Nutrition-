@@ -84,3 +84,18 @@ html body.mvn-full-shop[data-mvn-page="shop"] #shop :is(h1,h2,h3){font-family:'M
 html body.mvn-full-shop[data-mvn-page="shop"] #shop .mvn-collection-season{background:#111!important;color:#fff!important;border-radius:0!important}
 html body.mvn-full-shop[data-mvn-page="shop"] #shop .mvn-collection-season :is(strong,small){color:#fff!important}
 html body.mvn-full-shop[data-mvn-page="shop"] #shop .mvn-collection-season a{color:#111!important;background:#fff!important;border-radius:0!important}
+
+/* MVN black / copper / cream identity across the storefront. Original logo remains byte-for-byte untouched. */
+html body[data-mvn-page] #mvn-emblem-header.storehead{background:#111!important;color:#fff!important;border-bottom:1px solid #403528!important}
+html body[data-mvn-page] #mvn-emblem-header.storehead :is(.mvn-emblem-menu>summary,.mvn-header-search-toggle>summary,.mvn-shop-search-disclosure>summary,.account-link,#bag){color:#fdf9f2!important}
+html body[data-mvn-page] #mvn-emblem-header.storehead :is(summary,.account-link,#bag)>svg{color:#fdf9f2!important}
+html body[data-mvn-page] #mvn-emblem-header.storehead #count{background:#bf9964!important;color:#111!important}
+html body.mvn-fitness-product>header,html body.mvn-fitness-product>header :is(.header-inner,.brand-link){background:#111!important;color:#fff!important;border-color:#403528!important}
+html body.mvn-fitness-product>header nav a{color:#fff!important}
+html body.mvn-fitness-product>main :is(.media,.panel){border-color:#e8e0d6!important}
+html body.mvn-fitness-product>main :is(.selling-price,.price-main>strong){color:#985a30!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card{border-color:#e8e0d6!important;background:#fff!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .selling-price{color:#985a30!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .mvn-card-percent{background:#f3e8d8!important;color:#75401e!important}
+html body.mvn-site-theme.retail-home.mvn-full-shop[data-mvn-page="shop"] #shop .collection-results #grid>article.card .mvn-card-savings{background:#e6f1e8!important;color:#175737!important}
+html body[data-mvn-page] :is(footer.mvn-home-contact,footer.mvn-compact-footer){border-top-color:#d6bca1!important}
