@@ -1,6 +1,8 @@
 (() => {
   const root = document.querySelector('[data-mvn-product-order]');
   if (!root) return;
+  if(!document.getElementById('mvn-purchase-review-css')){const link=document.createElement('link');link.id='mvn-purchase-review-css';link.rel='stylesheet';link.href='/mvn-purchase-review.css?v=1';document.head.append(link);}
+  document.body.classList.add('mvn-purchase-v2');
   const fields = Object.fromEntries([...root.querySelectorAll('[data-order-field]')].map(el => [el.dataset.orderField, el]));
   const image = document.querySelector('main .grid .media img');
   const primaryPhoto = image?.getAttribute('src');
@@ -13,6 +15,22 @@
     pendingPhoto.hidden = true;
     image.after(pendingPhoto);
   }
+  const gallery=image?document.createElement('div'):null;
+  if(gallery){gallery.className='mvn-inline-gallery';gallery.setAttribute('aria-label','Pack photographs');gallery.hidden=true;(photoCaption||pendingPhoto).after(gallery);}
+  let photoVariant=null,photoIndex=0,packPhotos=[];
+  function drawPhotos(){
+    if(!image||!gallery)return;
+    const photo=packPhotos[photoIndex];
+    image.hidden=!photo;pendingPhoto.hidden=Boolean(photo);fields.photoNote.hidden=Boolean(photo);
+    image.closest('.media')?.classList.toggle('has-pending-pack-photo',!photo);
+    pendingPhoto.textContent=productName+' · '+selected.label+'\nExact pack photo pending.';
+    if(photo){image.src=photo.src;image.alt=productName+' · '+selected.label+' · '+photo.label;}
+    else image.removeAttribute('src');
+    if(photoCaption){photoCaption.hidden=!photo;photoCaption.textContent=photo?selected.label+' · '+photo.label:'';}
+    gallery.hidden=!packPhotos.length;
+    gallery.replaceChildren(...packPhotos.map((item,i)=>{const button=document.createElement('button'),img=document.createElement('img');button.type='button';button.setAttribute('aria-label','View '+item.label);button.setAttribute('aria-current',String(i===photoIndex));img.src=item.src;img.alt='';img.loading='lazy';button.append(img);button.onclick=()=>{photoIndex=i;drawPhotos();gallery.children[i]?.focus({preventScroll:true});};return button;}));
+  }
+  if(image)image.addEventListener('error',()=>{if(!packPhotos.length)return;packPhotos.splice(photoIndex,1);photoIndex=Math.max(0,Math.min(photoIndex,packPhotos.length-1));drawPhotos();});
   const format = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2});
   const money = paise => format.format(paise / 100);
   const orderKey = 'mvn-inline-order-v1';
@@ -58,25 +76,15 @@
     fields.whatsapp.hidden=false;
     fields.status.textContent=selected.stock===0?'Out of stock':!Number.isSafeInteger(selected.stock)?'Temporarily unavailable':'In stock';
     fields.total.textContent = money(selected.pricePaise * quantity);
-    const photo = selected.image || (selected.id === root.dataset.primaryVariant ? primaryPhoto : '');
-    if (image) {
-      image.hidden = !photo;
-      if (photo) {
-        image.src = photo;
-        image.alt = `${productName} · ${selected.label}`;
-      }
-      fields.photoNote.hidden = Boolean(photo);
-      image.closest('.media')?.classList.toggle('has-pending-pack-photo', !photo);
-      pendingPhoto.hidden = Boolean(photo);
-      pendingPhoto.textContent = `${productName} · ${selected.label}\nExact pack photo pending.`;
-      if (photoCaption) {
-        photoCaption.hidden = !photo;
-        photoCaption.textContent = selected.id === root.dataset.primaryVariant ? primaryCaption : `${productName} · ${selected.label}`;
-      }
-      if (root.dataset.mvnProductOrder === 'potency-whey' && productHeading) {
-        productHeading.textContent = `${productBrand ? productBrand + ' ' : ''}${productName} – ${selected.label}`;
-      }
+    if(image&&photoVariant!==selected.id){
+      photoVariant=selected.id;photoIndex=0;
+      const primary=selected.image||(selected.id===root.dataset.primaryVariant?primaryPhoto:'');
+      const listed=(Array.isArray(selected.images)?selected.images:[]).map(item=>typeof item==='string'?{src:item,label:'Product photo'}:{src:item?.src,label:item?.label||'Product photo'}).filter(item=>item.src);
+      if(primary&&!listed.some(item=>item.src===primary))listed.unshift({src:primary,label:'Original front pack'});
+      const seen=new Set();packPhotos=listed.filter(item=>{if(seen.has(item.src))return false;seen.add(item.src);return true});
+      drawPhotos();
     }
+    if(root.dataset.mvnProductOrder==='potency-whey'&&productHeading)productHeading.textContent=(productBrand?productBrand+' ':'')+productName+' – '+selected.label;
     for (const card of document.querySelectorAll('.nitro-pack-card')) {
       const active = card.id === 'nitro-' + selected.id.replace(/^mass-/, '');
       const actual=variants.find(v=>card.id==='nitro-'+v.id.replace(/^mass-/,''));
@@ -90,7 +98,7 @@
     }
     fields.whatsapp.removeAttribute('target');
     fields.whatsapp.removeAttribute('rel');
-    fields.whatsapp.textContent='Buy now';
+    fields.whatsapp.textContent='Buy it now';
     fields.whatsapp.href='/shop.html?open=cart';
   }
 
