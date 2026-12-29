@@ -10,7 +10,7 @@ vm.createContext(sandbox);vm.runInContext(body,sandbox);
 test('shop pricing uses exact variant MRP, discount and known servings',()=>{
  const p={variants:[{price:5500,mrp:8599,facts:'Pack label: 24 g protein · 70 servings per pack'},{price:3499,facts:'Pack label: 50 servings per pack'},{price:null}]};
  const first=sandbox.shopCardPrice(p,0);
- assert.match(first,/₹5,500/);assert.match(first,/MRP ₹8,599/);assert.match(first,/36% OFF/);assert.match(first,/mvn-card-savings">Save ₹3,099/);assert.match(first,/₹79\/serving/);
+ assert.match(first,/<div class="shop-price-line">.*₹5,500.*MRP ₹8,599.*36% OFF.*<\/div>/);assert.match(first,/₹5,500/);assert.match(first,/MRP ₹8,599/);assert.match(first,/36% OFF/);assert.match(first,/mvn-card-savings">Save ₹3,099/);assert.match(first,/₹79\/serving/);
  assert.match(sandbox.shopCardFacts(p,0),/shop-fact-pill/);
  const second=sandbox.shopCardPrice(p,1);assert.match(second,/₹70\/serving/);assert.doesNotMatch(second,/mrp-value|discount-value/);
  assert.equal(sandbox.shopCardPrice(p,2),'Coming soon');

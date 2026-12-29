@@ -76,7 +76,7 @@
     const heading=element('div','mvn-clean-section-head');const text=element('div');
     const h=element('h2','',title);h.id=id+'-title';s.setAttribute('aria-labelledby',h.id);
     text.append(h);if(description)text.append(element('p','',description));heading.append(text);
-    if(viewAll) heading.append(link('VIEW ALL',viewAll));
+    if(viewAll) heading.append(link(id==='mvnBestSellersClean'?'View All →':'VIEW ALL',viewAll));
     const grid=element('div','mvn-clean-grid'+(combos?' mvn-clean-combos':''));
     s.append(heading,grid);root.append(s);return {s,grid};
   };
@@ -144,9 +144,10 @@
     const body=element('div','mvn-clean-card-body');
     const name=element('h3','mvn-clean-name',item.name);
     const pack=element('p','mvn-clean-pack',displayPack(item.pack));
-    body.append(element('span','mvn-clean-brand',item.brand),name,pack);
-    if(item.benefit)body.append(element('p','mvn-card-benefit',item.benefit));
+    body.append(element('span','mvn-clean-brand',item.brand),name);
     if(item.productId){const rating=element('p','mvn-card-rating mvn-card-rating--empty','Checking reviews…');body.append(rating);ratings.set(item.productId,{rating,name:item.name});}
+    body.append(pack);
+    if(item.benefit)body.append(element('p','mvn-card-benefit',item.benefit));
     const options=item.variants||[{sku:item.sku,base:item.base,pack:item.pack,image:item.image}];
     let current=options[0];
     let select=null;
@@ -188,12 +189,14 @@
       priceBox.append(row);
       const saving=element('div','mvn-clean-savings');
       if(validPrice(price)&&validPrice(mrp)&&mrp>price){
-        ribbon.textContent=Math.floor((mrp-price)*100/mrp)+'% OFF';ribbon.hidden=false;
+        const off=Math.floor((mrp-price)*100/mrp)+'% OFF';
+        if(item.gift){ribbon.textContent=off;ribbon.hidden=false;}
+        else {ribbon.hidden=true;row.append(element('span','mvn-card-percent-inline',off));}
         saving.append(element('span','mvn-clean-save','Save '+rupees(mrp-price)));
       }
       if(!saving.childElementCount){ribbon.textContent='';ribbon.hidden=true;}
-      if(saving.childElementCount)priceBox.append(saving);
-      if(validPrice(price)&&!item.gift)priceBox.append(element('p','mvn-card-tax','Inclusive of all taxes'));
+      if(validPrice(price)&&!item.gift){const extras=element('div','mvn-card-price-extras');if(saving.childElementCount)extras.append(saving);extras.append(element('p','mvn-card-tax','Inclusive of all taxes'));priceBox.append(extras);}
+      else if(saving.childElementCount)priceBox.append(saving);
       giftsText.hidden=true;
       const canBuy=!!hit&&hit.v.stock>0;
       button.hidden=false;
@@ -283,7 +286,7 @@
     const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);icon.append(p);a.append(icon,element('span','',label));trust.append(a);
   }
   root.append(trust);
-  const best=section('mvnBestSellersClean','BEST SELLERS','','/shop.html');
+  const best=section('mvnBestSellersClean','Best Sellers','','/shop.html');
   let offers=null;
   if(active){
     offers=section('christmas-combos','CHRISTMAS COMBO OFFERS','Choose your pack. Free gifts are listed on each offer.','',true);

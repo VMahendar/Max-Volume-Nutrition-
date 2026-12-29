@@ -48,6 +48,8 @@ test('sale-first homepage: one hero, seven combos, four regular cards and one ca
  const combos=document.getElementById('christmas-combos').querySelectorAll('.mvn-clean-card');
  const imports=document.getElementById('mvnBestSellersClean').querySelectorAll('.mvn-clean-card');
  assert.equal(combos.length,7);assert.equal(imports.length,4);
+ for(const card of imports){const row=card.querySelector('.mvn-clean-price-row');assert.ok(row);assert.ok(card.querySelector('.mvn-xmas-ribbon').hidden,'regular products have no image-overlay discount');const badge=row.querySelector('.mvn-card-percent-inline');if(badge)assert.match(badge.textContent,/^\d+% OFF$/);assert.ok(card.querySelector('.mvn-card-price-extras').querySelector('.mvn-card-tax'));assert.ok(card.querySelector('.mvn-card-rating'));}
+
  const cards=[...combos,...imports];
  assert.equal(cards.every(c=>c.querySelectorAll('figure').length===0),true);
  // The banner uses only full, original pack photos; all gifts remain on the offer cards.
@@ -60,7 +62,7 @@ test('sale-first homepage: one hero, seven combos, four regular cards and one ca
  assert.match(root.querySelector('.mvn-sale-details').textContent,/free shaker, protein bar and oats/);
  assert.equal(combos[0].querySelector('.mvn-festive-gift-checklist').querySelectorAll('li').length,4);
  assert.deepEqual(combos.map(c=>c.dataset.giftCount),['4','4','4','1','3','3','3']);
- assert.equal(root.querySelector('#mvnBestSellersClean').querySelector('h2').textContent,'BEST SELLERS');
+ assert.equal(root.querySelector('#mvnBestSellersClean').querySelector('h2').textContent,'Best Sellers');
  assert.match(combos[0].textContent,/₹4,600.*₹8,599/);assert.match(root.querySelector('.mvn-sale-values').textContent,/MRP ₹8,599Now ₹4,600Save ₹3,999/);
  assert.match(combos[1].textContent,/₹2,099.*₹4,299/);
  assert.match(combos[2].textContent,/₹3,099.*₹6,580/);
