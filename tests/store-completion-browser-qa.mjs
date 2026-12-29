@@ -30,6 +30,14 @@ try{
   await page.locator('#mvnBestSellersClean .mvn-clean-card').first().waitFor({state:'visible'});
   await page.waitForFunction(()=>document.querySelectorAll('#mvnBestSellersClean .mvn-clean-card').length===4);
   assert.equal(await page.locator('#mvnBestSellersClean .mvn-clean-card').count(),4);
+  const desktop=width>=1024;
+  assert.equal(await page.locator('.mvn-desktop-navigation').isVisible(),desktop,'desktop navigation shown only on desktop');
+  if(desktop){
+   const nav=await page.locator('.mvn-desktop-navigation').boundingBox();
+   assert.ok(nav&&nav.width>250&&nav.x>=0&&nav.x+nav.width<=width,'desktop navigation fits header');
+   const actions=await page.locator('#mvnBestSellersClean .mvn-clean-primary').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().bottom));
+   assert.ok(Math.max(...actions)-Math.min(...actions)<=5,'desktop best-seller buttons align');
+  }
   await page.locator('#mvnBestSellersClean .mvn-clean-card').first().scrollIntoViewIfNeeded();
   await page.screenshot({path:'reports/visual-qa/completion-best-'+width+'.png'});
   const boxes=await page.locator('#mvnBestSellersClean .mvn-clean-card').evaluateAll(nodes=>nodes.map(el=>{const b=el.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right,bottom:b.bottom};}));
