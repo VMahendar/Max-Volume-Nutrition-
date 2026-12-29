@@ -454,19 +454,23 @@ function compactShopFilters(){
 }
 const compactCardReviewCache=new Map();
 function addCompactCardReview(card,select){
- const reviewIds={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre','catalog-globtech-creatine':'globtech-creatine'};
- const id=reviewIds[select.id.slice(2)];
- if(!id)return;
- const rating=document.createElement('p');rating.className='mvn-card-rating';rating.hidden=true;
- const description=card.querySelector('.info>p');if(!description)return;
- description.after(rating);
+ const reviewIds={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre',creatine100g:'pro-creatine',vitamins:'musclevite'};
+ const rangeId=select.id.slice(2);
+ const id=reviewIds[rangeId]||(rangeId.startsWith('catalog-')?rangeId.slice(8):null);
+ if(!id||card.querySelector('.mvn-card-rating'))return;
+ const rating=document.createElement('p');rating.className='mvn-card-rating mvn-card-rating--empty';
+ rating.textContent='Checking reviews…';
+ const title=card.querySelector('.info>h3');if(!title)return;
+ title.after(rating);
  if(!compactCardReviewCache.has(id)){
   compactCardReviewCache.set(id,fetch('/api/reviews?productId='+encodeURIComponent(id),{signal:AbortSignal.timeout(5000)})
     .then(response=>response.ok?response.json():null).catch(()=>null));
  }
  compactCardReviewCache.get(id).then(data=>{
-  if(!card.isConnected||!data||!Number.isInteger(data.count)||data.count<1||!Number.isFinite(data.average)||data.average<1||data.average>5)return;
-  rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+')';rating.hidden=false;
+  if(!card.isConnected)return;
+  if(data?.count===0){rating.textContent='☆ No reviews yet';return;}
+  if(!data||!Number.isInteger(data.count)||data.count<1||!Number.isFinite(data.average)||data.average<1||data.average>5){rating.textContent='Reviews unavailable';return;}
+  rating.className='mvn-card-rating';rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+' review'+(data.count===1?'':'s')+')';
  });
 }
 function compactShopCards(){
