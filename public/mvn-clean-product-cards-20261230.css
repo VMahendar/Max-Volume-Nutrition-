@@ -98,3 +98,6 @@ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-hom
 }
 
 html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #mvnBestSellersClean .mvn-clean-card .mvn-xmas-ribbon{display:none!important}
+
+/* Four-column desktop cards remain compact; narrow two-column cards retain the larger proportional image. */
+@media(min-width:901px){html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #mvnBestSellersClean .mvn-clean-card .mvn-clean-media,html body.mvn-site-theme.retail-home.mvn-full-shop:not(.app-store)[data-mvn-page="shop"] #shop#shop .collection-results #grid#grid>article.card.mvn-compact-shop-card .photo{height:clamp(175px,17.4vw,238px)!important;max-height:238px!important;aspect-ratio:auto!important}}
