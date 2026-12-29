@@ -43,6 +43,8 @@ async function refresh(){
   const reviewPages={'potency-whey':'potency-whey.html','nitro-mass':'nitro-mass.html','pro-creatine':'pro-creatine.html','sturdy-pre':'sturdy-pre-workout.html','musclevite':'musclevite-multivitamin.html'};
   const reviewPage=reviewPages[new URLSearchParams(location.search).get('review')];
   if(user&&reviewPage){location.assign('/'+reviewPage+'#mvnProductReviews');return;}
+  const reviewProduct=new URLSearchParams(location.search).get('reviewProduct');
+  if(user&&/^[a-z0-9-]{1,80}$/.test(reviewProduct||'')){location.assign('/shop.html?reviewProduct='+encodeURIComponent(reviewProduct));return;}
   $('anonymous').hidden=Boolean(user);
   $('signedIn').hidden=!user;
   if(!user){
