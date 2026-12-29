@@ -261,12 +261,12 @@ function shopCardPrice(p,index){
  const v=p.variants[Number(index)];
  if(!isFullShop||document.body.classList.contains('app-store')||!Number.isFinite(v.price)||v.price<=0){const servings=packFacts(p,index).match(/(\d+) servings per pack/i);const amount=servings&&Number(servings[1])>0?Math.round(v.price/Number(servings[1])):null;return priceMarkup(v)+(amount!==null?'<span class="shop-per-serving" style="display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#e6f7eb;color:#087637;font-weight:700">'+money(amount)+'/serving</span>':'');}
  const hasMrp=Number.isFinite(v.mrp)&&v.mrp>v.price;
- const off=hasMrp?Math.round((v.mrp-v.price)*100/v.mrp):0;
+ const off=hasMrp?Math.floor((v.mrp-v.price)*100/v.mrp):0;
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return (isChristmasPack(p,v)?'<span class="mvn-seasonal-deal">LIMITED-TIME CHRISTMAS OFFER</span>':'')+'<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
  (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
- (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>'+giftListMarkup(v):'')+retailOfferMarkup(v);
+ (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'<small class="mvn-card-tax">Inclusive of all taxes</small></div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>'+giftListMarkup(v):'')+retailOfferMarkup(v);
 }
 function shopCardFacts(p,index){
  const facts=packFacts(p,index);
@@ -452,6 +452,23 @@ function compactShopFilters(){
  const aside=shop.querySelector('.collection-filters');if(aside)aside.hidden=true;
  shop.classList.add('mvn-compact-filters-ready');
 }
+const compactCardReviewCache=new Map();
+function addCompactCardReview(card,select){
+ const reviewIds={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre','catalog-globtech-creatine':'globtech-creatine'};
+ const id=reviewIds[select.id.slice(2)];
+ if(!id)return;
+ const rating=document.createElement('p');rating.className='mvn-card-rating';rating.hidden=true;
+ const description=card.querySelector('.info>p');if(!description)return;
+ description.after(rating);
+ if(!compactCardReviewCache.has(id)){
+  compactCardReviewCache.set(id,fetch('/api/reviews?productId='+encodeURIComponent(id),{signal:AbortSignal.timeout(5000)})
+    .then(response=>response.ok?response.json():null).catch(()=>null));
+ }
+ compactCardReviewCache.get(id).then(data=>{
+  if(!card.isConnected||!data||!Number.isInteger(data.count)||data.count<1||!Number.isFinite(data.average)||data.average<1||data.average>5)return;
+  rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+')';rating.hidden=false;
+ });
+}
 function compactShopCards(){
  if(!isFullShop||document.body.classList.contains('app-store'))return;
  for(const card of document.querySelectorAll('#grid>article.card')){
@@ -462,6 +479,7 @@ function compactShopCards(){
   details.textContent='View '+name;details.setAttribute('aria-label','View '+name+' details');photo.append(details);
   if(select.options.length===1){const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.options[0].textContent;select.before(pack);select.hidden=true;if(label)label.hidden=true;}
   else if(label){label.classList.add('mvn-visually-hidden');}
+  addCompactCardReview(card,select);
  }
 }
 
