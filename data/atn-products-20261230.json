@@ -34,7 +34,9 @@
             "alt": "Britpro Multivitamin 90 tablets — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 249900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       }
     ]
   },
@@ -73,7 +75,9 @@
             "alt": "Britpro ZMA 60 tablets — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 269900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       }
     ]
   },
@@ -112,7 +116,9 @@
             "alt": "Britpro L-Arginine 800 mg 120 tablets — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 329900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       }
     ]
   },
@@ -151,7 +157,9 @@
             "alt": "International Protein VMS Testo Booster Tablet pack (count unconfirmed) — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 239900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       }
     ]
   },
@@ -190,7 +198,9 @@
             "alt": "International Protein Mass Gainer 5 kg · Chocolate — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 524900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       },
       {
         "id": "international-mass-5kg-kesar-rabri",
@@ -216,7 +226,9 @@
             "alt": "International Protein Mass Gainer 5 kg · Kesar Rabri — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 524900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       }
     ]
   },
@@ -255,7 +267,9 @@
             "alt": "International Protein Mass Gainer 3 kg · Chocolate — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 349900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       },
       {
         "id": "international-mass-3kg-kesar-rabri",
@@ -281,7 +295,9 @@
             "alt": "International Protein Mass Gainer 3 kg · Kesar Rabri — supplier image 3"
           }
         ],
-        "prices": {}
+        "prices": {},
+        "referencePricePaise": 349900,
+        "referencePriceSource": "All Time Nutrition regular website price"
       }
     ]
   }
