@@ -50,7 +50,14 @@ test('sale-first homepage: one hero, seven combos, four regular cards and one ca
  assert.equal(combos.length,7);assert.equal(imports.length,4);
  const cards=[...combos,...imports];
  assert.equal(cards.every(c=>c.querySelectorAll('figure').length===0),true);
- assert.equal(root.querySelector('.mvn-sale-scene').querySelectorAll('img').length,5);
+ // The banner uses only full, original pack photos; all gifts remain on the offer cards.
+ const heroImages=root.querySelector('.mvn-sale-scene').querySelectorAll('img');
+ assert.deepEqual(heroImages.map(img=>img.src),[
+  '/assets/mvn-owner-potency-whey-coffee-5lb.webp',
+  '/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'
+ ]);
+ assert.equal(root.querySelector('.mvn-sale-hero-gifts'),null);
+ assert.match(root.querySelector('.mvn-sale-details').textContent,/free shaker, protein bar and oats/);
  assert.equal(combos[0].querySelector('.mvn-festive-gift-checklist').querySelectorAll('li').length,4);
  assert.deepEqual(combos.map(c=>c.dataset.giftCount),['4','4','4','1','3','3','3']);
  assert.equal(root.querySelector('#mvnBestSellersClean').querySelector('h2').textContent,'BEST SELLERS');
