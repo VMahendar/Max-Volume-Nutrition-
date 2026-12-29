@@ -264,9 +264,9 @@ function shopCardPrice(p,index){
  const off=hasMrp?Math.floor((v.mrp-v.price)*100/v.mrp):0;
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
- return (isChristmasPack(p,v)?'<span class="mvn-seasonal-deal">LIMITED-TIME CHRISTMAS OFFER</span>':'')+'<div class="shop-price-cluster"><b class="selling-price">'+money(v.price)+'</b><div class="shop-price-secondary">'+
- (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+perServing+'</div>'+
- (hasMrp?'<div class="mvn-card-offer-math"><span class="mvn-card-percent">'+off+'% OFF</span><span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span></div>':'')+'<small class="mvn-card-tax">Inclusive of all taxes</small></div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>'+giftListMarkup(v):'')+retailOfferMarkup(v);
+ return (isChristmasPack(p,v)?'<span class="mvn-seasonal-deal">LIMITED-TIME CHRISTMAS OFFER</span>':'')+'<div class="shop-price-cluster"><div class="shop-price-line"><b class="selling-price">'+money(v.price)+'</b>'+
+ (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del><span class="mvn-card-percent">'+off+'% OFF</span>':'')+'</div><div class="mvn-card-price-extras">'+
+ (hasMrp?'<span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span>':'')+'<small class="mvn-card-tax">Inclusive of all taxes</small></div>'+perServing+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>'+giftListMarkup(v):'')+retailOfferMarkup(v);
 }
 function shopCardFacts(p,index){
  const facts=packFacts(p,index);
@@ -481,7 +481,9 @@ function compactShopCards(){
   card.classList.add('mvn-compact-shop-card');
   const name=card.querySelector('h3')?.textContent||'product';
   details.textContent='View '+name;details.setAttribute('aria-label','View '+name+' details');photo.append(details);
-  if(select.options.length===1){const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.options[0].textContent;select.before(pack);select.hidden=true;if(label)label.hidden=true;}
+  const pack=document.createElement('p');pack.className='mvn-single-pack';pack.textContent=select.selectedOptions[0]?.textContent||'';select.before(pack);
+  select.addEventListener('change',()=>{pack.textContent=select.selectedOptions[0]?.textContent||'';});
+  if(select.options.length===1){select.hidden=true;if(label)label.hidden=true;}
   else if(label){label.classList.add('mvn-visually-hidden');}
   addCompactCardReview(card,select);
  }
