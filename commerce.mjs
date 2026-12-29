@@ -94,6 +94,19 @@ if(process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&!sett
  set('atn-catalogue-20261230',true);
 });
 
+// Correct the flavour-neutral description of the two ATN mass gainer listings.
+if(process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&!setting('atn-description-20261230'))tx(()=>{
+ for(const id of ['international-mass-3kg','international-mass-5kg']){
+  const row=db.prepare('SELECT data FROM products WHERE id=?').get(id);
+  if(!row)continue;
+  const product=JSON.parse(row.data);
+  if(product.description!=="Protein and carbohydrate powder in Chocolate flavour. Contains milk and soy; check the pack for allergens and nutritional values.")continue;
+  product.description="Protein and carbohydrate powder available in Chocolate and Kesar Rabri flavours. Contains milk and soy; check the selected pack for allergens and nutritional values.";
+  db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(product),id);
+ }
+ set('atn-description-20261230',true);
+});
+
 // Promo packs are separate enquiry SKUs; never allocate physical stock automatically.
 if(process.env.MVN_PRODUCTION_LAUNCH==='true'&&process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&Date.now()<Date.parse('2027-01-01T00:00:00+05:30'))tx(()=>{
  for(const product of JSON.parse(readFileSync(new URL('./deploy/seasonal-products-20261214.json',import.meta.url),'utf8'))){
