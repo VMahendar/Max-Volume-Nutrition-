@@ -80,6 +80,20 @@ tx(()=>{
  }
 });
 
+
+// Private staging catalogue preview only. Do not import these into production or
+// use the billed quantities as verified production stock. No existing item is updated.
+if(process.env.STAGING_MODE==='true'&&process.env.STAGING_PUBLIC_BROWSING!=='true'&&process.env.MVN_ATN_PREVIEW==='true')tx(()=>{
+ const preview=JSON.parse(readFileSync(new URL('./data/atn-catalogue-preview.json',import.meta.url),'utf8'));
+ for(const product of preview){
+  if(db.prepare('SELECT id FROM products WHERE id=?').get(product.id))continue;
+  if(product.variants.some(v=>db.prepare('SELECT 1 FROM inventory WHERE variant_id=?').get(v.id)))continue;
+  db.prepare('INSERT INTO products VALUES(?,?)').run(product.id,JSON.stringify(product));
+  for(const v of product.variants)db.prepare('INSERT INTO inventory(variant_id,on_hand) VALUES(?,?)').run(v.id,v.stock);
+  audit('system','product.preview.add',product.id,{source:'ATN private preview; invoice quantities only'});
+ }
+});
+
 // Promo packs are separate enquiry SKUs; never allocate physical stock automatically.
 if(process.env.MVN_PRODUCTION_LAUNCH==='true'&&process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&Date.now()<Date.parse('2027-01-01T00:00:00+05:30'))tx(()=>{
  for(const product of JSON.parse(readFileSync(new URL('./deploy/seasonal-products-20261214.json',import.meta.url),'utf8'))){
