@@ -116,24 +116,6 @@
     const ribbon=element('span','mvn-xmas-ribbon','');ribbon.hidden=true;card.append(ribbon);if(item.gift)card.classList.add('mvn-clean-offer-card');
     let main=null;
     const drawMain = (src, label, showGifts=false) => {
-      if(item.heroComposition&&src){
-        media.classList.add('mvn-composition-media');
-        const stage=element('div','mvn-festive-composition');
-        stage.setAttribute('role','img');stage.setAttribute('aria-label',label+(showGifts?' with four included gifts':''));
-        const pack=photo('/assets/mvn-hero-whey-cutout.png','',true);pack.classList.add('mvn-composition-pack');stage.append(pack);
-        if(showGifts){
-          for(const [cls,path] of [
-            ['shaker','/assets/unicorn-pro-series-shakers-cutout.png'],
-            ['creatine','/assets/mvn-owner-pro-creatine-blueberry-100g.png'],
-            ['oats','/assets/mvn-mb-oats-50g-cutout-300.webp'],
-            ['bar','/assets/mvn-mb-protein-bar-cutout-300.webp']
-          ]){
-            const wrap=element('div','mvn-composition-'+cls);
-            wrap.append(photo(path,'',true));stage.append(wrap);
-          }
-        }
-        media.replaceChildren(stage);return;
-      }
       main=src?photo(src,label):element('div','mvn-pack-pending','Pack photograph unavailable');
       main.classList.add('mvn-clean-main');
       main.setAttribute('aria-label',label);
@@ -142,14 +124,20 @@
     };
     drawMain(imagePath(item.image),item.name+' · '+item.pack);
     const body=element('div','mvn-clean-card-body');
-    const name=element('h3','mvn-clean-name',item.name);
+    const name=element('h3','mvn-clean-name');const titleLink=element('a','mvn-product-title-trigger',item.name);name.append(titleLink);
     const pack=element('p','mvn-clean-pack',displayPack(item.pack));
     body.append(element('span','mvn-clean-brand',item.brand),name);
-    if(item.productId){const rating=element('p','mvn-card-rating mvn-card-rating--empty','Checking reviews…');body.append(rating);ratings.set(item.productId,{rating,name:item.name});}
+    if(item.productId){const rating=element('a','mvn-card-rating mvn-card-rating--empty mvn-card-review-trigger','Checking reviews…');rating.setAttribute('aria-label','Read customer reviews for '+item.name);body.append(rating);ratings.set(item.productId,{rating,name:item.name});}
     body.append(pack);
     if(item.benefit)body.append(element('p','mvn-card-benefit',item.benefit));
     const options=item.variants||[{sku:item.sku,base:item.base,pack:item.pack,image:item.image}];
     let current=options[0];
+    const detailHref=(reviews=false)=>'/shop.html?pack='+encodeURIComponent(current.sku)+(reviews?'&reviews=1':'');
+    const syncDetailLinks=()=>{titleLink.href=detailHref();const rating=body.querySelector('.mvn-card-review-trigger');if(rating)rating.href=detailHref(true);};
+    media.tabIndex=0;media.setAttribute('role','link');media.setAttribute('aria-label','View '+item.name+' product details');
+    media.addEventListener('click',()=>location.assign(detailHref()));
+    media.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();location.assign(detailHref());}});
+    syncDetailLinks();
     let select=null;
     if(options.length>1){
       select=element('select','mvn-clean-variant');select.setAttribute('aria-label',item.name+' flavour / pack');
@@ -168,7 +156,7 @@
     const update=()=>{
       if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=displayPack(current.pack);}
       const hit=selectedRecord(item,current);
-      drawMain(imagePath(current.image),item.name+' · '+current.pack,!!hit);
+      const cataloguePack=records.get(current.sku);drawMain(imagePath(cataloguePack?cataloguePack.v.image:current.image),item.name+' · '+current.pack,!!hit);syncDetailLinks();
       body.querySelector('.mvn-festive-gift-checklist')?.remove();
       delete card.dataset.giftCount;
       if(item.gift&&hit){
@@ -304,7 +292,7 @@
   }
   const reviewSection=byId('mvnHomeReviews');if(reviewSection){root.append(reviewSection);reviewSection.classList.add('mvn-conversion-reviews');}
   const support=element('section','mvn-home-delivery');support.id='mvnHomeDelivery';support.append(element('h2','','DELIVERY & SUPPORT'),element('p','','Delivery across Tamil Nadu and Puducherry. Check delivery coverage, returns and order support before purchase.'),link('DELIVERY INFORMATION','/shipping.html'),link('CONTACT SUPPORT','/support.html'));root.append(support);
-  const regularImage=(p,v)=>imagePath(({'whey-coffee':'assets/mvn-owner-potency-whey-coffee-5lb.webp','mass-3kg':'assets/unicorn-pro-series-nitro-mass-3kg-double-rich-chocolate-cutout.webp','mass-5kg':'assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','musclevite-pack':'assets/mvn-owner-musclevite-60-tabs.webp'})[v.id]||v.image);
+  const regularImage=(p,v)=>imagePath(v.image);
   const renderRegularBest=()=>{
     for(const id of ['potency-whey','nitro-mass','globtech-creatine','globtech-force-1']){
       const p=catalog.find(p=>p.id===id);if(!p)continue;
@@ -319,7 +307,7 @@
       const p=catalog.find(p=>p.id===id);if(!p)continue;
       const variants=(p.variants||[]).filter(v=>v.id.startsWith('xmas26-')&&Array.isArray(v.gifts)&&v.gifts.length&&validPrice(v.pricePaise));
       const v=variants.find(v=>v.stock>0)||variants[0];if(!v)continue;
-      drawCard({brand:p.brand,name:p.name.replace(' · Christmas Offer',''),pack:v.label.split(' · Free ')[0],sku:v.id,image:v.image||p.image,gift:v.gifts,variants:[v,...variants.filter(other=>other.id!==v.id)].map(v=>({sku:v.id,pack:v.label.split(' · Free ')[0],image:v.image||p.image}))},offers.grid);
+      drawCard({brand:p.brand,name:p.name.replace(' · Christmas Offer',''),pack:v.label.split(' · Free ')[0],sku:v.id,image:v.image,gift:v.gifts,variants:[v,...variants.filter(other=>other.id!==v.id)].map(v=>({sku:v.id,pack:v.label.split(' · Free ')[0],image:v.image}))},offers.grid);
     }
   };
   const loadVerifiedReviews=async()=>{
@@ -327,7 +315,7 @@
     await Promise.allSettled([...ratings].map(async ([id,card])=>{
       const response=await fetch('/api/reviews?productId='+encodeURIComponent(id),{signal:AbortSignal.timeout(5000)}).catch(()=>null);if(!response?.ok){card.rating.textContent='Reviews unavailable';return;}
       const data=await response.json().catch(()=>null);if(!data){card.rating.textContent='Reviews unavailable';return;}
-      if(Number.isFinite(data.average)&&data.average>=1&&data.average<=5&&Number.isInteger(data.count)&&data.count>0){card.rating.className='mvn-card-rating';card.rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+' review'+(data.count===1?'':'s')+')';}else if(data.count===0){card.rating.textContent='☆ No reviews yet';}else{card.rating.textContent='Reviews unavailable';}
+      if(Number.isFinite(data.average)&&data.average>=1&&data.average<=5&&Number.isInteger(data.count)&&data.count>0){card.rating.className='mvn-card-rating mvn-card-review-trigger';card.rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+' review'+(data.count===1?'':'s')+')';}else if(data.count===0){card.rating.textContent='☆ No reviews yet';}else{card.rating.textContent='Reviews unavailable';}
       const review=data.reviews?.find(r=>r.verifiedPurchase&&typeof r.body==='string'&&r.body.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5);
       if(review&&grid){const item=element('article','mvn-verified-review');item.append(element('h3','',card.name),element('blockquote','',review.body.slice(0,240)),element('p','','★ '+review.rating+' / 5 · Verified purchase'));grid.append(item);}
     }));
