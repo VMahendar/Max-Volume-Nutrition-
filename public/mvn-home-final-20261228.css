@@ -309,7 +309,7 @@ html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-details{
   margin:0 0 12px!important;line-height:1.45!important;max-width:52ch;
 }
 html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
   align-items:center!important;gap:clamp(6px,1vw,14px)!important;
   width:100%!important;min-width:0!important;padding:clamp(10px,2vw,22px)!important;
   height:auto!important;min-height:0!important;max-height:none!important;
@@ -317,12 +317,13 @@ html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{
 }
 html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene>img.mvn-sale-pack{
   display:block!important;position:static!important;inset:auto!important;
-  width:100%!important;max-width:100%!important;height:clamp(128px,18vw,250px)!important;
+  width:100%!important;max-width:100%!important;height:clamp(165px,21vw,280px)!important;
   min-width:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
   object-view-box:none!important;clip-path:none!important;transform:none!important;scale:none!important;
   aspect-ratio:auto!important;filter:none!important;mix-blend-mode:normal!important;
   background:transparent!important;border:0!important;padding:0!important;margin:0!important;
 }
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-values:empty{display:none!important}
 html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-values{gap:0!important;margin:0 0 14px!important}
 html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-value{
   padding:10px 0!important;gap:4px!important;border-top:1px solid #ffffff26!important;
@@ -348,7 +349,7 @@ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-hom
 }
 html body[data-mvn-page="index"] #mvnHomeSearch{margin:16px 0 12px!important;gap:8px!important;align-items:stretch!important}
 html body[data-mvn-page="index"] #mvnHomeSearch button{border-radius:999px!important;min-height:44px!important}
-@media(max-width:760px){
+@media(max-width:900px){
   html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home{
     width:calc(100% - 24px)!important;margin:12px auto 24px!important;
   }
@@ -356,15 +357,20 @@ html body[data-mvn-page="index"] #mvnHomeSearch button{border-radius:999px!impor
     grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
     padding:clamp(12px,3.5vw,18px)!important;
   }
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-copy{display:contents!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-details{grid-row:2!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{grid-row:3!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-values{grid-row:4!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-clean-primary{grid-row:5!important}
   html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero h1{
-    font-size:clamp(30px,8.8vw,46px)!important;margin:0!important;
+    grid-row:1!important;font-size:clamp(30px,8.8vw,46px)!important;margin:0!important;
   }
   html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-details{
     margin:0!important;font-size:13px!important;line-height:1.45!important;
   }
-  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{gap:6px!important;padding:10px 8px!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{gap:10px!important;padding:10px 10px!important}
   html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene>img.mvn-sale-pack{
-    height:clamp(96px,28vw,158px)!important;
+    height:clamp(118px,36vw,190px)!important;
   }
   html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-values{margin:0!important}
   html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-value{padding:8px 0!important}
