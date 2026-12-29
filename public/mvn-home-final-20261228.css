@@ -291,3 +291,89 @@ body:has(.mvn-noscript-fallback) :is(#mvn-static-festive,#mvn-dual-holiday,#mvn-
 #mvn-clean-home .mvn-sale-hero-gifts{border:0!important;gap:2px;padding:0 5px!important;margin-top:-10px;align-items:end;z-index:1}
 #mvn-clean-home .mvn-sale-hero-gifts .mvn-sale-gift{height:clamp(55px,10vw,110px)!important;object-position:center bottom;background:transparent!important;filter:drop-shadow(0 4px 4px #3c291e38);margin:0!important}
 @media(max-width:760px){#mvn-clean-home .mvn-sale-scene{padding:8px 10px 6px;gap:0}#mvn-clean-home .mvn-sale-scene .mvn-sale-pack{height:clamp(105px,32vw,155px)!important}#mvn-clean-home .mvn-sale-hero-gifts{margin-top:-5px}#mvn-clean-home .mvn-sale-hero-gifts .mvn-sale-gift{height:clamp(48px,15vw,75px)!important}}
+
+/* 2026-12-29: full pack photographs and a compact, mobile-first sale hero.
+   Keep actual product photographs intact; prices, gifts and purchase logic remain server-owned. */
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;
+  gap:clamp(16px,3vw,36px)!important;
+  padding:clamp(18px,3vw,36px)!important;
+  border:0!important;border-radius:8px!important;overflow:visible!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero h1{
+  font-family:'MVN Athletic','MVN Display',Arial,sans-serif!important;
+  font-size:clamp(40px,5.2vw,66px)!important;line-height:1.02!important;
+  letter-spacing:0!important;margin:0 0 8px!important;color:#BF9964!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-details{
+  margin:0 0 12px!important;line-height:1.45!important;max-width:52ch;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;gap:clamp(6px,1vw,14px)!important;
+  width:100%!important;min-width:0!important;padding:clamp(10px,2vw,22px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  background:#fff!important;border:0!important;border-radius:6px!important;overflow:visible!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene>img.mvn-sale-pack{
+  display:block!important;position:static!important;inset:auto!important;
+  width:100%!important;max-width:100%!important;height:clamp(128px,18vw,250px)!important;
+  min-width:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+  object-view-box:none!important;clip-path:none!important;transform:none!important;scale:none!important;
+  aspect-ratio:auto!important;filter:none!important;mix-blend-mode:normal!important;
+  background:transparent!important;border:0!important;padding:0!important;margin:0!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-values{gap:0!important;margin:0 0 14px!important}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-value{
+  padding:10px 0!important;gap:4px!important;border-top:1px solid #ffffff26!important;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-amounts{
+  align-items:baseline!important;gap:4px 10px!important;
+  font-variant-numeric:tabular-nums;
+}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-amounts>*{white-space:nowrap}
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero>a.mvn-clean-primary,
+html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-copy>a.mvn-clean-primary{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:#BF9964!important;color:#111!important;border:1px solid #BF9964!important;
+  border-radius:999px!important;min-height:46px!important;margin:0!important;
+  text-align:center!important;font-weight:800!important;
+}
+/* Prevent old cropping overrides from cutting the cap, base or label of a card photo. */
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home .mvn-clean-card .mvn-clean-media>img.mvn-clean-main,
+html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #shop-by-category .mvn-category-shortcut img{
+  object-fit:contain!important;object-position:center!important;object-view-box:none!important;
+  transform:none!important;scale:none!important;clip-path:none!important;filter:none!important;
+  aspect-ratio:auto!important;
+}
+html body[data-mvn-page="index"] #mvnHomeSearch{margin:16px 0 12px!important;gap:8px!important;align-items:stretch!important}
+html body[data-mvn-page="index"] #mvnHomeSearch button{border-radius:999px!important;min-height:44px!important}
+@media(max-width:760px){
+  html body.mvn-showcase-home[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home{
+    width:calc(100% - 24px)!important;margin:12px auto 24px!important;
+  }
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero{
+    grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+    padding:clamp(12px,3.5vw,18px)!important;
+  }
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero h1{
+    font-size:clamp(30px,8.8vw,46px)!important;margin:0!important;
+  }
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-details{
+    margin:0!important;font-size:13px!important;line-height:1.45!important;
+  }
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene{gap:6px!important;padding:10px 8px!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-scene>img.mvn-sale-pack{
+    height:clamp(96px,28vw,158px)!important;
+  }
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-values{margin:0!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-value{padding:8px 0!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-amounts strong{font-size:19px!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-amounts del,
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-sale-saving{font-size:11px!important}
+  html body[data-mvn-page="index"] #mvn-clean-home #mvnSaleHero .mvn-clean-primary{width:100%!important}
+  html body[data-mvn-page="index"] #mvnHomeSearch input{font-size:14px!important}
+  html body[data-mvn-page="index"] #mvnHomeSearch button{padding:10px 14px!important}
+  html body[data-mvn-page="index"] #mvn-support-float{width:46px!important;height:46px!important;bottom:calc(18px + env(safe-area-inset-bottom) + var(--mvn-support-lift,0px))!important}
+  html body[data-mvn-page="index"] #mvn-support-float svg{width:25px!important;height:25px!important}
+}
