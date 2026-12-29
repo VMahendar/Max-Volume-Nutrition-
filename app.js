@@ -70,7 +70,8 @@ if(isFullShop){
  if(['all','whey','mass','pre','creatine','vitamins','amino'].includes(requestedCat))cat=requestedCat;
  q=(shopRouteParams.get('q')||'').slice(0,120);
 }
-let brandFilter=shopRouteParams?.get("brand")==="globtech"?"globtech":shopRouteParams?.get("brand")==="unicorn"?"unicorn":"all";
+const brandNames={unicorn:"Unicorn Pro Series",globtech:"Globe-Tech Nutrition",britpro:"Britpro London",international:"International Protein"};
+let brandFilter=Object.hasOwn(brandNames,shopRouteParams?.get("brand"))?shopRouteParams.get("brand"):"all";
 let shopGoal="",priceRange="all",recent=[],appliedOffer=null,availableOffers=[];
 const offerSurface=document.body.classList.contains("app-store")?"app":"web";
 const cartSignature=()=>JSON.stringify(Object.entries(cart).sort().map(([key,qty])=>[key,qty,getItem(key)?.v.price]));
@@ -537,7 +538,7 @@ function render(){
  renderAppProduct();
 // The website uses this product-family grid. The app displays the individual packs.
 syncFinder();
-const items=P.filter(p=>p.id!=='vitamins'&&(brandFilter==="all"||(brandFilter==="globtech"?p.brand==="Globe-Tech Nutrition":p.brand!=="Globe-Tech Nutrition"))
+const items=P.filter(p=>p.id!=='vitamins'&&(brandFilter==="all"||p.brand===brandNames[brandFilter])
  &&(cat==="all"||p.cat===cat)
  &&(finder?finderOptionsFor(p).length>0:visiblePackOptions(p).some(({v})=>matchesPrice(v))&&((p.name+" "+(p.brand||"")+" "+visiblePackOptions(p).map(({v})=>v.label).join(" ")).toLowerCase().includes(q.toLowerCase()))));
 if($("sort").value==="default")items.sort((a,b)=>Number(Boolean(coverImage(b,b.featuredIndex||0)))-Number(Boolean(coverImage(a,a.featuredIndex||0))));
@@ -546,7 +547,7 @@ if($("sort").value==="low")items.sort((a,b)=>(a.variants[displayVariant(a)].pric
 if($("sort").value==="high")items.sort((a,b)=>(b.variants[displayVariant(b)].price??-Infinity)-(a.variants[displayVariant(a)].price??-Infinity));
 $("grid").innerHTML=window.mvnSafeHTML(items.length?items.map(card).join(""):'<div class="no-products"><h3>No matching products</h3><p>Try clearing your search and filters.</p><button type="button" id="emptyReset">View all products</button></div>');
 if($("emptyReset"))$("emptyReset").onclick=resetFilters;
-if($("collectionTitle"))$("collectionTitle").textContent=brandFilter==="globtech"&&cat==="all"?"GLOBE-TECH NUTRITION":categoryNames[cat];
+if($("collectionTitle"))$("collectionTitle").textContent=brandFilter!=="all"&&cat==="all"?brandNames[brandFilter].toUpperCase():categoryNames[cat];
  document.querySelectorAll("[data-brand]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.brand===brandFilter)));
 document.querySelectorAll("[data-cat]").forEach(button=>{const active=button.dataset.cat===cat;button.classList.toggle("active",active);if(button.tagName==="BUTTON")button.setAttribute("aria-pressed",String(active));});
 const filters=$("activeFilters");if(filters){filters.replaceChildren();for(const [label,clear] of [[shopGoal&&$("shopGoal")?"Goal: "+$("shopGoal").selectedOptions[0].textContent:"",()=>{shopGoal="";$("shopGoal").value="";}],[q?"Search: "+q:"",()=>{q="";$("q").value="";}],[priceRange!=="all"?priceLabels[priceRange]:"",()=>{priceRange="all";$("priceRange").value="all";}]]){if(!label)continue;const button=document.createElement("button");button.type="button";button.textContent=label+" ×";button.setAttribute("aria-label","Clear "+label);button.onclick=()=>{clear();render()};filters.append(button)}filters.hidden=!filters.childElementCount;}
@@ -726,7 +727,7 @@ function enhanceHomeBestSellers(){
  const count=new Set(P.filter(p=>visiblePackOptions(p).length).map(p=>p.name)).size;
  if(allLink&&count>0)allLink.textContent='View all '+count+' products →';
  const mapping={'/potency-whey.html':'whey','/nitro-mass.html':'mass','/sturdy-pre-workout.html':'pre','/pro-creatine.html':'creatine100g'};
- const reviewProducts={whey:'potency-whey',mass:'nitro-mass',pre:'sturdy-pre','catalog-globtech-creatine':'globtech-creatine'};
+ const reviewProducts=Object.fromEntries(P.map(p=>[p.id,shopReviewProductId(p.id)]));
  const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
  const reviewCards=[];
  for(const link of document.querySelectorAll('.mvn-preview-best-grid>a.mvn-best-product')){
@@ -777,7 +778,8 @@ function enhanceHomeBestSellers(){
    const verifiedFacts=packFacts(p,i).replace(/^Pack label: /,'').split(' · ').filter(Boolean);
    facts.textContent=verifiedFacts.filter(fact=>!/BCAAs/i.test(fact)).map(fact=>fact).join(' · ');
    facts.hidden=!verifiedFacts.length;
-   const src=i===originalIndex?originalSrc:(coverImage(p,i)||'');
+   const src=coverImage(p,i)||"";
+   if(p.id.startsWith("catalog-")&&retailVariantIds[p.id]?.[i])link.href="/shop.html?pack="+encodeURIComponent(retailVariantIds[p.id][i]);
    img.hidden=!src;placeholder.hidden=!!src;
    if(src){img.src=src;img.alt=p.name+' — '+(v.catalogLabel||v.label);}
    add.disabled=!valid||!(v.stock>0);
