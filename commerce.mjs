@@ -80,6 +80,20 @@ tx(()=>{
  }
 });
 
+// Owner-approved ATN product upload, based on the received purchase bill.
+// Add only missing products; never overwrite existing product edits or inventory.
+if(process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&!setting('atn-catalogue-20261230'))tx(()=>{
+ const products=JSON.parse(readFileSync(new URL('./data/atn-products-20261230.json',import.meta.url),'utf8'));
+ for(const product of products){
+  if(db.prepare('SELECT id FROM products WHERE id=?').get(product.id))continue;
+  if(product.variants.some(v=>db.prepare('SELECT 1 FROM inventory WHERE variant_id=?').get(v.id)))continue;
+  db.prepare('INSERT INTO products VALUES(?,?)').run(product.id,JSON.stringify(product));
+  for(const v of product.variants)db.prepare('INSERT INTO inventory(variant_id,on_hand) VALUES(?,?)').run(v.id,v.stock);
+  audit('system','product.add',product.id,{source:'owner-approved ATN catalogue'});
+ }
+ set('atn-catalogue-20261230',true);
+});
+
 // Promo packs are separate enquiry SKUs; never allocate physical stock automatically.
 if(process.env.MVN_PRODUCTION_LAUNCH==='true'&&process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&Date.now()<Date.parse('2027-01-01T00:00:00+05:30'))tx(()=>{
  for(const product of JSON.parse(readFileSync(new URL('./deploy/seasonal-products-20261214.json',import.meta.url),'utf8'))){
