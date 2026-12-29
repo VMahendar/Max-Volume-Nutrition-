@@ -42,6 +42,20 @@ try{
   await page.screenshot({path:'reports/visual-qa/completion-best-'+width+'.png'});
   const boxes=await page.locator('#mvnBestSellersClean .mvn-clean-card').evaluateAll(nodes=>nodes.map(el=>{const b=el.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right,bottom:b.bottom};}));
   for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert.ok(!(Math.min(a.right,b.right)>Math.max(a.left,b.left)+4&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+4),'best sellers do not overlap');}
+  // A customer can open the exact selected pack and its published reviews from the homepage.
+  const homeCard=page.locator('#mvnBestSellersClean .mvn-clean-card').first();
+  const selectedHref=await homeCard.locator('.mvn-clean-name a').getAttribute('href');
+  assert.match(selectedHref,/shop\.html\?pack=/);
+  await homeCard.locator('.mvn-card-review-trigger').click();
+  await page.waitForURL('**/shop.html?pack=**');
+  await page.locator('#productDialog[open] #mvnModalReviews').waitFor({state:'visible'});
+  await page.waitForFunction(()=>!document.querySelector('.mvn-modal-review-summary')?.textContent.includes('Loading'));
+  assert.match(await page.locator('.mvn-modal-review-summary').innerText(),/No published customer reviews|★/);
+  assert.equal(await page.locator('#productDialog .mvn-detail-stage img').count(),1,'one exact pack image');
+  await page.screenshot({path:'reports/visual-qa/completion-reviews-'+width+'.png'});
+  await page.goto(origin+selectedHref,{waitUntil:'networkidle'});
+  await page.locator('#productDialog[open] .mvn-detail-content h2').waitFor({state:'visible'});
+  await page.screenshot({path:'reports/visual-qa/completion-detail-'+width+'.png'});
   for(const path of ['potency-whey.html','nitro-mass.html','sturdy-pre-workout.html','pro-creatine.html']){
    await page.goto(origin+'/'+path,{waitUntil:'networkidle'});
    await page.locator('[data-mvn-product-order]').waitFor({state:'visible'});
