@@ -709,7 +709,14 @@ if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const pa
 if(extname(path)==='.html'){
  // Refresh checkout-critical assets for browsers that cached the prior stock flow.
  const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|mvn-inline-product-20261116\.js|mvn-cart-entry-20261116\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-visible-checkout-3$2');
- file=Buffer.from(nonceTemplateScripts(html,scriptNonce));
+ // Apply a single versioned presentation layer to public storefront pages only.
+ // The distinct URL refreshes cached CSS without touching private admin tools.
+ const storefrontPaths=new Set(['/','/index.html','/shop.html','/dealer.html','/wholesale-account.html','/account.html','/account-recovery.html','/track-order.html','/support.html','/about.html','/contact.html','/certificate.html','/brands.html','/offers.html','/blog.html','/shipping.html','/returns.html','/privacy.html','/terms.html','/reviews.html','/review-request.html']);
+ const storefront=storefrontPaths.has(u.pathname)||Object.hasOwn(PRODUCT_PAGE_IDS,u.pathname);
+ const themed=storefront
+  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css"></head>')
+  :html;
+ file=Buffer.from(nonceTemplateScripts(themed,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
  const design=C.setting('homepagePublishedV2');
