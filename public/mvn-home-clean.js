@@ -238,7 +238,7 @@
   const heroDetails=element('p','mvn-sale-details'),heroValues=element('div','mvn-sale-values'),heroCta=link('SHOP SALE OFFERS','#christmas-combos',true);
   heroCopy.append(headline,heroDetails,heroValues,heroCta);
   const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(cls);if(fallback){img.addEventListener('error',()=>{img.src=fallback;},{once:true});}return img;};
-  const normalHeroPics=()=>{const primary=heroPhoto('/assets/mvn-hero-whey-cutout.png','Potency Whey','mvn-sale-pack',combos[0].image);primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer','mvn-sale-pack')];};
+  const normalHeroPics=()=>{const primary=heroPhoto(combos[0].image,'Potency Whey Protein 5 lb Coffee','mvn-sale-pack');primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer 5 kg Double Rich Chocolate','mvn-sale-pack')];};
   let visualSeasonal=null;
   const drawHero=()=>{
     const seasonal=Date.now()<END;
@@ -246,7 +246,7 @@
     heroDetails.textContent=seasonal?'Choose a whey or gainer bundle. Each includes a free shaker, protein bar and oats. Ends 31 December 2026.':'Explore authentic whey, mass gainers, creatine and training essentials.';
     heroCta.textContent=seasonal?'SHOP SALE OFFERS':'SHOP ALL PRODUCTS';heroCta.href=seasonal?'#christmas-combos':'/shop.html';
     visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());
-      if(seasonal){const gifts=element('div','mvn-sale-hero-gifts');for(const [gift,cutout] of [[unicornShaker,unicornShaker.src],[oats,'/assets/mvn-mb-oats-50g-cutout-300.webp'],[bar,'/assets/mvn-mb-protein-bar-cutout-300.webp']])gifts.append(heroPhoto(cutout,gift.name,'mvn-sale-gift',cutout===gift.src?null:gift.src));heroScene.append(gifts);}}
+    }
     heroValues.replaceChildren();
     if(!seasonal)return;
     for(const item of combos){
