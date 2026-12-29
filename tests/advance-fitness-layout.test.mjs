@@ -18,7 +18,7 @@ test('supplement store screenshot reference drives the actual homepage structure
  assert.equal((html.match(/class="mvn-home-stack"/g)||[]).length,1,"one clear collection entry point");
  assert.equal((html.match(/class="mvn-preview-best-grid"/g)||[]).length,1,"one featured products grid");
  assert.equal((html.match(/<a class="mvn-best-product" href="\/(?:potency-whey|sturdy-pre-workout|nitro-mass)\.html"/g)||[]).length,2,"two original Unicorn product detail links");
- for(const id of ["globtech-creatine","globtech-crea-pump","britpro-multivitamin","britpro-zma","international-vms-testo-booster","international-mass-5kg"])assert.ok(html.includes(`data-home-product="catalog-${id}"`),"featured pack "+id);
+ for(const id of ["globtech-force-1","globtech-crea-pump","britpro-multivitamin","britpro-zma","britpro-l-arginine","international-vms-testo-booster","international-mass-5kg"])assert.ok(html.includes(`data-home-product="catalog-${id}"`),"featured pack "+id);
  assert.doesNotMatch(html,/class="mvn-advance-welcome"/,'do not insert text-heavy repeat section between goals and catalogue');
  assert.match(html,/class="mvn-owner-banner-img" src="assets\/mvn-hero-whey-cutout-card\.webp"/);
  assert.ok(readFileSync('public/assets/mvn-orange-lineup-20261117.webp').length>100000);
