@@ -714,9 +714,15 @@ if(extname(path)==='.html'){
  const storefrontPaths=new Set(['/','/index.html','/shop.html','/dealer.html','/wholesale-account.html','/account.html','/account-recovery.html','/track-order.html','/support.html','/about.html','/contact.html','/certificate.html','/brands.html','/offers.html','/blog.html','/shipping.html','/returns.html','/privacy.html','/terms.html','/reviews.html','/review-request.html']);
  const storefront=storefrontPaths.has(u.pathname)||Object.hasOwn(PRODUCT_PAGE_IDS,u.pathname);
  const themed=storefront
-  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css?v=4"></head>')
+  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css?v=5"></head>')
   :html;
- file=Buffer.from(nonceTemplateScripts(themed,scriptNonce));
+ // Desktop navigation is separate from the approved mobile menu. Its base
+ // display is none; only the >=1024px stylesheet makes it visible.
+ const desktopNav='<nav class="mvn-desktop-navigation" aria-label="Desktop store navigation" style="display:none"><a href="/shop.html">Shop</a><a href="/#christmas-combos">Combos &amp; offers</a><a href="/dealer.html">Wholesale</a><a href="/certificate.html">Verify authenticity</a></nav>';
+ const presentation=['/','/index.html','/shop.html'].includes(u.pathname)
+  ?themed.replace('<div class="head-actions">',desktopNav+'<div class="head-actions">')
+  :themed;
+ file=Buffer.from(nonceTemplateScripts(presentation,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
  const design=C.setting('homepagePublishedV2');
