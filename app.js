@@ -46,8 +46,11 @@ async function refreshRetailPrices(){
  const updates=P.flatMap(p=>p.variants.map((v,index)=>{const current=variants.get(retailVariantIds[p.id][index]);if(!current||(current.pricePaise!==null&&(!Number.isSafeInteger(current.pricePaise)||current.pricePaise<=0)))return {v,current:{pricePaise:null,stock:0,label:v.label}};return {v,current}}));
  for(const {v,current} of updates){
   const price=current.pricePaise===null?null:current.pricePaise/100;
-  const mrp=Number.isSafeInteger(current.mrpPaise)&&current.mrpPaise>current.pricePaise?current.mrpPaise/100:null;
-  if(v.price!==price||(v.mrp??null)!==mrp)changed=true;
+  const actualMrp=Number.isSafeInteger(current.mrpPaise)&&current.mrpPaise>current.pricePaise?current.mrpPaise/100:null;
+  const comparison=actualMrp===null&&price!==null&&current.referencePriceSource==='All Time Nutrition regular website price'&&Number.isSafeInteger(current.referencePricePaise)&&current.referencePricePaise>current.pricePaise;
+  const mrp=actualMrp??(comparison?current.referencePricePaise/100:null);
+  if(v.price!==price||(v.mrp??null)!==mrp||Boolean(v.atnComparison)!==comparison)changed=true;
+  v.atnComparison=comparison;
   const stock=Number.isSafeInteger(current.stock)&&current.stock>=0?current.stock:null;
   if(v.stock!==stock||v.catalogLabel!==current.label)changed=true;
   v.stock=stock;v.catalogLabel=current.label||v.label;v.gifts=Array.isArray(current.gifts)?current.gifts:[];
@@ -209,17 +212,17 @@ function enquiryURL(p,v,qty=1){return "https://wa.me/"+PHONE+"?text="+encodeURIC
 function priceMarkup(v){
  if(v.price===null)return '<div class="price-main"><b class="selling-price quote-price">Price on WhatsApp</b></div><small class="selling-caption">Message us for current price and order details</small>';
  const hasMrp=Number.isSafeInteger(v.mrp)&&v.mrp>v.price;
- const percent=hasMrp?Math.round((v.mrp-v.price)*100/v.mrp):0;
+ const percent=hasMrp?(v.atnComparison?Math.floor:Math.round)((v.mrp-v.price)*100/v.mrp):0;
  return '<div class="price-main"><b class="selling-price">'+money(v.price)+'</b>'+
- (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del>':'')+
- '</div>'+(hasMrp?'<span class="discount-value" style="background:#e6f7eb!important;color:#087637!important">'+percent+'% OFF · SAVE '+money(v.mrp-v.price)+'</span>':'')+
+ (hasMrp?'<del class="mrp-value">'+(v.atnComparison?'ATN regular ':'MRP ')+money(v.mrp)+'</del>':'')+
+ '</div>'+(hasMrp?'<span class="discount-value" style="background:#e6f7eb!important;color:#087637!important">'+percent+(v.atnComparison?'% LESS · SAVE ':'% OFF · SAVE ')+money(v.mrp-v.price)+'</span>':'')+
  '<small class="selling-caption">Regular retail price</small>'+retailOfferMarkup(v);
 }
 function appPriceMarkup(v){
  if(v.price===null)return '<strong class="price-current">Price on WhatsApp</strong>';
  const offer=bestRetailOffer(v),regular=Math.round(v.price*100);
  if(offer){const end=new Date(Date.parse(offer.campaign.endsAt)-1).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'});return '<span class="app-price-offer-label">'+safe(offer.campaign.occasion||'Retail offer')+'</span><strong class="price-current price-current--promo">'+money((regular-offer.discount)/100)+'</strong><span class="price-original">Regular <del>'+money(v.price)+'</del></span><span class="price-note">With code '+safe(offer.campaign.code)+' at checkout · through '+safe(end)+'</span>';}
- return '<strong class="price-current">'+money(v.price)+'</strong>'+(Number.isSafeInteger(v.mrp)&&v.mrp>v.price?'<span class="price-original">MRP <del>'+money(v.mrp)+'</del></span>':'')+'<span class="price-note">Regular selling price</span>';
+ return '<strong class="price-current">'+money(v.price)+'</strong>'+(Number.isSafeInteger(v.mrp)&&v.mrp>v.price?'<span class="price-original">'+(v.atnComparison?'ATN regular ':'MRP ')+'<del>'+money(v.mrp)+'</del></span>':'')+'<span class="price-note">Regular selling price</span>';
 }
 function purchasedPack(variantId){for(const p of P){const i=retailVariantIds[p.id]?.indexOf(variantId);if(i!==undefined&&i>=0&&p.variants[i])return {p,i,v:p.variants[i]};}return null;}
 // Only the small retail grid uses reduced photo derivatives; the product detail
@@ -265,7 +268,7 @@ function shopCardPrice(p,index){
  const servings=packFacts(p,index).match(/(\d+) servings per pack/i);
  const perServing=servings&&Number(servings[1])>0?'<span class="shop-per-serving">'+money(Math.round(v.price/Number(servings[1])))+'/serving</span>':'';
  return (isChristmasPack(p,v)?'<span class="mvn-seasonal-deal">LIMITED-TIME CHRISTMAS OFFER</span>':'')+'<div class="shop-price-cluster"><div class="shop-price-line"><b class="selling-price">'+money(v.price)+'</b>'+
- (hasMrp?'<del class="mrp-value">MRP '+money(v.mrp)+'</del><span class="mvn-card-percent">'+off+'% OFF</span>':'')+'</div><div class="mvn-card-price-extras">'+
+ (hasMrp?'<del class="mrp-value">'+(v.atnComparison?'ATN regular ':'MRP ')+money(v.mrp)+'</del><span class="mvn-card-percent">'+off+(v.atnComparison?'% LESS':'% OFF')+'</span>':'')+'</div><div class="mvn-card-price-extras">'+
  (hasMrp?'<span class="mvn-card-savings">Save '+money(v.mrp-v.price)+'</span>':'')+'<small class="mvn-card-tax">Inclusive of all taxes</small></div>'+perServing+'</div>'+(isChristmasPack(p,v)?'<span class="mvn-card-freegift">'+safe(v.label.match(/free .+/i)?.[0]||'See included gifts')+'</span>'+giftListMarkup(v):'')+retailOfferMarkup(v);
 }
 function shopCardFacts(p,index){
@@ -535,7 +538,7 @@ for(const [k,qty] of Object.entries(cart)){
  const lineSavings=hasMrp?Math.round((v.mrp-v.price)*qty*100)/100:0;
  mrpSavings+=lineSavings;
  html+='<div class="row mvn-cart-line"><div class="mvn-cart-product">'+photo+
-  '<div class="mvn-cart-details"><b>'+safe(p.name)+'</b><small>'+safe(mvnDisplayPackWeight(v.catalogLabel||v.label))+'</small><div class="mvn-cart-unit-price">'+(hasMrp?'<del>MRP '+money(v.mrp)+'</del> ':'')+'<strong>'+(hasPrice?money(v.price)+' / pack':'Price unavailable')+'</strong></div><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Temporarily unavailable':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
+  '<div class="mvn-cart-details"><b>'+safe(p.name)+'</b><small>'+safe(mvnDisplayPackWeight(v.catalogLabel||v.label))+'</small><div class="mvn-cart-unit-price">'+(hasMrp?'<del>'+(v.atnComparison?'ATN regular ':'MRP ')+money(v.mrp)+'</del> ':'')+'<strong>'+(hasPrice?money(v.price)+' / pack':'Price unavailable')+'</strong></div><small>'+safe(v.stock===0?'Out of stock':v.stock===null||v.stock===undefined?'Temporarily unavailable':qty>cartLimit(v)?'Reduce quantity to available stock':'In stock')+'</small></div></div>'+giftListMarkup(v,qty)+
   '<div class="mvn-cart-line-actions"><div class="qty"><button type="button" data-minus="'+safe(k)+'" aria-label="Decrease quantity of '+safe(p.name+' '+mvnDisplayPackWeight(v.catalogLabel||v.label))+'">−</button><span>'+qty+
   '</span><button type="button" data-plus="'+safe(k)+'" aria-label="Increase quantity of '+safe(p.name+' '+mvnDisplayPackWeight(v.catalogLabel||v.label))+'"'+(qty>=cartLimit(v)?' disabled':'')+'>+</button></div><strong class="mvn-cart-line-total">'+(hasPrice?money(v.price*qty):'—')+'</strong></div><div class="mvn-cart-line-bottom">'+(lineSavings?'<span class="mvn-cart-saving">You save '+money(lineSavings)+'</span>':'<span></span>')+'<button class="mvn-cart-remove" type="button" data-remove-invalid="'+safe(k)+'" aria-label="Remove '+safe(p.name)+'">Remove</button></div></div>';
 }
@@ -722,8 +725,8 @@ function enhanceHomeBestSellers(){
     row.append(create('strong','mvn-home-price',money(v.price)));
     if(Number.isFinite(v.mrp)&&v.mrp>v.price){
      const off=Math.floor((v.mrp-v.price)*100/v.mrp);
-     row.append(create('del','mvn-home-mrp','MRP '+money(v.mrp)));
-     if(off>0)row.append(create('span','mvn-home-discount',off+'% off'));
+     row.append(create('del','mvn-home-mrp',(v.atnComparison?'ATN regular ':'MRP ')+money(v.mrp)));
+     if(off>0)row.append(create('span','mvn-home-discount',off+(v.atnComparison?'% less':'% off')));
     }
     prices.append(row);
     const verifiedServings=packFacts(p,i).match(/(\d+) servings per pack/i);
