@@ -10,12 +10,19 @@ test('homepage best sellers matches shop cards and original product photography'
  assert.match(home,/mvn-best-sellers-shop-match\.css/);
  const section=home.match(/<section class="mvn-preview-best mvn-home-featured"[\s\S]*?<\/section>/)?.[0];
  assert.ok(section,'Best Sellers section present');
- assert.equal((section.match(/class="mvn-best-product"/g)||[]).length,4);
- for(const src of ['mvn-owner-potency-whey-coffee-5lb.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','sturdy-watermelon-front-card.webp','globtech-creatine-monohydrate-official.webp']){
+ assert.equal((section.match(/class="mvn-best-product"/g)||[]).length,8);
+ for(const src of ['mvn-owner-potency-whey-coffee-5lb.webp','unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp','globtech-creatine-monohydrate-official.webp','globtech-crea-pump-official.webp']){
   assert.ok(section.includes(src),'homepage Best Sellers uses '+src);
   assert.ok((shop+readFileSync('public/app.js','utf8')).includes(src),'Shop All uses '+src);
  }
- for(const url of ['/potency-whey.html','/nitro-mass.html','/sturdy-pre-workout.html','brand=globtech&amp;cat=creatine'])assert.ok(section.includes(url));
+ for(const url of ['/potency-whey.html','/nitro-mass.html','brand=globtech&amp;cat=creatine'])assert.ok(section.includes(url));
+ const source=JSON.parse(readFileSync('data/atn-products-20261230.json','utf8'));
+ for(const id of ['britpro-multivitamin','britpro-zma','international-vms-testo-booster','international-mass-5kg']){
+  const p=source.find(x=>x.id===id);assert.ok(p,'approved product '+id);
+  assert.ok(section.includes('data-home-product="catalog-'+id+'"'));
+  assert.ok(section.includes(p.variants[0].image.replaceAll('&','&amp;')),'exact supplier image '+id);
+ }
+ for(const brand of ['unicorn','globtech','britpro','international'])assert.ok(home.includes('href="/shop.html?brand='+brand+'"'));
  assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/object-fit:contain/);
