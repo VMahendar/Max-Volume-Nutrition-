@@ -238,15 +238,15 @@
   const heroDetails=element('p','mvn-sale-details'),heroValues=element('div','mvn-sale-values'),heroCta=link('SHOP SALE OFFERS','#christmas-combos',true);
   heroCopy.append(headline,heroDetails,heroValues,heroCta);
   const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(cls);if(fallback){img.addEventListener('error',()=>{img.src=fallback;},{once:true});}return img;};
-  const normalHeroPics=()=>{const primary=heroPhoto('/assets/mvn-hero-whey-cutout.png','Potency Whey','mvn-sale-pack',combos[0].image);primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer','mvn-sale-pack')];};
+  const normalHeroPics=()=>{const primary=heroPhoto(combos[0].image,'Potency Whey 5 lb','mvn-sale-pack');primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[1].image,'Nitro Mass Gainer 3 kg','mvn-sale-pack'),heroPhoto(combos[2].image,'Nitro Mass Gainer 5 kg','mvn-sale-pack')];};
   let visualSeasonal=null;
   const drawHero=()=>{
     const seasonal=Date.now()<END;
     if(visualSeasonal!==seasonal){headline.textContent=seasonal?'WHEY & GAINER SALE':'PERFORMANCE NUTRITION';
     heroDetails.textContent=seasonal?'Choose a whey or gainer bundle. Each includes a free shaker, protein bar and oats. Ends 31 December 2026.':'Explore authentic whey, mass gainers, creatine and training essentials.';
     heroCta.textContent=seasonal?'SHOP SALE OFFERS':'SHOP ALL PRODUCTS';heroCta.href=seasonal?'#christmas-combos':'/shop.html';
-    visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());
-      if(seasonal){const gifts=element('div','mvn-sale-hero-gifts');for(const [gift,cutout] of [[unicornShaker,unicornShaker.src],[oats,'/assets/mvn-mb-oats-50g-cutout-300.webp'],[bar,'/assets/mvn-mb-protein-bar-cutout-300.webp']])gifts.append(heroPhoto(cutout,gift.name,'mvn-sale-gift',cutout===gift.src?null:gift.src));heroScene.append(gifts);}}
+    // Keep the three sale packs together. Gift details remain in the offer copy and gift records.
+    visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());}
     heroValues.replaceChildren();
     if(!seasonal)return;
     for(const item of combos){
@@ -342,6 +342,31 @@
   floating.target='_blank';floating.rel='noopener noreferrer';floating.setAttribute('aria-label','WhatsApp customer support');
   const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
   const path=document.createElementNS(ns,'path');path.setAttribute('fill','currentColor');path.setAttribute('d','M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.5 14.8l-.3-.2-2.7.7.7-2.6-.2-.4A8.1 8.1 0 0 1 12 3.9Zm-3.3 4c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.6l-.8-1.7Z');svg.append(path);floating.append(svg);document.body.append(floating);
+  // Keep the floating support link clear of the sale CTA and search button on narrow screens.
+  const compactScreen=window.matchMedia('(max-width: 760px)');
+  let supportFrame=0,supportLift=0;
+  const placeSupport=()=>{
+    supportFrame=0;
+    let next=0;
+    if(compactScreen.matches&&floating.getClientRects().length){
+      const box=floating.getBoundingClientRect();
+      const base={top:box.top+supportLift,bottom:box.bottom+supportLift,left:box.left,right:box.right};
+      const controls=[heroCta,searchButton].map(el=>el.getBoundingClientRect()).sort((a,b)=>b.bottom-a.bottom);
+      for(const control of controls){
+        if(control.width&&control.height&&control.bottom>0&&control.top<window.innerHeight&&
+          base.left<control.right+6&&base.right>control.left-6&&
+          base.top-next<control.bottom+6&&base.bottom-next>control.top-6){
+          next=Math.max(next,Math.ceil(base.bottom-control.top+8));
+        }
+      }
+    }
+    if(next!==supportLift){supportLift=next;floating.style.setProperty('--mvn-support-lift',next+'px');}
+  };
+  const scheduleSupport=()=>{if(!supportFrame)supportFrame=requestAnimationFrame(placeSupport);};
+  window.addEventListener('scroll',scheduleSupport,{passive:true});
+  window.addEventListener('resize',scheduleSupport,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(scheduleSupport).observe(root);
+  scheduleSupport();
   // Stop festive sales at midnight IST, including already-open tabs.
   if(active){const delay=END-Date.now();if(delay>0&&delay<2147483647)setTimeout(()=>{
     byId('christmas-combos')?.remove();
