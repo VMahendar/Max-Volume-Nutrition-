@@ -860,7 +860,8 @@ function validImage(value){
  const local=/^assets\/[a-zA-Z0-9_.\/-]+\.(png|jpg|jpeg|webp)$/.test(value);
  const legacy=/^https:\/\/revakanya\.com\/assets\/imgs\/[^<>"']+$/.test(value);
  const official=/^https:\/\/(?:www\.)?unicornproseries\.com\/wp-content\/uploads\/\d{4}\/\d{2}\/[a-zA-Z0-9_.\/-]+\.(?:png|jpe?g|webp)$/.test(value);
- if((!local&&!legacy&&!official)||value.includes('..'))fail(400,'Use an approved local asset or manufacturer image.');
+ const atn=/^https:\/\/(?:cdn\.shopify\.com\/s\/files\/1\/0721\/6073\/9467\/files\/|alltimenutrition\.in\/cdn\/shop\/files\/)[a-zA-Z0-9_.-]+\.(?:png|jpe?g|webp)(?:\?v=\d+(?:&width=\d+)?)?$/.test(value);
+ if((!local&&!legacy&&!official&&!atn)||value.includes('..'))fail(400,'Use an approved local asset or manufacturer image.');
  return value;
 }
 startLocalBackupScheduler();
