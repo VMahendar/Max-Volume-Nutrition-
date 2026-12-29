@@ -111,3 +111,11 @@ html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][d
 html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body.mvn-fitness-product header .header-inner{width:100%!important;max-width:1160px!important;box-sizing:border-box}
 html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body.mvn-fitness-product header nav a{color:#fff!important;white-space:normal!important}
 html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body.mvn-fitness-product main .media img[hidden]{display:none!important}
+
+/* Match foregrounds and backgrounds on legacy hero callouts. */
+html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body:has(#dealerForm) .business-hero{background:#f7f5f2!important;color:#141414!important;border:1px solid #e5e2de!important;border-radius:8px!important}
+html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body:has(#dealerForm) .business-hero :is(h1,h1 strong,p,.eyebrow,.business-note,.business-note a){color:#141414!important}
+html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body:has(#dealerForm) .business-hero .primary{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:5px!important}
+html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body:not(.retail-home) :is(.account-support,.support-hero-contact){background:#fff!important;color:#141414!important;border:1px solid #e5e2de!important;border-radius:8px!important;box-shadow:none!important}
+html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body:not(.retail-home) :is(.account-support,.support-hero-contact) :is(strong,span,p,a,svg){color:#141414!important;fill:currentColor}
+html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body:not(.retail-home) .account-support a{text-decoration:underline!important}
