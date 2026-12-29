@@ -9,7 +9,7 @@ export function responseSecurity(res,{production=false}={}){
   `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://checkout.razorpay.com`,
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://revakanya.com https://unicornproseries.com https://www.unicornproseries.com data: https://static.wixstatic.com",
+  "img-src 'self' https://revakanya.com https://unicornproseries.com https://www.unicornproseries.com data: https://static.wixstatic.com"+(process.env.STAGING_MODE==='true'&&process.env.STAGING_PUBLIC_BROWSING!=='true'&&process.env.MVN_ATN_PREVIEW==='true'?' https://cdn.shopify.com https://alltimenutrition.in':''),
   "connect-src 'self' https://*.razorpay.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com",
   "frame-src https://*.razorpay.com",
   "worker-src 'self' blob:",
