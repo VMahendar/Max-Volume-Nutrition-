@@ -10,7 +10,8 @@
     "Supplier product page references are not image assets. Use only matching original supplier images with permission; do not invent pack images.",
     "Official supplier product image URLs and list prices recorded from live catalogue; list prices are not verified pack MRPs. Kesar Rabdi image gallery is shared and must be assigned by pack size after visual verification. Keep draft only.",
     "Owner confirmed draft selling prices in INR, inclusive of applicable GST. Applicable tax classification remains subject to verification. Shaker Blue has owner-specified zero selling price and is excluded from shop and checkout; not an active free-product offer.",
-    "Supplier gallery separately lists KESAR_5KG assets. 3 kg Kesar uses kesar.png; 5 kg Kesar uses KESAR_5KG.png. Front pack preview URLs assigned for all eight; do not interpret draftPreviewImage as a live catalogue image. Supplier-hosted URLs are not copied local assets."
+    "Supplier gallery separately lists KESAR_5KG assets. 3 kg Kesar uses kesar.png; 5 kg Kesar uses KESAR_5KG.png. Front pack preview URLs assigned for all eight; do not interpret draftPreviewImage as a live catalogue image. Supplier-hosted URLs are not copied local assets.",
+    "MVN purchase bill dated 30 December 2026 records the eight saleable types in quantities totaling 168 and eight shakers. Invoice quantity is not a verified current on-hand count. The isolated staging catalogue can preview these quantities; never use them to overwrite production inventory."
   ],
   "products": [
     {
@@ -45,7 +46,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/MULTI.png?v=1779968121",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/MULTI_3.png?v=1779968121",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/MULTI_2.png?v=1779968121"
-      ]
+      ],
+      "invoiceQuantity": 40
     },
     {
       "id": "britpro-zma",
@@ -79,7 +81,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/ZMA_8277713f-f90d-44dd-8758-240f09c02b2f.png?v=1779968225",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/ZMA_2_2c78cba7-e8ef-4fc6-b457-a2074db87e6c.png?v=1779968225",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/ZMA_3_9d6386fd-07e5-4a35-986e-b74b79d4d3ef.png?v=1779968225"
-      ]
+      ],
+      "invoiceQuantity": 40
     },
     {
       "id": "britpro-l-arginine",
@@ -113,7 +116,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/HCL.png?v=1779968340",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/HCL_3.png?v=1779968341",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/HCL_2.png?v=1779968341"
-      ]
+      ],
+      "invoiceQuantity": 40
     },
     {
       "id": "international-vms-testo-booster",
@@ -147,7 +151,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/TESTOBOOSTER.png?v=1779967204",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/TESTOBOOSTERSIDE.png?v=1779967205",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/TESTOBOOSTERBACK.png?v=1779967205"
-      ]
+      ],
+      "invoiceQuantity": 24
     },
     {
       "id": "international-mass-5kg-chocolate",
@@ -181,7 +186,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_5kg.png?v=1779968776",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_5kg_2.png?v=1779968777",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_5kg_3.png?v=1779968776"
-      ]
+      ],
+      "invoiceQuantity": 8
     },
     {
       "id": "international-mass-5kg-kesar-rabri",
@@ -219,7 +225,8 @@
         "https://alltimenutrition.in/cdn/shop/files/KESAR_5KG.png?v=1779968859&width=1400",
         "https://alltimenutrition.in/cdn/shop/files/KESAR_5KG_2.png?v=1779968859&width=1400",
         "https://alltimenutrition.in/cdn/shop/files/KESAR_5KG_3.png?v=1779968860&width=1400"
-      ]
+      ],
+      "invoiceQuantity": 4
     },
     {
       "id": "international-mass-3kg-chocolate",
@@ -253,7 +260,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_52ae88c3-21fc-443b-b08e-160dcc88fbd1.png?v=1779968562",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_2_385e95b1-4c48-4934-a1be-d18ac2ab94e0.png?v=1779968562",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_3_a4872162-9da7-4e31-8201-1d9839443f69.png?v=1779968562"
-      ]
+      ],
+      "invoiceQuantity": 8
     },
     {
       "id": "international-mass-3kg-kesar-rabri",
@@ -291,7 +299,8 @@
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/kesar.png?v=1779968597",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/kesar_2.png?v=1779968597",
         "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/keasr.png?v=1779968598"
-      ]
+      ],
+      "invoiceQuantity": 4
     }
   ],
   "excludedProducts": [
@@ -300,7 +309,8 @@
       "label": "Blue",
       "pricePaise": 0,
       "publishable": false,
-      "storefrontVisible": false
+      "storefrontVisible": false,
+      "invoiceQuantity": 8
     }
   ]
 }
