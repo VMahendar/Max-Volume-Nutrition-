@@ -39,6 +39,13 @@ export function renderInitialCarousel(html,config){
 
 export function optimizeHomeAssets(html){
  const styles=['style.css','commerce.css','mvn-orange-home-20261117.css','mvn-brand-gold-20261117.css','mvn-globtech-20261117.css','mvn-hero-carousel.css','mvn-best-sellers-shop-match.css'];
+ const showcase=/<body\b[^>]*class="[^"]*\bmvn-showcase-home\b/i.test(html);
+ // The current sale-first home is assembled by mvn-home-clean.js. Preload only
+ // its real full-pack photographs; old, hidden seasonal markup must not contend.
+ if(showcase){
+  html=html.replace(/<link rel="preload" as="image"[^>]*>/g,'');
+  html=html.replace('<head>', '<head>\n<link rel="preload" as="image" href="/assets/mvn-owner-potency-whey-coffee-5lb.webp" fetchpriority="high">\n<link rel="preload" as="image" href="/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp">');
+ }
  let bundled=false;
  html=html.replace(/<link rel="stylesheet" href="\/([^"?]+)(?:\?[^\"]*)?">/g,(tag,file)=>{
   if(!styles.includes(file))return tag;
@@ -46,6 +53,11 @@ export function optimizeHomeAssets(html){
   bundled=true;return '<link rel="stylesheet" href="/mvn-home-critical-20261118.css?v=4">';
  });
  return html.replace(/<img\b[^>]*>/g,tag=>{
+  if(showcase&&!/\bclass="[^"]*\boriginal-brand-logo\b/.test(tag)){
+   // The legacy images are removed by the storefront enhancement; preserve
+   // them for static/editor fallback but avoid eager network requests.
+   tag=tag.replace(/\s(?:loading|fetchpriority)="[^"]*"/g,'').replace('>',' loading="lazy" fetchpriority="low">');
+  }
   const src=tag.match(/\bsrc="\/?([^\"]+)"/)?.[1],photo=responsiveMedia[src];
   if(!photo||tag.includes('srcset='))return tag;
   return tag.replace(/\s(?:width|height)="[^"]*"/g,'').replace('>',` width="${photo.width}" height="${photo.height}" srcset="${photo.srcset.replaceAll('assets/','/assets/')}" sizes="(max-width:760px) 48vw, 28vw">`);

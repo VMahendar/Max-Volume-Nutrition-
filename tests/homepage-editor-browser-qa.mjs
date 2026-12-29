@@ -34,6 +34,9 @@ try{
  assert.equal(await originalStore.locator('.storehead .original-brand-logo').count(),1,'one customer-facing logo');
  assert.equal(await originalStore.locator('#mvnSaleHero').count(),1,'one sale hero');
  assert.equal(await originalStore.locator('#mvnSaleHero .mvn-sale-pack').count(),2,'both current pack images');
+ await originalStore.waitForFunction(()=>[...document.querySelectorAll('#mvnSaleHero .mvn-sale-pack')].every(img=>img.complete&&img.naturalWidth>0));
+ const heroPhotos=await originalStore.locator('#mvnSaleHero .mvn-sale-pack').evaluateAll(images=>images.map(img=>({src:new URL(img.currentSrc).pathname,fit:getComputedStyle(img).objectFit,priority:img.fetchPriority})));
+ assert.deepEqual(heroPhotos,[{src:'/assets/mvn-owner-potency-whey-coffee-5lb.webp',fit:'contain',priority:'high'},{src:'/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp',fit:'contain',priority:'auto'}]);
  assert.ok(await originalStore.locator('#mvnSaleHero .mvn-clean-primary').isVisible(),'sale CTA visible');
  await originalStore.close();
  const noScriptContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});

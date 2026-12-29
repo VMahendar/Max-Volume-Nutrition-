@@ -31,7 +31,8 @@ test('first banner is discoverable without script, with escaped text and respons
  assert.match(result,/<img src="\/assets\/mvn-hero-whey-cutout\.png"[^>]*width="1254" height="1254"/);
  assert.match(result,/mvn-owner-pro-creatine-blueberry-100g\.png/);
  assert.match(result,/mvn-home-critical-20261118.css\?v=4/);
- assert.ok(!result.includes('<link rel="preload" as="image"'),'unused montage is not preloaded');
+ const preloaded=[...result.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(preloaded,['/assets/mvn-owner-potency-whey-coffee-5lb.webp','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp'],'preload only visible full-pack hero media, never the retired montage');
  assert.match(result,/<img class="mvn-owner-banner-img"[^>]*loading="lazy"/);
  assert.equal(renderInitialCarousel(html,{...config,enabled:false}),html,'disabled carousel retains the owner montage');
  config.slides[0].title='<script>bad</script>';

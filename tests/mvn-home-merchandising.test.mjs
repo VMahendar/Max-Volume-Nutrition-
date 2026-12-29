@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+import {optimizeHomeAssets} from '../homepage-carousel.mjs';
 const source=readFileSync('public/mvn-home-clean.js','utf8');
 const raw=[...JSON.parse(readFileSync('data/products.json','utf8')),...JSON.parse(readFileSync('deploy/seasonal-products-20261214.json','utf8'))];
 const products=raw.map(p=>({...p,variants:p.variants.map(v=>({...v,stock:null}))}));
@@ -50,7 +51,13 @@ test('sale-first homepage: one hero, seven combos, four regular cards and one ca
  assert.equal(combos.length,7);assert.equal(imports.length,4);
  const cards=[...combos,...imports];
  assert.equal(cards.every(c=>c.querySelectorAll('figure').length===0),true);
- assert.equal(root.querySelector('.mvn-sale-scene').querySelectorAll('img').length,5);
+ // Two clean, full-pack images replace the five heavyweight/rough-edged hero photos.
+ const heroPhotos=root.querySelector('.mvn-sale-scene').querySelectorAll('img');
+ assert.deepEqual(heroPhotos.map(img=>img.src),['/assets/mvn-owner-potency-whey-coffee-5lb.webp','/assets/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout.webp']);
+ assert.equal(heroPhotos[0].fetchPriority,'high');
+ assert.equal(heroPhotos[1].fetchPriority,'auto');
+ assert.ok(heroPhotos.every(img=>img.loading==='eager'&&img.width>0&&img.height>0));
+ assert.ok(heroPhotos.reduce((sum,img)=>sum+readFileSync('public'+img.src).length,0)<220000,'hero image payload stays under 220 KB');
  assert.equal(combos[0].querySelector('.mvn-festive-gift-checklist').querySelectorAll('li').length,4);
  assert.deepEqual(combos.map(c=>c.dataset.giftCount),['4','4','4','1','3','3','3']);
  assert.equal(root.querySelector('#mvnBestSellersClean').querySelector('h2').textContent,'BEST SELLERS');
@@ -109,4 +116,14 @@ test('confirmed zero stock remains sold out',async()=>{
  assert.equal(combo.querySelector('button').disabled,true);
  assert.equal(combo.querySelector('button').textContent,'OUT OF STOCK');
  assert.equal(events.length,0);
+});
+
+test('sale home preloads the two lightweight current packs instead of old banner artwork',()=>{
+ const html='<head><link rel="preload" as="image" href="/assets/old.png" fetchpriority="high"></head><body class="mvn-showcase-home"><img class="original-brand-logo" src="logo.webp"><img src="/assets/old.png" loading="eager" fetchpriority="high"></body>';
+ const optimized=optimizeHomeAssets(html);
+ assert.match(optimized,/<link rel="preload" as="image" href="\/assets\/mvn-owner-potency-whey-coffee-5lb\.webp" fetchpriority="high">/);
+ assert.match(optimized,/<link rel="preload" as="image" href="\/assets\/unicorn-pro-series-nitro-mass-5kg-double-rich-chocolate-cutout\.webp">/);
+ assert.doesNotMatch(optimized,/<link[^>]+old\.png/);
+ assert.match(optimized,/<img src="\/assets\/old\.png" loading="lazy" fetchpriority="low">/);
+ assert.match(optimized,/<img class="original-brand-logo" src="logo\.webp">/);
 });
