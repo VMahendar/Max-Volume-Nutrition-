@@ -193,6 +193,7 @@
       }
       if(!saving.childElementCount){ribbon.textContent='';ribbon.hidden=true;}
       if(saving.childElementCount)priceBox.append(saving);
+      if(validPrice(price)&&!item.gift)priceBox.append(element('p','mvn-card-tax','Inclusive of all taxes'));
       giftsText.hidden=true;
       const canBuy=!!hit&&hit.v.stock>0;
       button.hidden=false;
