@@ -107,6 +107,26 @@ if(process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&!sett
  set('atn-description-20261230',true);
 });
 
+// Supplier website prices are comparison prices, not independently verified printed MRPs.
+if(process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&!setting('atn-comparison-prices-20261230'))tx(()=>{
+ const refs=JSON.parse(readFileSync(new URL('./data/atn-products-20261230.json',import.meta.url),'utf8'));
+ for(const product of refs){
+  const row=db.prepare('SELECT data FROM products WHERE id=?').get(product.id);
+  if(!row)continue;
+  const saved=JSON.parse(row.data);
+  let changed=false;
+  for(const v of saved.variants){
+   const reference=product.variants.find(x=>x.id===v.id);
+   if(!reference||!Number.isSafeInteger(reference.referencePricePaise)||v.referencePricePaise!=null)continue;
+   v.referencePricePaise=reference.referencePricePaise;
+   v.referencePriceSource=reference.referencePriceSource;
+   changed=true;
+  }
+  if(changed)db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(saved),saved.id);
+ }
+ set('atn-comparison-prices-20261230',true);
+});
+
 // Promo packs are separate enquiry SKUs; never allocate physical stock automatically.
 if(process.env.MVN_PRODUCTION_LAUNCH==='true'&&process.env.NODE_ENV==='production'&&process.env.STAGING_MODE!=='true'&&Date.now()<Date.parse('2027-01-01T00:00:00+05:30'))tx(()=>{
  for(const product of JSON.parse(readFileSync(new URL('./deploy/seasonal-products-20261214.json',import.meta.url),'utf8'))){
