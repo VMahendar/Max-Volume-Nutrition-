@@ -708,15 +708,21 @@ if(['GET','HEAD'].includes(req.method)&&['/shop','/blog'].includes(u.pathname)){
 if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const path=resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!path.startsWith(root+sep))fail(403,'Forbidden');let file;try{if(!realpathSync(path).startsWith(root+sep))fail(403,'Forbidden');file=readFileSync(path);
 if(extname(path)==='.html'){
  // Refresh checkout-critical assets for browsers that cached the prior stock flow.
- const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|mvn-inline-product-20261116\.js|mvn-cart-entry-20261116\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261228-visible-checkout-3$2');
+ const html=file.toString('utf8').replace(/((?:src|href)=["']\/?(?:app\.js|secure-payments\.js|mvn-home-clean\.js|mvn-inline-product-20261116\.js|mvn-cart-entry-20261116\.js|commerce\.css))(?:\?[^"']*)?(["'])/g,'$1?v=20261230-detail-reviews-layout$2');
  // Apply a single versioned presentation layer to public storefront pages only.
  // The distinct URL refreshes cached CSS without touching private admin tools.
  const storefrontPaths=new Set(['/','/index.html','/shop.html','/dealer.html','/wholesale-account.html','/account.html','/account-recovery.html','/track-order.html','/support.html','/about.html','/contact.html','/certificate.html','/brands.html','/offers.html','/blog.html','/shipping.html','/returns.html','/privacy.html','/terms.html','/reviews.html','/review-request.html']);
  const storefront=storefrontPaths.has(u.pathname)||Object.hasOwn(PRODUCT_PAGE_IDS,u.pathname);
  const themed=storefront
-  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css?v=4"></head>')
+  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css?v=6"></head>')
   :html;
- file=Buffer.from(nonceTemplateScripts(themed,scriptNonce));
+ // Desktop navigation is separate from the approved mobile menu. Its base
+ // display is none; only the >=1024px stylesheet makes it visible.
+ const desktopNav='<nav class="mvn-desktop-navigation" aria-label="Desktop store navigation" style="display:none"><a href="/shop.html">Shop</a><a href="/#christmas-combos">Combos &amp; offers</a><a href="/dealer.html">Wholesale</a><a href="/certificate.html">Verify authenticity</a></nav>';
+ const presentation=['/','/index.html','/shop.html'].includes(u.pathname)
+  ?themed.replace('<div class="head-actions">',desktopNav+'<div class="head-actions">')
+  :themed;
+ file=Buffer.from(nonceTemplateScripts(presentation,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
  const design=C.setting('homepagePublishedV2');
