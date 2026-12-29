@@ -146,7 +146,7 @@
     const pack=element('p','mvn-clean-pack',displayPack(item.pack));
     body.append(element('span','mvn-clean-brand',item.brand),name,pack);
     if(item.benefit)body.append(element('p','mvn-card-benefit',item.benefit));
-    if(item.productId){const rating=element('p','mvn-card-rating');rating.hidden=true;body.append(rating);ratings.set(item.productId,{rating,name:item.name});}
+    if(item.productId){const rating=element('p','mvn-card-rating mvn-card-rating--empty','Checking reviews…');body.append(rating);ratings.set(item.productId,{rating,name:item.name});}
     const options=item.variants||[{sku:item.sku,base:item.base,pack:item.pack,image:item.image}];
     let current=options[0];
     let select=null;
@@ -320,15 +320,15 @@
     }
   };
   const loadVerifiedReviews=async()=>{
-    const grid=reviewSection?.querySelector('.mvn-home-review-grid');if(!grid)return;
+    const grid=reviewSection?.querySelector('.mvn-home-review-grid');
     await Promise.allSettled([...ratings].map(async ([id,card])=>{
-      const response=await fetch('/api/reviews?productId='+encodeURIComponent(id),{signal:AbortSignal.timeout(5000)});if(!response.ok)return;
-      const data=await response.json();
-      if(Number.isFinite(data.average)&&data.average>=1&&data.average<=5&&Number.isInteger(data.count)&&data.count>0){card.rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+')';card.rating.hidden=false;}
+      const response=await fetch('/api/reviews?productId='+encodeURIComponent(id),{signal:AbortSignal.timeout(5000)}).catch(()=>null);if(!response?.ok){card.rating.textContent='Reviews unavailable';return;}
+      const data=await response.json().catch(()=>null);if(!data){card.rating.textContent='Reviews unavailable';return;}
+      if(Number.isFinite(data.average)&&data.average>=1&&data.average<=5&&Number.isInteger(data.count)&&data.count>0){card.rating.className='mvn-card-rating';card.rating.textContent='★ '+data.average.toFixed(1)+' / 5 ('+data.count+' review'+(data.count===1?'':'s')+')';}else if(data.count===0){card.rating.textContent='☆ No reviews yet';}else{card.rating.textContent='Reviews unavailable';}
       const review=data.reviews?.find(r=>r.verifiedPurchase&&typeof r.body==='string'&&r.body.trim()&&Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5);
-      if(review){const item=element('article','mvn-verified-review');item.append(element('h3','',card.name),element('blockquote','',review.body.slice(0,240)),element('p','','★ '+review.rating+' / 5 · Verified purchase'));grid.append(item);}
+      if(review&&grid){const item=element('article','mvn-verified-review');item.append(element('h3','',card.name),element('blockquote','',review.body.slice(0,240)),element('p','','★ '+review.rating+' / 5 · Verified purchase'));grid.append(item);}
     }));
-    reviewSection.hidden=!grid.childElementCount;
+    if(grid&&reviewSection)reviewSection.hidden=!grid.childElementCount;
   };
   getCatalog().then(products=>{indexCatalog(products);renderRegularBest();renderAdditionalOffers();cardRefreshers.forEach(refresh=>refresh());loadVerifiedReviews();})
     .catch(()=>{cardRefreshers.forEach(refresh=>refresh());best.grid.append(element('p','','Catalogue temporarily unavailable. Please open Shop.'));}).finally(()=>{root.dataset.mvnReady='true';});
