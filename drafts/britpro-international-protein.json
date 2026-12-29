@@ -7,7 +7,8 @@
     "HSN/rate below are source-invoice references only; approval is pending. Never treat them as configured tax or stock.",
     "No purchase prices, buyer GSTIN, invoice number, or private supplier documents are stored in this public repository.",
     "Shaker excluded from shop listing per owner request; inventory accounting remains separate.",
-    "Supplier product page references are not image assets. Use only matching original supplier images with permission; do not invent pack images."
+    "Supplier product page references are not image assets. Use only matching original supplier images with permission; do not invent pack images.",
+    "Official supplier product image URLs and list prices recorded from live catalogue; list prices are not verified pack MRPs. Kesar Rabdi image gallery is shared and must be assigned by pack size after visual verification. Keep draft only."
   ],
   "products": [
     {
@@ -27,7 +28,15 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/products/britpro-london-multi-vitamin-multi-mineral-90-tablets",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "BRITPRO London Multi-Vitamin & Multi-Mineral",
+      "description": "Vitamin and mineral supplement in a 90-tablet pack.",
+      "supplierListPricePaise": 249900,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/MULTI.png?v=1779968121",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/MULTI_3.png?v=1779968121",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/MULTI_2.png?v=1779968121"
+      ]
     },
     {
       "id": "britpro-zma",
@@ -46,7 +55,15 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/collections/britpro/products/britpro-london-zinc-magnesium-vitamin-b6",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "BRITPRO London Zinc Magnesium Vitamin B6",
+      "description": "Tablet supplement containing zinc, magnesium and vitamin B6.",
+      "supplierListPricePaise": 269900,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/ZMA_8277713f-f90d-44dd-8758-240f09c02b2f.png?v=1779968225",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/ZMA_2_2c78cba7-e8ef-4fc6-b457-a2074db87e6c.png?v=1779968225",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/ZMA_3_9d6386fd-07e5-4a35-986e-b74b79d4d3ef.png?v=1779968225"
+      ]
     },
     {
       "id": "britpro-l-arginine",
@@ -65,7 +82,15 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/products/britpro-london-l-arginine-800mg-x-120-tablets",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "BRITPRO London L-Arginine 800 mg",
+      "description": "L-arginine hydrochloride supplement, 120 tablets; verify per-tablet and serving amounts from the label.",
+      "supplierListPricePaise": 329900,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/HCL.png?v=1779968340",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/HCL_3.png?v=1779968341",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/HCL_2.png?v=1779968341"
+      ]
     },
     {
       "id": "international-vms-testo-booster",
@@ -84,7 +109,15 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/collections/vitamins-and-supplements/products/international-protein-rock-hard-testosterone-booster-90-tablets",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "International Protein Testosterone Booster",
+      "description": "Tablet supplement with botanical extracts, amino acids, vitamins and minerals. Check the actual pack for ingredients and cautions.",
+      "supplierListPricePaise": 239900,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/TESTOBOOSTER.png?v=1779967204",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/TESTOBOOSTERSIDE.png?v=1779967205",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/TESTOBOOSTERBACK.png?v=1779967205"
+      ]
     },
     {
       "id": "international-mass-5kg-chocolate",
@@ -103,7 +136,15 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "International Protein Heavy Weight Mass Gainer",
+      "description": "Protein and carbohydrate powder in Chocolate flavour. Contains milk and soy; check the pack for allergens and nutritional values.",
+      "supplierListPricePaise": null,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_5kg.png?v=1779968776",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_5kg_2.png?v=1779968777",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_5kg_3.png?v=1779968776"
+      ]
     },
     {
       "id": "international-mass-5kg-kesar-rabri",
@@ -122,7 +163,19 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "International Protein Heavy Weight Mass Gainer",
+      "description": "Protein and carbohydrate powder in Kesar Rabdi flavour. Contains milk and soy; check the pack label.",
+      "supplierListPricePaise": null,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/kesar.png?v=1779968597",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/kesar_2.png?v=1779968597",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/keasr.png?v=1779968598",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KEASR_2.png?v=1779968598",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KESAR_4.png?v=1779968598",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KESAR_5.png?v=1779968599",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KESAR_3.png?v=1779968601"
+      ]
     },
     {
       "id": "international-mass-3kg-chocolate",
@@ -141,7 +194,15 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "International Protein Heavy Weight Mass Gainer",
+      "description": "Protein and carbohydrate powder in Chocolate flavour. Contains milk and soy; check the pack for allergens and nutritional values.",
+      "supplierListPricePaise": null,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_52ae88c3-21fc-443b-b08e-160dcc88fbd1.png?v=1779968562",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_2_385e95b1-4c48-4934-a1be-d18ac2ab94e0.png?v=1779968562",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/chocolate_3_a4872162-9da7-4e31-8201-1d9839443f69.png?v=1779968562"
+      ]
     },
     {
       "id": "international-mass-3kg-kesar-rabri",
@@ -160,7 +221,19 @@
       "images": [],
       "publishable": false,
       "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
-      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
+      "imageStatus": "Official supplier image URLs recorded. Verify exact physical pack and permission; copy approved image to MVN-managed assets before publishing.",
+      "supplierTitle": "International Protein Heavy Weight Mass Gainer",
+      "description": "Protein and carbohydrate powder in Kesar Rabdi flavour. Contains milk and soy; check the pack label.",
+      "supplierListPricePaise": null,
+      "supplierImageCandidates": [
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/kesar.png?v=1779968597",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/kesar_2.png?v=1779968597",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/keasr.png?v=1779968598",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KEASR_2.png?v=1779968598",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KESAR_4.png?v=1779968598",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KESAR_5.png?v=1779968599",
+        "https://cdn.shopify.com/s/files/1/0721/6073/9467/files/KESAR_3.png?v=1779968601"
+      ]
     }
   ]
 }
