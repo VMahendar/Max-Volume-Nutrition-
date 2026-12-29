@@ -5,7 +5,9 @@
     "This is a review manifest, not imported into the runtime catalogue, stock database or website.",
     "Confirm legal purchase into MVN, current sellable stock, actual pack images, MRP, selling prices and tax classification before publication.",
     "HSN/rate below are source-invoice references only; approval is pending. Never treat them as configured tax or stock.",
-    "No purchase prices, buyer GSTIN, invoice number, or private supplier documents are stored in this public repository."
+    "No purchase prices, buyer GSTIN, invoice number, or private supplier documents are stored in this public repository.",
+    "Shaker excluded from shop listing per owner request; inventory accounting remains separate.",
+    "Supplier product page references are not image assets. Use only matching original supplier images with permission; do not invent pack images."
   ],
   "products": [
     {
@@ -23,7 +25,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/products/britpro-london-multi-vitamin-multi-mineral-90-tablets",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "britpro-zma",
@@ -40,7 +44,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/collections/britpro/products/britpro-london-zinc-magnesium-vitamin-b6",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "britpro-l-arginine",
@@ -57,7 +63,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/products/britpro-london-l-arginine-800mg-x-120-tablets",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "international-vms-testo-booster",
@@ -74,7 +82,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/collections/vitamins-and-supplements/products/international-protein-rock-hard-testosterone-booster-90-tablets",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "international-mass-5kg-chocolate",
@@ -91,7 +101,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "international-mass-5kg-kesar-rabri",
@@ -108,7 +120,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "international-mass-3kg-chocolate",
@@ -125,7 +139,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     },
     {
       "id": "international-mass-3kg-kesar-rabri",
@@ -142,24 +158,9 @@
       "stock": null,
       "image": null,
       "images": [],
-      "publishable": false
-    },
-    {
-      "id": "international-shaker-blue",
-      "brand": "International Protein",
-      "name": "Shaker",
-      "category": "Accessories",
-      "label": "Blue",
-      "sourceHsn": "39233090",
-      "sourceInvoiceGstRateBps": 500,
-      "approvedHsn": null,
-      "approvedGstRateBps": null,
-      "pricePaise": null,
-      "mrpPaise": null,
-      "stock": null,
-      "image": null,
-      "images": [],
-      "publishable": false
+      "publishable": false,
+      "supplierProductPage": "https://alltimenutrition.in/products/international-protein-heavy-weight-mass-gainer-india",
+      "imageStatus": "Supplier product page identified; original image and exact pack variant pending visual verification"
     }
   ]
 }
