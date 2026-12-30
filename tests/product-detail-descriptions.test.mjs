@@ -37,3 +37,9 @@ test('web dialog updates selected pack and keeps buy, quantity, photos and revie
  assert.match(app,/mountModalReviews\(p,root,focusReviews\)/);
  assert.equal(app,readFileSync('app.js','utf8'),'root/public app mirrors must match');
 });
+
+test('shared product dialog omits the two redundant customer-facing label notices',()=>{
+ assert.doesNotMatch(app,/Pack labels and availability|Always refer to the current manufacturer label/);
+ assert.match(app,/Ingredients &amp; nutrition information/);
+ assert.match(app,/Availability checked automatically/);
+});
