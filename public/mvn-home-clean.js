@@ -36,7 +36,13 @@
     return img;
   };
   // Display exact owner-approved images; cart gift records and prices stay server-owned.
-  const imagePath = value => typeof value==='string' && /^\/?assets\/[a-z0-9_.\/-]+$/i.test(value) && !value.includes('..') ? '/'+value.replace(/^\//,'') : null;
+  const imagePath = value => {
+    if(typeof value!=='string')return null;
+    if(/^\/?assets\/[a-z0-9_.\/-]+$/i.test(value)&&!value.includes('..'))return '/'+value.replace(/^\//,'');
+    try{const url=new URL(value);if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash)return null;
+      if((url.hostname==='cdn.shopify.com'&&url.pathname.startsWith('/s/files/1/0721/6073/9467/files/'))||(url.hostname==='alltimenutrition.in'&&url.pathname.startsWith('/cdn/shop/files/')))return url.href;
+    }catch{}return null;
+  };
   const ownerGift = (name,src) => ({name,src});
   const unicornShaker=ownerGift('Unicorn Shaker','/assets/unicorn-pro-series-shakers-cutout.png');
   const oats=ownerGift('MB Oats 50 g','/assets/mvn-owner-mb-oats-50g.webp');
@@ -101,7 +107,9 @@
   const norm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
   const validPrice = value => Number.isSafeInteger(value)&&value>0;
   const cardRefreshers=[];
-  const recordMrp=(item,hit)=>{const baseMrp=item.base?records.get(item.base)?.v.mrpPaise:null;return hit?.v.mrpPaise??(validPrice(baseMrp)?baseMrp:null);};
+  const referencePrice=hit=>{const v=hit?.v;return v?.referencePriceSource==='All Time Nutrition regular website price'&&validPrice(v.referencePricePaise)?v.referencePricePaise:null;};
+  const recordMrp=(item,hit)=>{const baseMrp=item.base?records.get(item.base)?.v.mrpPaise:null;return validPrice(hit?.v.mrpPaise)?hit.v.mrpPaise:validPrice(baseMrp)?baseMrp:referencePrice(hit);};
+  const isReference=(item,hit)=>!validPrice(hit?.v.mrpPaise)&&!validPrice(item.base?records.get(item.base)?.v.mrpPaise:null)&&validPrice(referencePrice(hit));
   function selectedRecord(item,selected) {
     const hit=records.get(selected.sku);
     if(!hit||!validPrice(hit.v.pricePaise))return null;
@@ -119,7 +127,7 @@
       main=src?photo(src,label):element('div','mvn-pack-pending','Pack photograph unavailable');
       main.classList.add('mvn-clean-main');
       main.setAttribute('aria-label',label);
-      if(src){const currentImage=main;main.addEventListener('error',()=>{if(main!==currentImage)return;const fallback=element('div','mvn-clean-main mvn-pack-pending','Pack photograph unavailable');currentImage.replaceWith(fallback);main=fallback;},{once:true});}
+      if(src){const currentImage=main;main.addEventListener('error',()=>{if(main!==currentImage)return;if(currentImage.getAttribute('src')==='/assets/potency-whey-coffee-5lb.webp'){currentImage.src='/assets/mvn-owner-potency-whey-coffee-5lb.webp';return;}const fallback=element('div','mvn-clean-main mvn-pack-pending','Pack photograph unavailable');currentImage.replaceWith(fallback);main=fallback;});}
       media.replaceChildren(main);
     };
     drawMain(imagePath(item.image),item.name+' · '+item.pack);
@@ -156,7 +164,7 @@
     const update=()=>{
       if(select){current=options.find(v=>v.sku===select.value)||options[0];pack.textContent=displayPack(current.pack);}
       const hit=selectedRecord(item,current);
-      const cataloguePack=records.get(current.sku);drawMain(imagePath(cataloguePack?cataloguePack.v.image:current.image),item.name+' · '+current.pack,!!hit);syncDetailLinks();
+      const cataloguePack=records.get(current.sku);drawMain(imagePath(cataloguePack?cataloguePack.v.image:current.image)||(current.sku==='whey-coffee'?'/assets/mvn-owner-potency-whey-coffee-5lb.webp':null),item.name+' · '+current.pack,!!hit);syncDetailLinks();
       body.querySelector('.mvn-festive-gift-checklist')?.remove();
       delete card.dataset.giftCount;
       if(item.gift&&hit){
@@ -173,11 +181,11 @@
       priceBox.replaceChildren();
       const row=element('div','mvn-clean-price-row');
       row.append(element('strong','',validPrice(price)?rupees(price):'Price to confirm'));
-      if(validPrice(price)&&validPrice(mrp)&&mrp>price)row.append(element('del','',(item.family==='potency-whey'?'Whey MRP ':'MRP ')+rupees(mrp)));
+      if(validPrice(price)&&validPrice(mrp)&&mrp>price)row.append(element('del','',(isReference(item,hit)?'Regular price ':item.family==='potency-whey'?'Whey MRP ':'MRP ')+rupees(mrp)));
       priceBox.append(row);
       const saving=element('div','mvn-clean-savings');
       if(validPrice(price)&&validPrice(mrp)&&mrp>price){
-        const off=Math.floor((mrp-price)*100/mrp)+'% OFF';
+        const off=Math.floor((mrp-price)*100/mrp)+(isReference(item,hit)?'% LESS':'% OFF');
         if(item.gift){ribbon.textContent=off;ribbon.hidden=false;}
         else {ribbon.hidden=true;row.append(element('span','mvn-card-percent-inline',off));}
         saving.append(element('span','mvn-clean-save','Save '+rupees(mrp-price)));
@@ -229,18 +237,32 @@
   const headline=element('h1','','');headline.id='mvn-sale-title';hero.setAttribute('aria-labelledby',headline.id);
   const heroDetails=element('p','mvn-sale-details'),heroValues=element('div','mvn-sale-values'),heroCta=link('SHOP SALE OFFERS','#christmas-combos',true);
   heroCopy.append(headline,heroDetails,heroValues,heroCta);
-  const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(cls);if(fallback){img.addEventListener('error',()=>{img.src=fallback;},{once:true});}return img;};
-  const normalHeroPics=()=>{const primary=heroPhoto(combos[0].image,'Potency Whey Protein 5 lb Coffee','mvn-sale-pack');primary.id='mvnSalePrimaryImage';return [primary,heroPhoto(combos[2].image,'Nitro Mass Gainer 5 kg Double Rich Chocolate','mvn-sale-pack')];};
+  const countdown=element('p','mvn-festive-countdown');countdown.id='mvnFestiveCountdown';countdown.setAttribute('role','timer');
+  const updateCountdown=()=>{const remaining=Math.max(0,Math.ceil((END-Date.now())/1000));const days=Math.floor(remaining/86400),hours=Math.floor(remaining%86400/3600),mins=Math.floor(remaining%3600/60),secs=remaining%60;countdown.textContent='Christmas sale ends in '+(days?days+'d ':'')+[hours,mins,secs].map(n=>String(n).padStart(2,'0')).join(':');countdown.hidden=remaining===0;};
+  let timer=null;if(active){updateCountdown();timer=setInterval(()=>{updateCountdown();if(Date.now()>=END)clearInterval(timer);},1000);}
+  const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(cls);img.addEventListener('error',()=>{if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;}else img.hidden=true;});return img;};
+  const normalHeroPics=()=>{
+    const primary=heroPhoto(combos[0].image,'Potency Whey Protein 5 lb Coffee','mvn-sale-pack','/assets/potency-whey-coffee-5lb.webp');primary.id='mvnSalePrimaryImage';
+    const pics=[primary,heroPhoto(combos[2].image,'Nitro Mass Gainer 5 kg Double Rich Chocolate','mvn-sale-pack')];
+    for(const [sku,alt] of [['britpro-multivitamin','Britpro London Multivitamin 90 tablets'],['international-mass-5kg-chocolate','International Protein Heavy Weight Mass Gainer 5 kg Chocolate']]){
+      const src=imagePath(records.get(sku)?.v.image);if(src)pics.push(heroPhoto(src,alt,'mvn-sale-pack mvn-sale-new-brand'));
+    }return pics;
+  };
+  let sceneKey='';
   let visualSeasonal=null;
   const drawHero=()=>{
     const seasonal=Date.now()<END;
     if(visualSeasonal!==seasonal){headline.textContent=seasonal?'WHEY & GAINER SALE':'PERFORMANCE NUTRITION';
     heroDetails.textContent=seasonal?'Choose a whey or gainer bundle. Each includes a free shaker, protein bar and oats. Ends 31 December 2026.':'Explore authentic whey, mass gainers, creatine and training essentials.';
     heroCta.textContent=seasonal?'SHOP SALE OFFERS':'SHOP ALL PRODUCTS';heroCta.href=seasonal?'#christmas-combos':'/shop.html';
-    visualSeasonal=seasonal;heroScene.replaceChildren(...normalHeroPics());
+    visualSeasonal=seasonal;
     }
+    hero.classList.toggle('mvn-festive-ending',seasonal);
+    const key=['britpro-multivitamin','international-mass-5kg-chocolate'].map(id=>imagePath(records.get(id)?.v.image)||'').join('|');
+    if(!heroScene.childElementCount||sceneKey!==key){sceneKey=key;heroScene.replaceChildren(...normalHeroPics());heroScene.classList.toggle('mvn-sale-four-packs',heroScene.childElementCount===4);}
     heroValues.replaceChildren();
     if(!seasonal)return;
+    updateCountdown();heroValues.append(countdown);
     for(const item of combos){
       const hit=selectedRecord(item,{sku:item.sku});
       if(!hit)continue;
@@ -255,7 +277,7 @@
       if(!(hit.v.stock>0))row.append(element('small','mvn-sale-stock',Number.isInteger(hit.v.stock)?'Currently unavailable':'Gift stock confirmation required'));
       heroValues.append(row);
     }
-    if(!heroValues.childElementCount)heroValues.append(element('p','','Checking current offers…'));
+    if(heroValues.childElementCount===1)heroValues.append(element('p','','Checking current offers…'));
   };
   refreshHero=drawHero;drawHero();
   const searchRow=element('form','mvn-home-search');searchRow.id='mvnHomeSearch';searchRow.setAttribute('role','search');searchRow.setAttribute('action','/shop.html');searchRow.setAttribute('method','get');
@@ -287,18 +309,18 @@
   goal.append(goalLinks);root.append(goal);
   const oldGoal=document.querySelector('.mvn-goal-section');if(oldGoal)oldGoal.remove();
   const brands=section('mvnTopBrands','TOP BRANDS','','/brands.html');
-  for(const [label,href] of [['Unicorn Pro Series','/shop.html?brand=unicorn'],['Glob-Tech','/shop.html?brand=globtech']]){
+  for(const [label,href] of [['Unicorn Pro Series','/shop.html?brand=unicorn'],['Globe-Tech','/shop.html?brand=globtech'],['Britpro London','/shop.html?brand=britpro'],['International Protein','/shop.html?brand=international']]){
     const a=element('a','mvn-brand-entry',label);a.href=href;const arrow=element('span','','→');arrow.setAttribute('aria-hidden','true');a.append(arrow);brands.grid.append(a);
   }
   const reviewSection=byId('mvnHomeReviews');if(reviewSection){root.append(reviewSection);reviewSection.classList.add('mvn-conversion-reviews');}
   const support=element('section','mvn-home-delivery');support.id='mvnHomeDelivery';support.append(element('h2','','DELIVERY & SUPPORT'),element('p','','Delivery across Tamil Nadu and Puducherry. Check delivery coverage, returns and order support before purchase.'),link('DELIVERY INFORMATION','/shipping.html'),link('CONTACT SUPPORT','/support.html'));root.append(support);
   const regularImage=(p,v)=>imagePath(v.image);
   const renderRegularBest=()=>{
-    for(const id of ['potency-whey','nitro-mass','globtech-creatine','globtech-force-1']){
+    for(const id of ['potency-whey','nitro-mass','globtech-crea-pump','globtech-force-1','britpro-multivitamin','britpro-zma','britpro-l-arginine','international-vms-testo-booster','international-mass-5kg']){
       const p=catalog.find(p=>p.id===id);if(!p)continue;
       const variants=(p.variants||[]).filter(v=>!v.id.startsWith('xmas26-')&&validPrice(v.pricePaise));
       const v=variants.find(v=>v.stock>0&&regularImage(p,v))||variants.find(v=>regularImage(p,v))||variants[0];if(!v)continue;
-      drawCard({brand:p.brand,name:p.name,productId:p.id,benefit:benefitFor(p.id),pack:v.label,sku:v.id,image:regularImage(p,v),variants:[v,...variants.filter(other=>other.id!==v.id)].map(v=>({sku:v.id,pack:v.label,image:regularImage(p,v)}))},best.grid);
+      drawCard({brand:p.brand==='Britpro'?'Britpro London':p.brand,name:p.name,productId:p.id,benefit:benefitFor(p.id),pack:v.label,sku:v.id,image:regularImage(p,v),variants:[v,...variants.filter(other=>other.id!==v.id)].map(v=>({sku:v.id,pack:v.label,image:regularImage(p,v)}))},best.grid);
     }
   };
   const renderAdditionalOffers=()=>{
