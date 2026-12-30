@@ -714,7 +714,7 @@ if(extname(path)==='.html'){
  const storefrontPaths=new Set(['/','/index.html','/shop.html','/dealer.html','/wholesale-account.html','/account.html','/account-recovery.html','/track-order.html','/support.html','/about.html','/contact.html','/certificate.html','/brands.html','/offers.html','/blog.html','/shipping.html','/returns.html','/privacy.html','/terms.html','/reviews.html','/review-request.html']);
  const storefront=storefrontPaths.has(u.pathname)||Object.hasOwn(PRODUCT_PAGE_IDS,u.pathname);
  const themed=storefront
-  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css?v=8"></head>')
+  ?html.replace(/<html\b/i,'<html data-mvn-storefront="20261230"').replace(/<\/head>/i,'<link rel="stylesheet" href="/mvn-storefront-20261230.css?v=9"></head>')
   :html;
  // Desktop navigation is separate from the approved mobile menu. Its base
  // display is none; only the >=1024px stylesheet makes it visible.

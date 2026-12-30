@@ -279,7 +279,7 @@ html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][d
  padding:18px!important;box-sizing:border-box!important;background:#f6f6f3!important;
 }
 html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-enhanced .mvn-product-story-visual img{
- width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;
+ position:absolute!important;inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;max-height:none!important;max-width:none!important;min-width:0!important;min-height:0!important;
  background:transparent!important;object-fit:contain!important;object-position:center!important;
 }
 html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-enhanced .mvn-product-story-copy{
@@ -306,6 +306,6 @@ html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][d
 @media(max-width:1023px){
  html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-enhanced{display:flex!important;flex-direction:column!important;gap:16px!important}
  html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-enhanced .mvn-product-story-visual{height:clamp(190px,55vw,310px)!important;padding:12px!important}
- html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-enhanced .mvn-product-story-visual img{height:100%!important}
+ html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-enhanced .mvn-product-story-visual img{inset:12px!important;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important}
  html[data-mvn-storefront="20261230"][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront][data-mvn-storefront] body #productDialog#productDialog .mvn-detail-overview{width:100%;padding:16px;gap:10px}
 }
