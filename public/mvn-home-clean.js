@@ -240,7 +240,7 @@
   const countdown=element('p','mvn-festive-countdown');countdown.id='mvnFestiveCountdown';countdown.setAttribute('role','timer');
   const updateCountdown=()=>{const remaining=Math.max(0,Math.ceil((END-Date.now())/1000));const days=Math.floor(remaining/86400),hours=Math.floor(remaining%86400/3600),mins=Math.floor(remaining%3600/60),secs=remaining%60;countdown.textContent='Christmas sale ends in '+(days?days+'d ':'')+[hours,mins,secs].map(n=>String(n).padStart(2,'0')).join(':');countdown.hidden=remaining===0;};
   let timer=null;if(active){updateCountdown();timer=setInterval(()=>{updateCountdown();if(Date.now()>=END)clearInterval(timer);},1000);}
-  const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(cls);img.addEventListener('error',()=>{if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;}else img.hidden=true;});return img;};
+  const heroPhoto=(src,alt,cls,fallback)=>{const img=photo(src,alt,true);img.classList.add(...cls.split(/\s+/).filter(Boolean));img.addEventListener('error',()=>{if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;}else img.hidden=true;});return img;};
   const normalHeroPics=()=>{
     const primary=heroPhoto(combos[0].image,'Potency Whey Protein 5 lb Coffee','mvn-sale-pack','/assets/potency-whey-coffee-5lb.webp');primary.id='mvnSalePrimaryImage';
     const pics=[primary,heroPhoto(combos[2].image,'Nitro Mass Gainer 5 kg Double Rich Chocolate','mvn-sale-pack')];
