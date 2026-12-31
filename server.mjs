@@ -28,6 +28,7 @@ import {getShoppingProfile,saveShoppingProfile,clearShoppingProfile,shoppingFoll
 import {initializeMarketing,marketingReadiness,enqueueMarketing,startMarketingScheduler,verifyUnsubscribe} from './marketing-automation.mjs';
 import {stagingGate} from './staging.mjs';
 import {PRODUCT_PAGE_IDS,buildProductFragments} from './product-seo.mjs';
+import {publicPacks, catalogueSitemap, productDocument} from './catalogue-seo.mjs';
 const allowStaging=stagingGate();
 import {isIP} from 'node:net';
 import {readFileSync,realpathSync,existsSync,statSync,readdirSync} from 'node:fs';
@@ -705,6 +706,20 @@ if(u.pathname==='/layout-editor.html'){
  res.setHeader('Content-Security-Policy',String(res.getHeader('Content-Security-Policy')).replace("frame-src https://*.razorpay.com","frame-src 'self' https://*.razorpay.com"));
 }
 if(['GET','HEAD'].includes(req.method)&&['/shop','/blog'].includes(u.pathname)){res.writeHead(308,{Location:u.pathname+'.html'+u.search});return res.end();}
+if(['GET','HEAD'].includes(req.method)&&process.env.STAGING_MODE!=='true'&&(u.pathname==='/sitemap.xml'||/^\/products\/[a-z0-9-]{1,80}$/.test(u.pathname))){
+ const packs=publicPacks(C.catalogue(null),storePublicUrl);
+ let result,type;
+ if(u.pathname==='/sitemap.xml'){
+  const base=readFileSync(resolve(root,'sitemap.xml'),'utf8').replaceAll(officialStoreOrigin,storePublicUrl);
+  result=catalogueSitemap(base,packs,storePublicUrl);type='application/xml; charset=utf-8';
+ }else{
+  const pack=packs.find(item=>item.id===u.pathname.slice('/products/'.length));
+  if(!pack)fail(404,'Product not found.');
+  result=nonceTemplateScripts(productDocument(pack,storePublicUrl),scriptNonce);type='text/html; charset=utf-8';
+ }
+ res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});
+ return res.end(req.method==='HEAD'?undefined:result);
+}
 if(!['GET','HEAD'].includes(req.method))fail(405,'Method not allowed.');const path=resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));if(!path.startsWith(root+sep))fail(403,'Forbidden');let file;try{if(!realpathSync(path).startsWith(root+sep))fail(403,'Forbidden');file=readFileSync(path);
 if(extname(path)==='.html'){
  // Refresh checkout-critical assets for browsers that cached the prior stock flow.

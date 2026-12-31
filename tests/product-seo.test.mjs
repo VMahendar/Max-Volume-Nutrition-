@@ -46,11 +46,11 @@ test('rich product snippet uses real catalog retail offers and visible matching 
 
 test('Pro Creatine merchant schema includes the pictured Blueberry 100 g image and matching offer',()=>{
  const creatine={id:'pro-creatine',name:'Pro Creatine',brand:'Unicorn Pro Series',description:'Creatine 100 g Blueberry and Cranberry.',
-  variants:[{id:'creatine-cranberry-100g',label:'100 g · Cranberry',pricePaise:89900},{id:'creatine-blueberry-100g',label:'100 g · Blueberry',pricePaise:89900}]};
+  variants:[{id:'creatine-cranberry-100g',label:'100 g · Cranberry',pricePaise:89900},{id:'creatine-blueberry-100g',label:'100 g · Blueberry',pricePaise:89900,image:'assets/mvn-owner-pro-creatine-blueberry-100g.png'}]};
  const result=buildProductFragments('/pro-creatine.html',[creatine],[]);
  const data=schema(result);
  assert.equal(data['@type'],'Product');
- assert.equal(data.image,'https://maxvolumenutriton.shop/assets/mvn-owner-pro-creatine-blueberry-100g.png');
+ assert.deepEqual(data.image,['https://maxvolumenutriton.shop/assets/mvn-owner-pro-creatine-blueberry-100g.png']);
  assert.equal(data.offers.price,'899.00');
  assert.equal(data.offers.availability,undefined,'Do not invent unverified stock');
  assert.equal(PRODUCT_PAGE_IDS['/pro-creatine.html'].primaryVariantId,'creatine-blueberry-100g');
@@ -120,3 +120,4 @@ test('static assets gain caching but protected staging and HTML remain uncached'
  assert.ok(server.includes('must-revalidate'));
  assert.ok(server.includes("res.setHeader('Cache-Control','no-store')"));
 });
+

@@ -1,3 +1,4 @@
+import {packPhotos, stockSchema} from './catalogue-seo.mjs';
 // Server-rendered retail product snippets and genuine customer reviews.
 // Prices come from the same live SQLite retail catalogue used by the storefront.
 // Never synthesize ratings, reviews, stock status or wholesale offers.
@@ -17,6 +18,7 @@ const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>ESC[c]);
 const safeJson=value=>JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
 const rupees=paise=>'₹'+(paise/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
+const stockText=v=>Number.isSafeInteger(v.stock)&&v.stock>=0?(v.stock>0?'In stock':'Out of stock'):'Availability to confirm';
 const numberScore=value=>Math.round(value*10)/10;
 const firstName=value=>String(value||'Customer').trim().split(/\s+/)[0].slice(0,80)||'Customer';
 
@@ -42,7 +44,9 @@ export function buildProductFragments(path,catalogue,approvedReviews=[],{selecte
   brand:{'@type':'Brand',name:product.brand||'Unicorn Pro Series'},
   description:product.description||config.name
  };
- if(config.image)jsonLd.image=DOMAIN+config.image;
+ const exactImages=primary?packPhotos(primary,DOMAIN).map(x=>x.url):[];
+ if(exactImages.length)jsonLd.image=exactImages;
+ if(offer&&stockSchema(primary.stock))offer.availability=stockSchema(primary.stock);
  if(offer)jsonLd.offers=offer;
  if(reviewRows.length){
   jsonLd.aggregateRating={'@type':'AggregateRating',ratingValue:average,reviewCount:reviewRows.length,bestRating:5,worstRating:1};
@@ -67,12 +71,12 @@ export function buildProductFragments(path,catalogue,approvedReviews=[],{selecte
   brand:{'@type':'Brand',name:product.brand||'Unicorn Pro Series'},
   url,productGroupID:'nitro-mass',
   variesBy:['https://schema.org/size'],
-  image:NITRO_MASS_PACKS.map(v=>DOMAIN+v.image),
+  image:[...new Set(nitroPacks.flatMap(v=>packPhotos(v.variant,DOMAIN).map(photo=>photo.url)))],
   hasVariant:nitroPacks.map(v=>({
    '@type':'Product','@id':url+'#'+v.id,sku:v.id,name:v.name,
-   size:v.size,image:DOMAIN+v.image,
+   size:v.size,image:packPhotos(v.variant,DOMAIN).map(x=>x.url),
    description:v.name+'; verify the printed label for exact ingredients and nutrition.',
-   offers:{'@type':'Offer',url:url+'?pack='+v.pack,priceCurrency:'INR',price:(v.variant.pricePaise/100).toFixed(2)}
+   offers:{'@type':'Offer',url:url+'?pack='+v.pack,priceCurrency:'INR',price:(v.variant.pricePaise/100).toFixed(2),...(stockSchema(v.variant.stock)?{availability:stockSchema(v.variant.stock)}:{})}
   }))
  }:null;
  if(nitroSchema&&reviewRows.length){
@@ -92,14 +96,14 @@ export function buildProductFragments(path,catalogue,approvedReviews=[],{selecte
     '<a href="'+query+'" class="nitro-pack-choose"'+(current?' aria-current="page"':'')+' aria-label="View '+v.name+'">'+
     '<img src="'+v.image+'" width="760" height="950" alt="'+v.name+' official-style product-only pack cutout" decoding="async" loading="'+(current?'eager':'lazy')+'"'+(current?' fetchpriority="high"':'')+'>'+
     '<strong>'+v.size+' · Double Rich Chocolate</strong>'+
-    '<span class="nitro-pack-price">'+rupees(v.variant.pricePaise)+'</span><small>'+v.servings+' shown on front label</small>'+
+    '<span class="nitro-pack-price">'+rupees(v.variant.pricePaise)+'</span><small>'+v.servings+' shown on front label · '+stockText(v.variant)+'</small>'+
     '<span class="nitro-pack-select">'+(current?'Selected pack':'View this pack')+'</span></a>'+
     '<a class="nitro-pack-enquire" href="'+query+'">Select '+v.size+'</a></article>';
   }).join('')+'</div><p class="mvn-review-note">Select a pack, check its live availability and add it to your cart.</p></section>':'';
  const pricing=isNitro?'':variants.length?
   '<section class="mvn-live-retail" aria-label="Current retail prices"><h2>Current retail prices</h2>'+
   '<div class="mvn-retail-variants">'+variants.map(v=>
-   '<div class="mvn-retail-variant"><span>'+escapeHtml(v.label)+'</span><strong>'+rupees(v.pricePaise)+'</strong></div>'
+   '<div class="mvn-retail-variant"><span>'+escapeHtml(v.label)+' · '+stockText(v)+'</span><strong>'+rupees(v.pricePaise)+'</strong></div>'
   ).join('')+'</div><p class="mvn-review-note">Retail customer prices. Stock is checked automatically at checkout.</p></section>':
   '<section class="mvn-live-retail"><h2>Current retail prices</h2><p>No current retail price is available.</p></section>';
  const reviewCards=reviewRows.slice(0,20).map(r=>
