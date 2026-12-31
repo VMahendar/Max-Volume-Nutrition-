@@ -2,7 +2,7 @@ import {orderInventoryLines} from './shared-stock.mjs';
 import {approvedTradeCatalogue,quoteTrade,tradePricingConfig,saveTradePricingConfig} from './trade-pricing.mjs';
 import {orderMessageReady,startOrderMessageScheduler} from './order-status-messages.mjs';
 import {responseSecurity,nonceTemplateScripts} from './security-headers.mjs';
-import {renderMeetGreetAnnouncement,renderMeetGreetPage} from './event-announcement.mjs';
+import {meetGreetActive,meetGreetPosterSource,renderMeetGreetHero,renderMeetGreetAnnouncement,renderMeetGreetPage} from './event-announcement.mjs';
 import './deploy/prepare-product-media.mjs';
 import {normalizeImageDensity,normalizeEmbeddedMedia} from './deploy/image-density.mjs';
 import {defaultCarousel,validateCarousel,carouselMedia,renderInitialCarousel,optimizeHomeAssets} from './homepage-carousel.mjs';
@@ -741,7 +741,19 @@ if(extname(path)==='.html'){
   :themed;
  const eventPage=u.pathname==='/john-lucas-meet-greet.html';
  const eventStorefront=['/','/index.html','/shop.html','/brands.html','/offers.html'].includes(u.pathname)||Object.hasOwn(PRODUCT_PAGE_IDS,u.pathname);
- const eventHtml=eventPage?renderMeetGreetPage(presentation):eventStorefront&&!u.searchParams.has('visual_builder')&&!u.searchParams.has('homepage_editor')&&!u.searchParams.has('carousel_preview')?renderMeetGreetAnnouncement(presentation):presentation;
+ const eventHome=['/','/index.html'].includes(u.pathname);
+ const eventPreview=['visual_builder','homepage_editor','carousel_preview'].some(key=>u.searchParams.has(key));
+ let eventHtml=presentation;
+ if(eventPage)eventHtml=renderMeetGreetPage(presentation);
+ else if(eventStorefront&&!eventPreview){
+  if(eventHome){
+   const now=Date.now();
+   if(meetGreetActive(now)){
+    let poster='';try{poster=meetGreetPosterSource(readFileSync(resolve(root,'john-lucas-meet-greet.html'),'utf8'));}catch{}
+    eventHtml=renderMeetGreetHero(presentation,poster,now);
+   }
+  }else eventHtml=renderMeetGreetAnnouncement(presentation);
+ }
  file=Buffer.from(nonceTemplateScripts(eventHtml,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
