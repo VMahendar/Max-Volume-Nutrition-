@@ -1,4 +1,4 @@
-import {api} from './commerce-api.js';
+import {api} from './commerce-api.js?v=20261231-owner-status';
 
 const summary=document.getElementById('launchStatus');
 const container=document.getElementById('launchCheckList');
@@ -21,7 +21,7 @@ async function loadLaunch(){
    const details=document.createElement('p');details.textContent=item.detail;
    group.append(title,details);row.append(mark,group);container.append(row);
   }
- }catch(e){summary.textContent='Readiness checks are only available when signed in as the store owner. '+e.message;}
+ }catch(e){summary.textContent=(e.status===401||e.status===403?'Administrator sign-in required. ':'Could not refresh launch checks. ')+e.message;container.replaceChildren();}
  finally{inflight=false;refresh.disabled=false;}
 }
 refresh.addEventListener('click',()=>void loadLaunch());
