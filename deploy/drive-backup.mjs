@@ -2,23 +2,31 @@ import {backup, DatabaseSync} from 'node:sqlite';
 import {randomBytes,createCipheriv,createDecipheriv,createHmac,createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,unlinkSync,existsSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-const MAGIC=Buffer.from('MVNBK1'),AAD=Buffer.from('max-volume-nutrition/sqlite-backup/v1'),MAX_BYTES=6*1024*1024;
+import {gzipSync,gunzipSync} from 'node:zlib';
+const MAGIC=Buffer.from('MVNBK1'),AAD=Buffer.from('max-volume-nutrition/sqlite-backup/v1');
+const COMPRESSED_MAGIC=Buffer.from('MVNBK2'),COMPRESSED_AAD=Buffer.from('max-volume-nutrition/sqlite-backup/v2/gzip');
+const MAX_BYTES=6*1024*1024,MAX_RESTORE_BYTES=128*1024*1024;
 function key(value,label){
  const v=Buffer.from(value||'','base64');
  if(v.length!==32||v.toString('base64')!==value)throw Error(label+' requires a private 32-byte base64 key.');
  return v;
 }
-export function encryptBackup(plain,secret){
+function encryptEnvelope(plain,secret,magic,aad){
  const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',secret,iv);
- c.setAAD(AAD);
+ c.setAAD(aad);
  const ciphertext=Buffer.concat([c.update(plain),c.final()]);
- return Buffer.concat([MAGIC,iv,c.getAuthTag(),ciphertext]);
+ return Buffer.concat([magic,iv,c.getAuthTag(),ciphertext]);
 }
+export function encryptBackup(plain,secret){return encryptEnvelope(plain,secret,MAGIC,AAD);}
 export function decryptBackup(data,secret){
- if(data.length<34||!data.subarray(0,6).equals(MAGIC))throw Error('Invalid MVN backup format');
+ if(data.length<34||data.length>MAX_BYTES+34)throw Error('Invalid MVN backup size');
+ const compressed=data.subarray(0,6).equals(COMPRESSED_MAGIC);
+ if(!compressed&&!data.subarray(0,6).equals(MAGIC))throw Error('Invalid MVN backup format');
  const d=createDecipheriv('aes-256-gcm',secret,data.subarray(6,18));
- d.setAAD(AAD);d.setAuthTag(data.subarray(18,34));
- return Buffer.concat([d.update(data.subarray(34)),d.final()]);
+ d.setAAD(compressed?COMPRESSED_AAD:AAD);d.setAuthTag(data.subarray(18,34));
+ const plain=Buffer.concat([d.update(data.subarray(34)),d.final()]);
+ if(!compressed)return plain;
+ try{return gunzipSync(plain,{maxOutputLength:MAX_RESTORE_BYTES});}finally{plain.fill(0);}
 }
 export async function encryptedSnapshot(directory,secret){
  const source=join(directory,'orders.sqlite');
@@ -31,8 +39,15 @@ export async function encryptedSnapshot(directory,secret){
   try{if(copy.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Backup integrity check failed');}
   finally{copy.close();}
   const plaintext=readFileSync(target);
-  if(plaintext.length>MAX_BYTES)throw Error('Backup too large for the configured Google Apps Script receiver.');
-  return encryptBackup(plaintext,secret);
+  try{
+   if(plaintext.length<=MAX_BYTES)return encryptBackup(plaintext,secret);
+   if(plaintext.length>MAX_RESTORE_BYTES)throw Error('Backup exceeds the isolated recovery size limit.');
+   const compressed=gzipSync(plaintext,{level:6});
+   try{
+    if(compressed.length>MAX_BYTES)throw Error('Compressed backup too large for the configured Google Apps Script receiver.');
+    return encryptEnvelope(compressed,secret,COMPRESSED_MAGIC,COMPRESSED_AAD);
+   }finally{compressed.fill(0);}
+  }finally{plaintext.fill(0);}
  }finally{db.close();try{unlinkSync(target);}catch{}}
 }
 export async function uploadDriveBackup(directory,settings,fetcher=fetch){
@@ -60,10 +75,13 @@ export function startDriveBackupScheduler(directory,env=process.env,logger=conso
  async function tick(){
   if(running)return;
   const now=new Date();
-  if(now.getUTCHours()<20||(now.getUTCHours()===20&&now.getUTCMinutes()<30))return;
   const day=now.toISOString().slice(0,10);
-  let previous;try{previous=JSON.parse(readFileSync(marker,'utf8')).day;}catch{}
-  if(previous===day)return;
+  let previous;try{previous=JSON.parse(readFileSync(marker,'utf8'));}catch{}
+  if(previous?.day===day)return;
+  const scheduled=now.getUTCHours()>20||(now.getUTCHours()===20&&now.getUTCMinutes()>=30);
+  const lastCompleted=Date.parse(previous?.completedAt||'');
+  // Recover an overdue upload on the next hourly/startup check, not just the normal evening window.
+  if(!scheduled&&Number.isFinite(lastCompleted)&&now.getTime()-lastCompleted<=36*3600000)return;
   running=true;
   try{
    const name=await uploadDriveBackup(directory,{endpoint:env.MVN_BACKUP_ENDPOINT,encryptionKey:env.MVN_BACKUP_ENCRYPTION_KEY_B64,authKey:env.MVN_BACKUP_AUTH_KEY_B64});
