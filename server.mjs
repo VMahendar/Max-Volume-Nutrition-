@@ -2,6 +2,7 @@ import {orderInventoryLines} from './shared-stock.mjs';
 import {approvedTradeCatalogue,quoteTrade,tradePricingConfig,saveTradePricingConfig} from './trade-pricing.mjs';
 import {orderMessageReady,startOrderMessageScheduler} from './order-status-messages.mjs';
 import {responseSecurity,nonceTemplateScripts} from './security-headers.mjs';
+import {renderMeetGreetAnnouncement,renderMeetGreetPage} from './event-announcement.mjs';
 import './deploy/prepare-product-media.mjs';
 import {normalizeImageDensity,normalizeEmbeddedMedia} from './deploy/image-density.mjs';
 import {defaultCarousel,validateCarousel,carouselMedia,renderInitialCarousel,optimizeHomeAssets} from './homepage-carousel.mjs';
@@ -716,7 +717,7 @@ if(['GET','HEAD'].includes(req.method)&&process.env.STAGING_MODE!=='true'&&(u.pa
  }else{
   const pack=packs.find(item=>item.id===u.pathname.slice('/products/'.length));
   if(!pack)fail(404,'Product not found.');
-  result=nonceTemplateScripts(productDocument(pack,storePublicUrl),scriptNonce);type='text/html; charset=utf-8';
+  result=nonceTemplateScripts(renderMeetGreetAnnouncement(productDocument(pack,storePublicUrl)),scriptNonce);type='text/html; charset=utf-8';
  }
  res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});
  return res.end(req.method==='HEAD'?undefined:result);
@@ -738,7 +739,10 @@ if(extname(path)==='.html'){
  const presentation=['/','/index.html','/shop.html'].includes(u.pathname)
   ?themed.replace('<div class="head-actions">',desktopNav+'<div class="head-actions">')
   :themed;
- file=Buffer.from(nonceTemplateScripts(presentation,scriptNonce));
+ const eventPage=u.pathname==='/john-lucas-meet-greet.html';
+ const eventStorefront=['/','/index.html','/shop.html','/brands.html','/offers.html'].includes(u.pathname)||Object.hasOwn(PRODUCT_PAGE_IDS,u.pathname);
+ const eventHtml=eventPage?renderMeetGreetPage(presentation):eventStorefront&&!u.searchParams.has('visual_builder')&&!u.searchParams.has('homepage_editor')&&!u.searchParams.has('carousel_preview')?renderMeetGreetAnnouncement(presentation):presentation;
+ file=Buffer.from(nonceTemplateScripts(eventHtml,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
  const design=C.setting('homepagePublishedV2');
