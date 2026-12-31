@@ -1,0 +1,10 @@
+/* Restore the complete existing gold logo; do not recolour or crop its wordmark. */
+html body[data-mvn-page] #mvn-emblem-header.storehead>.brand.brand-identity{width:132px!important;min-width:132px!important;max-width:132px!important;height:68px!important;overflow:visible!important;justify-self:center!important}
+html body[data-mvn-page] #mvn-emblem-header.storehead>.brand.brand-identity>img.original-brand-logo{position:static!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+@media(min-width:1000px){
+ html body.mvn-showcase-home[data-mvn-page="index"] #mvn-emblem-header.storehead{grid-template-columns:88px 156px minmax(0,1fr) auto!important}
+ html body[data-mvn-page] #mvn-emblem-header.storehead>.brand.brand-identity{width:150px!important;min-width:150px!important;max-width:150px!important;height:72px!important}
+}
+@media(max-width:350px){
+ html body[data-mvn-page] #mvn-emblem-header.storehead>.brand.brand-identity{width:120px!important;min-width:120px!important;max-width:120px!important;height:62px!important}
+}
