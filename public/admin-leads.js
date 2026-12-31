@@ -1,4 +1,4 @@
-import {api,money} from './commerce-api.js';
+import {api,money} from './commerce-api.js?v=20261231-owner-status';
 const summary=document.getElementById('leadInboxSummary');
 const rows=document.getElementById('leadInboxRows');
 const message=document.getElementById('leadInboxMessage');
@@ -49,8 +49,8 @@ async function load(){
     save.disabled=true;message.textContent='Saving…';
     try{
      await api('/api/admin/leads',{id:item.id,status:status.value,orderStatus:item.trackingToken?orderStatus.value:undefined,followUpAt:follow.value?new Date(follow.value).toISOString():null,ownerNote:note.value});
-     message.textContent='Follow-up saved. No message was sent.';
      await loadAfterSave();
+     if(!message.textContent)message.textContent='Follow-up saved. No message was sent by this action.';
     }catch(error){message.textContent=error.message;}finally{save.disabled=false;}
    };
    buttons.append(send,save);controls.append(status,follow,note,buttons);tr.append(td(controls));tbody.append(tr);

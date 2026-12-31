@@ -25,6 +25,16 @@ try{
  await page.locator('#ownerLoginForm [name=email]').fill('owner-browser@example.com');await page.locator('#ownerLoginForm [name=password]').fill('owner-browser-fixture-password');await page.locator('#ownerLoginForm button').click();await page.locator('#dashboard').waitFor({state:'visible'});await page.waitForFunction(()=>document.querySelector('#ownerEntryForm [name=variantId]').options.length>0);
  assert.equal(await page.locator('#ownerAccess').isVisible(),false);assert.equal(await page.locator('#ownerSignOut').isVisible(),true);assert.equal(await page.locator('#message').innerText(),'');
 
+ await page.goto(base+'/admin.html#my-work');await page.locator('#ownerWorkForm').waitFor({state:'visible'});
+ await page.locator('#ownerWorkForm [name=request]').fill('Fixture request: fix admin approvals');await page.locator('#ownerWorkForm [type=submit]').click();
+ const request=page.locator('.owner-work-entry').filter({hasText:'Fixture request: fix admin approvals'});
+ await request.getByRole('button',{name:'Approve for work'}).click();
+ await request.getByText('Approved for work · manual handoff',{exact:false}).waitFor();
+ assert.equal(await request.getByRole('button',{name:'Approve for work'}).count(),0);
+ await page.reload();await request.getByText('Approved for work · manual handoff',{exact:false}).waitFor();
+ await request.getByRole('button',{name:'Reopen request'}).click();await request.getByRole('button',{name:'Reject request'}).waitFor();
+ page.once('dialog',dialog=>dialog.accept());await request.getByRole('button',{name:'Reject request'}).click();
+ await request.getByText('Rejected',{exact:false}).waitFor();assert.equal(await request.getByRole('button',{name:'Reject request'}).count(),0);
  await page.locator('#adminMenuToggle').click();await page.locator('[data-admin-nav][href="#purchases"]').click();const form=page.locator('#ownerEntryForm');await form.locator('[name=variantId]').selectOption('whey-chocolate');await form.locator('[name=quantity]').fill('3');await form.locator('[name=unitPrice]').fill('100');await form.locator('[name=contact]').fill('Fixture supplier');await form.locator('[name=reference]').fill('TEST-BILL-1');await form.locator('[type=submit]').click();
  await page.locator('#ownerEntryPreview').waitFor({state:'visible'});assert.match(await page.locator('#ownerEntrySummary').innerText(),/10 → 13/);await page.locator('#confirmOwnerEntry').click();await page.waitForFunction(()=>document.getElementById('deskMessage').textContent.includes('Saved once'));assert.equal(db.prepare("SELECT on_hand FROM inventory WHERE variant_id='whey-chocolate'").get().on_hand,13);
  await page.locator('#adminMenuToggle').click();await page.locator('[data-admin-nav][href="#store-updates"]').click();await page.locator('#newUpdate').click();const update=page.locator('#updateForm');await update.locator('[name=title]').fill('Browser fixture launch');await update.locator('[name=body]').fill('A new brand update for both MVN screens.');await update.locator('[name=kind]').selectOption('launch');await update.locator('[name=enabled]').check();
