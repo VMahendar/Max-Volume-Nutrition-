@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import {meetGreetActive,meetGreetPosterSource,renderMeetGreetHero,renderMeetGreetAnnouncement,renderMeetGreetPage} from '../event-announcement.mjs';
 const day1=Date.parse('2027-01-01T00:00:00+05:30'),day13=Date.parse('2027-01-13T00:00:00+05:30');
 const home='<html><head></head><body><div class="announce" role="region" aria-label="Store announcement"><span>Original strip</span></div><header>Header</header><main>Existing New Year campaign</main></body></html>';
@@ -25,7 +26,7 @@ test('direct event page accurately indicates expiration',()=>{
 
 const heroHome='<html><head></head><body><header>Existing header</header><div id="main-content" role="main"><h1>New Year offer</h1><section id="mvnSaleHero">Existing sale video</section></div></body></html>';
 const poster='data:image/webp;base64,UklGRg==';
-test('premium homepage event hero appears before the sale and maintains one homepage H1',()=>{
+test('homepage event banner uses original photo in a wide landscape crop and preserves sale',()=>{
  const markup=renderMeetGreetHero(heroHome,poster,day1);
  assert.equal((markup.match(/<h1>/g)||[]).length,1);
  assert.match(markup,/id="mvn-meet-greet-hero"/);
@@ -36,7 +37,12 @@ test('premium homepage event hero appears before the sale and maintains one home
  assert.match(markup,/Kelambakkam, Chennai/);
  assert.match(markup,/href="\/john-lucas-meet-greet.html"/);
  assert.ok(markup.includes('src="'+poster+'"'));
- assert.ok(markup.indexOf('id="mvn-meet-greet-hero"')<markup.indexOf('id="mvnSaleHero"'));
+ assert.match(markup,/aspect-ratio:3\/2/);
+ assert.match(markup,/object-fit:cover/);
+ assert.match(markup,/object-position:50% 67%/);
+ assert.match(markup,/id="mvn-meet-greet-announcement"/);
+ const client=readFileSync(new URL('../public/mvn-home-clean.js',import.meta.url),'utf8');
+ assert.match(client,/root\.append\(hero\);[\s\S]*?if\(meetGreet\)hero\.after\(meetGreet\)/);
  assert.match(markup,/Existing sale video/);
  assert.equal(renderMeetGreetHero(markup,poster,day1),markup);
 });
