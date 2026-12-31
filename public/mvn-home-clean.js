@@ -234,6 +234,8 @@
   const hero=element('section','mvn-sale-hero');hero.id='mvnSaleHero';
   const heroCopy=element('div','mvn-sale-copy'),heroScene=element('div','mvn-sale-scene');
   hero.append(heroCopy,heroScene);root.append(hero);
+  // Keep the scheduled event in view just after the opening video, not above it.
+  const meetGreet=byId('mvn-meet-greet-hero');if(meetGreet)hero.after(meetGreet);
   const headline=element('h1','','');headline.id='mvn-sale-title';hero.setAttribute('aria-labelledby',headline.id);
   const heroDetails=element('p','mvn-sale-details'),heroValues=element('div','mvn-sale-values'),heroCta=link('SHOP SALE OFFERS','#christmas-combos',true);
   heroCopy.append(headline,heroDetails,heroValues,heroCta);
