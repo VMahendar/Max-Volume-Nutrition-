@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdtempSync,rmSync,mkdirSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -12,6 +12,35 @@ let browser,stderr='';app.stderr.on('data',v=>stderr+=v);
 try{
  let ready=false;for(let i=0;i<70;i++){try{if((await fetch(origin+'/healthz')).ok){ready=true;break}}catch{}await delay(250)}
  assert.ok(ready,stderr);browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+
+ // Exercise the actual shop review dialog and its DOMPurify sanitizer without posting to the live store.
+ const appSource=readFileSync('public/app.js','utf8');
+ const reviewSource=appSource.slice(appSource.indexOf('const compactCardReviewCache=new Map();'),appSource.indexOf('function addCompactCardReview'));
+ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+  const page=await browser.newPage({viewport});
+  await page.setContent('<!doctype html><html><head><title>MVN review test</title></head><body></body></html>');
+  await page.addScriptTag({path:'public/mvn-safe-html-20261118.js'});
+  await page.evaluate(()=>{
+   window.reviewPosts=[];
+   window.fetch=async(url,options={})=>{
+    if(options.method==='POST'){reviewPosts.push(JSON.parse(options.body));return {ok:true,json:async()=>({ok:true,status:'pending'})};}
+    return {ok:true,json:async()=>url==='/api/session'?{user:{id:'fixture'}}:{count:0,reviews:[],myReview:{rating:2,title:'Old title',body:'Previous review text for testing.',status:'pending'}}};
+   };
+  });
+  await page.addScriptTag({content:reviewSource});
+  await page.evaluate(()=>openShopReviews({id:'catalog-britpro-l-arginine',brand:'Britpro London',name:'L-Arginine 800 mg'}));
+  const form=page.locator('[data-review-form]');
+  await form.waitFor({state:'visible'});
+  const rating=form.locator('select'),title=form.locator('input:not([type])'),body=form.locator('textarea'),consent=form.locator('input[type=checkbox]');
+  await page.waitForFunction(()=>document.querySelector('[data-review-status]').textContent.includes('awaiting approval'));
+  assert.equal(await title.inputValue(),'Old title');assert.equal(await body.inputValue(),'Previous review text for testing.');
+  await rating.selectOption('5');await title.fill('Pre-workout');await body.fill('Product is excellent recommended');
+  await form.locator('button[type=submit]').click();assert.equal(await page.evaluate(()=>reviewPosts.length),0,'Unchecked consent blocks submission');
+  await consent.check();await form.locator('button[type=submit]').click();
+  await page.waitForFunction(()=>reviewPosts.length===1&&document.querySelector('[data-review-status]').textContent.includes('Thank you'));
+  assert.deepEqual(await page.evaluate(()=>reviewPosts),[{productId:'britpro-l-arginine',rating:5,title:'Pre-workout',body:'Product is excellent recommended',experienceConfirmed:true}]);
+  console.log('MVN sanitized review submission passed at width '+viewport.width);await page.close();
+ }
  mkdirSync('reports/visual-qa',{recursive:true});
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
