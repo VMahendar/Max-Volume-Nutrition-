@@ -815,6 +815,24 @@ if(process.env.STAGING_MODE==='true'&&u.pathname==='/admin.html'){
 // API routes and owner previews remain no-store. Product media may be replaced,
 // so only dated media/icons get the longest cache period.
 const extension=extname(path);
+// Versioned, same-origin campaign media: support browser byte-range requests
+// without changing product-image or authenticated response handling.
+if(extension==='.mp4'&&/^\/assets\/mvn-campaign\/(?:new-year|regular)-(?:desktop|mobile)-20261231\.mp4$/.test(u.pathname)){
+ const size=file.length,range=req.headers.range;
+ const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','Cache-Control':'public, max-age=31536000, immutable'};
+ if(range){
+  const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+  let start=match&&match[1]?Number(match[1]):null,end=match&&match[2]?Number(match[2]):null;
+  if(match&&start===null&&end>0){start=Math.max(0,size-end);end=size-1;}
+  else if(start!==null)end=end===null?size-1:Math.min(end,size-1);
+  if(!match||start===null||end===null||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=size||end<start){
+   res.writeHead(416,{...headers,'Content-Range':'bytes */'+size});return res.end();
+  }
+  res.writeHead(206,{...headers,'Content-Range':'bytes '+start+'-'+end+'/'+size,'Content-Length':end-start+1});return res.end(req.method==='HEAD'?undefined:file.subarray(start,end+1));
+ }
+ res.writeHead(200,{...headers,'Content-Length':size});return res.end(req.method==='HEAD'?undefined:file);
+}
+
 if(process.env.STAGING_MODE!=='true'){
  if(['/secure-payments.js','/app.js','/mvn-inline-product-20261116.js','/mvn-cart-entry-20261116.js','/mvn-home-clean.js'].includes(u.pathname)){
   res.setHeader('Cache-Control','no-store');

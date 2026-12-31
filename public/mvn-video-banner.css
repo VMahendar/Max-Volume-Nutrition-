@@ -1,0 +1,10 @@
+/* Scoped to the existing homepage hero only. Preserve all other page sections. */
+html body[data-mvn-page="index"] #mvn-clean-home#mvn-clean-home #mvnSaleHero#mvnSaleHero.mvn-video-banner-active{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;padding:0!important;gap:0!important;border:0!important;background:#08090c!important;overflow:hidden!important;isolation:isolate;position:relative!important}
+html body[data-mvn-page="index"] #mvnSaleHero.mvn-video-banner-active>.mvn-sale-copy,html body[data-mvn-page="index"] #mvnSaleHero.mvn-video-banner-active>.mvn-sale-scene{display:none!important}
+#mvnSaleHero .mvn-cinematic-banner{position:relative;width:100%;aspect-ratio:5/2;background:#08090c;overflow:hidden}
+#mvnSaleHero .mvn-cinematic-banner[data-viewport="mobile"]{aspect-ratio:1}
+#mvnSaleHero .mvn-cinematic-banner :is(.mvn-cinematic-poster,.mvn-cinematic-video){display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;filter:none!important;transform:none!important;object-view-box:none!important;position:absolute;inset:0;margin:0!important;padding:0!important}
+#mvnSaleHero .mvn-cinematic-shop{position:absolute;inset:0;display:block;z-index:2}
+#mvnSaleHero .mvn-cinematic-shop:focus-visible{outline:3px solid #bf9964;outline-offset:-4px}
+#mvnSaleHero .mvn-cinematic-pause{position:absolute;top:8px;right:8px;z-index:3;min-height:32px;padding:7px 11px;color:#fff;background:#08090caa;border:1px solid #fff6;border-radius:4px;font:600 12px/1.2 Arial,sans-serif;cursor:pointer}
+#mvnSaleHero .mvn-cinematic-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
