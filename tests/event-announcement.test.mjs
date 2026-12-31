@@ -14,10 +14,10 @@ test('uses the existing strip and preserves New Year campaign and header',()=>{
  const markup=renderMeetGreetAnnouncement(home,day1);
  assert.match(markup,/JOHN LUCAS MEET &amp; GREET/);assert.match(markup,/12 JAN 2027 · 6 PM · KELAMBAKKAM, CHENNAI/);
  assert.match(markup,/href="\/john-lucas-meet-greet.html"/);assert.match(markup,/Existing New Year campaign/);
- assert.doesNotMatch(markup,/Original strip/);assert.ok(markup.indexOf('<aside')<markup.indexOf('<header>'));
+ assert.doesNotMatch(markup,/Original strip/);assert.match(markup,/position:relative!important;inset:auto!important;transform:none!important/);assert.ok(markup.indexOf('<div id="mvn-meet-greet-announcement"')<markup.indexOf('<header>'));
  assert.equal(renderMeetGreetAnnouncement(markup,day1),markup);
  const collection=renderMeetGreetAnnouncement(shop,day1);
- assert.ok(collection.indexOf('<aside')<collection.indexOf('<header>'));assert.match(collection,/Products/);
+ assert.ok(collection.indexOf('<div id="mvn-meet-greet-announcement"')<collection.indexOf('<header>'));assert.match(collection,/Products/);
 });
 test('direct event page accurately indicates expiration',()=>{
  assert.match(renderMeetGreetPage('<!-- MVN_EVENT_STATUS -->',day1),/12 January 2027 · 6:00 PM IST/);
