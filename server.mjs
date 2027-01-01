@@ -2,7 +2,9 @@ import {orderInventoryLines} from './shared-stock.mjs';
 import {approvedTradeCatalogue,quoteTrade,tradePricingConfig,saveTradePricingConfig} from './trade-pricing.mjs';
 import {orderMessageReady,startOrderMessageScheduler} from './order-status-messages.mjs';
 import {responseSecurity,nonceTemplateScripts} from './security-headers.mjs';
-import {meetGreetActive,meetGreetPosterSource,renderMeetGreetHero,renderMeetGreetAnnouncement,renderMeetGreetPage} from './event-announcement.mjs';
+import {meetGreetPosterSource,renderMeetGreetPage} from './event-announcement.mjs';
+import {renderManagedWebsite} from './website-management.mjs';
+import {videoLimit,videoExists,saveWebsiteVideo,serveWebsiteVideo,removeUnusedWebsiteVideos} from './website-media.mjs';
 import './deploy/prepare-product-media.mjs';
 import {normalizeImageDensity,normalizeEmbeddedMedia} from './deploy/image-density.mjs';
 import {defaultCarousel,validateCarousel,carouselMedia,renderInitialCarousel,optimizeHomeAssets} from './homepage-carousel.mjs';
@@ -64,6 +66,7 @@ initializeOrderAlerts(C);
 initializeReviews(C);
 initializeReviewAutomation(C);
 db.exec('CREATE TABLE IF NOT EXISTS homepage_images (path TEXT PRIMARY KEY, type TEXT NOT NULL, content BLOB NOT NULL)');
+const websiteVideos=resolve(process.env.DATA_DIR||'runtime','website-videos');
 const previousStoreOrigin='https://max-volume-nutrition-preview.onrender.com';
 const officialStoreOrigin='https://maxvolumenutriton.shop';
 const publicLaunchAt=Date.parse('2026-11-08T11:00:00+05:30');
@@ -173,6 +176,15 @@ if(launchRemaining>0){
     res.setHeader('Retry-After',String(Math.ceil(launchRemaining/1000)));
     return json(res,503,{error:'The store opens at 11:00 AM IST.'});
   }
+}
+if(u.pathname==='/assets/website-management/john-lucas.webp'&&['GET','HEAD'].includes(req.method)){
+ const poster=meetGreetPosterSource(readFileSync(resolve(root,'john-lucas-meet-greet.html'),'utf8'));
+ if(!poster)fail(404,'Photo not found.');
+ const bytes=Buffer.from(poster.split(',')[1],'base64');
+ res.writeHead(200,{'Content-Type':'image/webp','Content-Length':bytes.length,'Cache-Control':'public, max-age=86400'});return res.end(req.method==='HEAD'?undefined:bytes);
+}
+if(/^\/assets\/website-videos\/[a-f0-9]{64}\.mp4$/.test(u.pathname)&&['GET','HEAD'].includes(req.method)){
+ if(!serveWebsiteVideo(req,res,websiteVideos,u.pathname.slice(1)))fail(404,'Video not found.');return;
 }
 if(/^\/assets\/homepage\/[a-f0-9]{64}\.(?:png|jpg|webp)$/.test(u.pathname)&&['GET','HEAD'].includes(req.method)){
  const image=db.prepare('SELECT type,content FROM homepage_images WHERE path=?').get(u.pathname.slice(1));
@@ -617,13 +629,31 @@ if(path==='/api/admin/store-update-image'&&req.method==='POST'){
  const content=Buffer.from(b.jpeg.split(',')[1],'base64');if(content.length>1500000||content.length<20||content[0]!==255||content[1]!==216||content[2]!==255||content.at(-2)!==255||content.at(-1)!==217)fail(400,'Use a valid photo smaller than 1.5 MB.');
  const path='assets/updates/'+randomUUID()+'.jpg';C.tx(()=>{db.prepare('INSERT INTO store_update_images VALUES(?,?)').run(path,content);C.audit(user.id,'store-update.image',path);});return json(res,200,{path});
 }
+if(path==='/api/admin/website-video'&&req.method==='POST'){
+ if(!rate('website-video:'+user.id,4))fail(429,'Please wait before uploading another video.');
+ if(req.headers['content-type']!=='video/mp4')fail(400,'Choose an MP4 video.');
+ const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>videoLimit)fail(413,'Choose an MP4 smaller than 16 MB.');chunks.push(chunk);}
+ let uploaded;try{uploaded=saveWebsiteVideo(websiteVideos,Buffer.concat(chunks));}catch(error){fail(400,error.message);}
+ C.audit(user.id,'website.video.upload',uploaded);return json(res,201,{path:uploaded});
+}
+if(path==='/api/admin/website-video/cleanup'&&req.method==='POST'){
+ await body(req,1024);const removed=removeUnusedWebsiteVideos(websiteVideos,updateConfig(C).posts);
+ C.audit(user.id,'website.video.cleanup','website',{removed});return json(res,200,{removed});
+}
 if(path==='/api/admin/store-updates'&&req.method==='GET')return json(res,200,{...updateConfig(C),whatsapp:whatsappUpdateReadiness()});
 if(path==='/api/admin/store-updates'&&req.method==='POST'){
- const b=JSON.parse(await body(req));
- if(!Array.isArray(b.posts)||b.posts.length>40)fail(400,'Keep up to 40 updates; remove old drafts when full.');
+ const b=JSON.parse(await body(req,200000));
+ if(!Array.isArray(b.posts)||b.posts.length>50)fail(400,'Keep up to 50 updates; remove old drafts when full.');
  let posts;try{posts=b.posts.map(validateUpdate);}catch(error){fail(400,error.message);}
  if(new Set(posts.map(p=>p.id)).size!==posts.length)fail(400,'Update IDs must be unique.');
- C.tx(()=>{const current=updateConfig(C);if(b.revision!==current.revision)fail(409,'Updates changed elsewhere. Reload updates before saving.');C.set('storeUpdates',{revision:current.revision+1,posts});C.audit(user.id,'store-updates.save','store-updates',{count:posts.length});});return json(res,200,{ok:true});
+ for(const p of posts){
+  if(p.video&&!videoExists(websiteVideos,p.video))fail(400,'Upload the video before saving: '+p.title);
+  if(p.image&&p.image!=='assets/website-management/john-lucas.webp'){
+   const ok=/^assets\/homepage\/[a-f0-9]{64}\.(png|jpg|webp)$/.test(p.image)?!!db.prepare('SELECT path FROM homepage_images WHERE path=?').get(p.image):/^assets\/updates\/[a-z0-9-]+\.jpg$/.test(p.image)?!!db.prepare('SELECT path FROM store_update_images WHERE path=?').get(p.image):(()=>{const target=resolve(root,p.image);return target.startsWith(root+sep)&&existsSync(target)&&realpathSync(target).startsWith(root+sep);})();
+   if(!ok)fail(400,'Upload or clear the missing photo: '+p.title);
+  }
+ }
+ C.tx(()=>{const current=updateConfig(C);if(b.revision!==current.revision)fail(409,'Updates changed elsewhere. Reload updates before saving.');C.set('storeUpdates',{revision:current.revision+1,websiteManaged:true,posts});C.audit(user.id,'store-updates.save','store-updates',{count:posts.length});});return json(res,200,{ok:true});
 }
 if(path==='/api/admin/marketing/automation'&&req.method==='GET')return json(res,200,{config:C.setting('marketingAutomation'),readiness:marketingReadiness(),counts:db.prepare('SELECT status,COUNT(*) count FROM marketing_outbox GROUP BY status').all(),recent:db.prepare('SELECT id,kind,status,created,accepted,error FROM marketing_outbox ORDER BY created DESC LIMIT 30').all()});
 if(path==='/api/admin/marketing/automation'&&req.method==='POST'){
@@ -714,7 +744,7 @@ if(['GET','HEAD'].includes(req.method)&&process.env.STAGING_MODE!=='true'&&(u.pa
  }else{
   const pack=packs.find(item=>item.id===u.pathname.slice('/products/'.length));
   if(!pack)fail(404,'Product not found.');
-  result=nonceTemplateScripts(renderMeetGreetAnnouncement(productDocument(pack,storePublicUrl)),scriptNonce);type='text/html; charset=utf-8';
+  result=nonceTemplateScripts(renderManagedWebsite(productDocument(pack,storePublicUrl),updateConfig(C).posts),scriptNonce);type='text/html; charset=utf-8';
  }
  res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'});
  return res.end(req.method==='HEAD'?undefined:result);
@@ -742,15 +772,7 @@ if(extname(path)==='.html'){
  const eventPreview=['visual_builder','homepage_editor','carousel_preview'].some(key=>u.searchParams.has(key));
  let eventHtml=presentation;
  if(eventPage)eventHtml=renderMeetGreetPage(presentation);
- else if(eventStorefront&&!eventPreview){
-  if(eventHome){
-   const now=Date.now();
-   if(meetGreetActive(now)){
-    let poster='';try{poster=meetGreetPosterSource(readFileSync(resolve(root,'john-lucas-meet-greet.html'),'utf8'));}catch{}
-    eventHtml=renderMeetGreetHero(presentation,poster,now);
-   }
-  }else eventHtml=renderMeetGreetAnnouncement(presentation);
- }
+ else if(eventStorefront&&!eventPreview)eventHtml=renderManagedWebsite(presentation,updateConfig(C).posts,{home:eventHome});
  file=Buffer.from(nonceTemplateScripts(eventHtml,scriptNonce));
 }
 if(['/', '/index.html'].includes(u.pathname)){
@@ -847,7 +869,7 @@ if(extension==='.mp4'&&/^\/assets\/mvn-campaign\/(?:new-year|regular)-(?:desktop
 }
 
 if(process.env.STAGING_MODE!=='true'){
- if(['/secure-payments.js','/app.js','/mvn-inline-product-20261116.js','/mvn-cart-entry-20261116.js','/mvn-home-clean.js'].includes(u.pathname)){
+ if(['/secure-payments.js','/app.js','/mvn-inline-product-20261116.js','/mvn-cart-entry-20261116.js','/mvn-home-clean.js','/admin-updates.js','/admin-layout.js','/store-updates.js'].includes(u.pathname)){
   res.setHeader('Cache-Control','no-store');
  }else if(extension==='.woff2'){
   res.setHeader('Cache-Control','public, max-age=604800, must-revalidate');
