@@ -58,7 +58,7 @@ export function catalogueSitemap(base, packs, origin) {
 export function productDocument(p, origin) {
   const title=p.name+' | Max Volume Nutrition Chennai';
   const description=(p.description+' Shop at Max Volume Nutrition, Kelambakkam, OMR Chennai.').slice(0,300);
-  const images=p.photos.map((photo,i)=>'<figure><img src="'+safe(photo.url)+'" alt="'+safe(p.name+' — '+photo.label)+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><figcaption>'+safe(photo.label)+'</figcaption></figure>').join('');
+  const images=p.photos.map((photo,i)=>'<figure><img src="'+safe(photo.url)+'" alt="'+safe(p.name+' — '+photo.label)+'" '+(i===0?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"><figcaption>'+safe(p.name+' — '+photo.label)+'</figcaption></figure>').join('');
   const stock=p.stock===null?'Contact MVN to confirm availability':p.stock>0?'In stock':'Out of stock';
   const priceText=(p.pricePaise/100).toLocaleString('en-IN',{style:'currency',currency:'INR'});
   const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Shop',item:origin+'/shop.html'},{'@type':'ListItem',position:3,name:p.name,item:p.url}]};

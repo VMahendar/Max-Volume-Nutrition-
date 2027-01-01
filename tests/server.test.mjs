@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {resolve} from 'node:path';import {spawn} from 'node:child_process';import {createHmac} from 'node:crypto';import {normalizeImageDensity} from '../deploy/image-density.mjs';
 test('HTTP checkout reserves inventory, verifies payment, and accepts duplicate webhooks',async()=>{
 const dir=mkdtempSync(resolve(tmpdir(),'mvn-test-'));mkdirSync(resolve(dir,'data'));mkdirSync(resolve(dir,'public'));
+writeFileSync(resolve(dir,'public/mobile-app.html'),readFileSync(resolve('public/mobile-app.html')));
 const photo=readFileSync(resolve('public/assets/mvn-christmas/winter.png'));writeFileSync(resolve(dir,'public/quality-test.png'),photo);
 writeFileSync(resolve(dir,'data/products.json'),JSON.stringify([{name:'Test Product',variants:[{id:'a',label:'Chocolate',pricePaise:10000,stock:1}]}]));
 writeFileSync(resolve(dir,'data/store.json'),JSON.stringify({address:'Test business address',supportEmail:'test@example.com',serviceStates:['Tamil Nadu'],shippingPaise:500}));
@@ -9,11 +10,12 @@ const child=spawn(process.execPath,['--import',resolve('tests/mock-provider.mjs'
 try{await new Promise((ok,no)=>{const timer=setTimeout(()=>no(Error('Server startup timeout')),5000);child.stdout.once('data',()=>{clearTimeout(timer);ok();});child.once('exit',()=>no(Error('Server exited')));});
 const servedPhoto=await fetch(origin+'/quality-test.png');assert.equal(servedPhoto.status,200);assert.deepEqual(Buffer.from(await servedPhoto.arrayBuffer()),normalizeImageDensity(photo));assert.deepEqual(readFileSync(resolve(dir,'public/quality-test.png')),photo,'source bytes remain intact');
 for(const method of ['GET','HEAD']){
- const paused=await fetch(origin+'/mobile-app.html?source=google',{method,redirect:'manual'});
- assert.equal(paused.status,302);
- assert.equal(paused.headers.get('location'),'/');
- assert.equal(paused.headers.get('x-robots-tag'),'noindex, follow');
- assert.equal(paused.headers.get('cache-control'),'no-store');
+ const app=await fetch(origin+'/mobile-app.html?source=google',{method,redirect:'manual'});
+ assert.equal(app.status,200);
+ assert.equal(app.headers.get('location'),null);
+ if(method==='GET'){const html=await app.text();assert.match(html,/rel="manifest"/);assert.match(html,/id="shop"/);assert.doesNotMatch(html,/<meta http-equiv="refresh"/);}
+ assert.equal(app.headers.get('x-robots-tag'),'noindex, follow');
+ assert.equal(app.headers.get('cache-control'),'no-store');
 }
 for(const method of ['GET','HEAD']){
  const favicon=await fetch(origin+'/favicon.ico',{method,redirect:'manual'});
