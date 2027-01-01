@@ -20,15 +20,13 @@ test('mobile offline fallback never replays orders or returns cached account dat
  assert.match(await r.text(),/Orders cannot be submitted offline/);
 });
 
-test('paused app hides installation controls and suppresses browser installation',()=>{
- const handlers={};
- const actions=[{hidden:false},{hidden:false}];let prevented=false,closed=false;
- vm.runInNewContext(readFileSync('public/install-app.js','utf8'),{
-  window:{addEventListener:(name,fn)=>handlers[name]=fn},
-  document:{querySelectorAll:()=>actions,getElementById:()=>({close(){closed=true;}})}
- });
- assert.ok(actions.every(action=>action.hidden));
- handlers.beforeinstallprompt({preventDefault(){prevented=true;}});
- assert.equal(prevented,true);
- assert.equal(closed,true);
+test('browser app entry and install transport stay enabled and network-only',()=>{
+ const html=readFileSync('public/mobile-app.html','utf8');
+ assert.match(html,/<link rel="manifest" href="\/manifest\.webmanifest">/);
+ assert.doesNotMatch(html,/<meta http-equiv="refresh"/);
+ const manifest=JSON.parse(readFileSync('public/manifest.webmanifest','utf8'));
+ assert.equal(manifest.start_url,'/mobile-app.html');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone');
+ const install=readFileSync('public/install-app.js','utf8');
+ assert.match(install,/serviceWorker\.register\('\/sw\.js'/);
+ assert.match(install,/beforeinstallprompt/);assert.match(install,/userChoice/);
 });
