@@ -127,11 +127,8 @@ if(u.pathname==='/favicon.ico'&&['GET','HEAD'].includes(req.method)){
  res.writeHead(302,{'Location':'/icons/app-192.png'});
  return res.end();
 }
-// Temporarily pause the app entry point while keeping the website available.
-if(posix.normalize(decodeURIComponent(u.pathname))==='/mobile-app.html'&&['GET','HEAD'].includes(req.method)){
-  res.writeHead(302,{'Location':'/','X-Robots-Tag':'noindex, follow','Cache-Control':'no-store'});
-  return res.end();
-}
+// The mobile web app uses the same retail, account and checkout backend.
+if(posix.normalize(decodeURIComponent(u.pathname))==='/mobile-app.html')res.setHeader('X-Robots-Tag','noindex, follow');
 if(u.pathname==='/owner-preview'&&['GET','HEAD'].includes(req.method)){
   // Private, no-login owner viewing uses a 256-bit environment-only bearer link.
   // The public site and its launch countdown are not changed.
