@@ -14,7 +14,7 @@ npm run android  # Android Studio: choose a device and Run
 npm run ios      # macOS/Xcode: choose your team, device and Run
 ```
 
-The preview deliberately opens the existing HTTPS Render storefront on its own origin, keeping the current same-origin sessions, API checks and WhatsApp checkout. `server.url` is a development configuration, not a production architecture. It must not be submitted as-is to either store. It requires network access and does not enable payments, shipping or push notifications.
+The internal debug preview deliberately opens the official HTTPS storefront mobile app on its own origin, keeping the current same-origin sessions, API checks and WhatsApp checkout. `server.url` is a development configuration, not a production architecture. It must not be submitted as-is to either store. It requires network access; available checkout features depend on the live storefront. Test without making real payments or booking shipments. The preview does not independently enable payments, shipping or push notifications.
 
 ## Before a store release
 
@@ -26,3 +26,6 @@ The preview deliberately opens the existing HTTPS Render storefront on its own o
 - Build and sign release artifacts using Android Studio and Xcode; complete internal testing/TestFlight and provider review. No signed APK/AAB/IPA or store link exists yet.
 
 Capacitor reference: https://capacitorjs.com/docs/config
+
+## Internal Android debug build
+The Native Android preview workflow builds an installable debug APK on GitHub Actions and uploads it as a short-lived artifact. This is not a signed production or Play Store release. Restrict use to owner testing; do not distribute to customers. Native iOS still requires Xcode and device signing.

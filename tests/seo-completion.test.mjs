@@ -45,7 +45,7 @@ test('descriptions and titles are concise while draft policies remain noindex',(
 test('offers contain no unverified promotion and sitemap freshness is truthful',()=>{
  const offers=read('offers.html');
  assert.ok(offers.includes('Current offers, if any'));
- assert.ok(offers.includes('not an online payment'));
+ assert.ok(offers.includes('standard eligible orders can be paid through Razorpay'));
  assert.ok(offers.includes('wholesale enquiries'));
  const sitemap=read('sitemap.xml');
  for(const path of ['shop.html','dealer.html','nitro-mass.html','pro-creatine.html','sturdy-pre-workout.html','musclevite-multivitamin.html','offers.html']){
