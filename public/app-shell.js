@@ -1,5 +1,5 @@
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(standalone){
+if(document.body.classList.contains('app-store')){
  document.body.classList.add('standalone-app');
  document.getElementById('appInstallGate').hidden=true;
  const screens=['shop','offers','brands','certificate'];
