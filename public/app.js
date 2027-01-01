@@ -312,7 +312,7 @@ function renderPurchasedPacks(){
  layout.after(section);
  section.querySelector('h2').textContent='Shop supplements';
  section.querySelector('.mvn-purchased-heading p').textContent='Choose your pack and flavour.';
- const all=P.filter(p=>p.id!=='vitamins').flatMap(p=>p.variants.map((v,i)=>({p,v,i})));
+ const all=P.filter(p=>p.id!=='vitamins').flatMap(p=>p.variants.map((v,i)=>({p,v,i}))).filter(({p,v})=>!p.id.startsWith('catalog-xmas26-')||isChristmasPack(p,v)&&Number.isFinite(v.price)&&v.price>0);
  const filtered=all.filter(({p,v})=>(cat==='all'||p.cat===cat)&&matchesPrice(v)&&(p.name+' '+v.label).toLowerCase().includes(q.toLowerCase()));
  const sort=$('sort')?.value||'default';
  if(sort==='low')filtered.sort((a,b)=>a.v.price-b.v.price);
@@ -320,7 +320,7 @@ function renderPurchasedPacks(){
  else if(sort==='name')filtered.sort((a,b)=>(a.p.name+' '+a.v.label).localeCompare(b.p.name+' '+b.v.label));
  const cards=filtered.map(({p,v,i})=>{
   const image=coverImage(p,i),src=failedPackPhotos.has(image)?'':image,label=[p.brand||'Unicorn Pro Series',p.name,v.label].join(' · ');
-  const photo=src?'<img src="'+safe(src)+'" alt="'+safe(label)+' verified variant photograph" loading="lazy"><div class="mvn-hd-placeholder" hidden><strong>'+safe(p.name)+'</strong><span>Correct high-resolution pack photo requested</span></div>':'<div class="mvn-hd-placeholder"><span>UNICORN PRO SERIES</span><strong>'+safe(p.name)+'</strong><em>'+safe(mvnDisplayPackWeight(v.label))+'</em><small>1080 × 1080 product photo pending</small></div>';
+  const photo=src?'<img src="'+safe(src)+'" alt="'+safe(label)+ ' — product photograph" loading="lazy"><div class="mvn-hd-placeholder" hidden><strong>'+safe(p.name)+'</strong><span>Correct high-resolution pack photo requested</span></div>':'<div class="mvn-hd-placeholder"><span>UNICORN PRO SERIES</span><strong>'+safe(p.name)+'</strong><em>'+safe(mvnDisplayPackWeight(v.label))+'</em><small>1080 × 1080 product photo pending</small></div>';
   const text='Hello Max Volume Nutrition, please confirm the exact pack, current stock and delivery for '+label+'.';
   return {cat:p.cat,markup:'<article class="mvn-purchased-card product-card" data-purchase-pack="'+safe(retailVariantIds[p.id]?.[i]||'')+'"><div class="mvn-purchased-photo '+(p.brand==='Globe-Tech Nutrition'?'gt-pack':'')+'">'+photo+'</div><div class="mvn-purchased-details"><span class="mvn-purchased-brand product-series">'+safe(p.brand||'Unicorn Pro Series')+'</span><h3 class="product-name">'+safe(p.name)+'</h3><p class="product-variant">'+safe(mvnDisplayPackWeight(v.label))+'</p><div class="mvn-purchased-price product-prices">'+appPriceMarkup(v)+'</div><div class="mvn-purchased-actions product-actions"><button type="button" '+(v.price===null?'hidden':'')+' class="product-button product-button--cart" data-pack-add="'+safe(p.id)+'" data-index="'+i+'" data-add="'+safe(retailVariantIds[p.id]?.[i]||'')+'" aria-label="Add '+safe(label)+' to cart">Add to Cart</button><button type="button" class="mvn-detail-btn product-button product-button--details" data-pack-details="'+safe(p.id)+'" data-index="'+i+'" data-details="'+safe(retailVariantIds[p.id]?.[i]||'')+'" aria-label="Details for '+safe(label)+'">Details</button></div><div class="mvn-purchased-secondary"><a href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)+'" rel="noopener noreferrer" target="_blank" aria-label="Ask on WhatsApp about '+safe(label)+'">WhatsApp enquiry ↗</a><a href="tel:+917708830513" aria-label="Call about '+safe(label)+'">Call ↗</a></div></div></article>'};
  });
