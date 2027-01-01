@@ -1,7 +1,7 @@
-export const kindLabels={stock:'Fresh stock',launch:'Brand launch',deal:'Limited deal',news:'From MVN'};
+export const kindLabels={stock:'Fresh stock',launch:'Brand launch',deal:'Limited deal',news:'From MVN',event:'Event'};
 export function updateCard(post){
  const card=document.createElement('article');card.className='store-update-card';
- if(post.image){const image=document.createElement('img');image.src='/'+post.image;image.alt=post.imageAlt;image.loading='lazy';card.append(image);}
+ if(post.video){const video=document.createElement('video');video.src='/'+post.video;video.controls=true;video.playsInline=true;video.preload='metadata';if(post.image)video.poster='/'+post.image;card.append(video);}else if(post.image){const image=document.createElement('img');image.src='/'+post.image;image.alt=post.imageAlt;image.loading='lazy';card.append(image);}
  const copy=document.createElement('div'),tag=document.createElement('span'),title=document.createElement('h3'),body=document.createElement('p');
  tag.className='campaign-kicker';tag.textContent=kindLabels[post.kind]||'From MVN';title.textContent=post.title;body.textContent=post.body;copy.append(tag,title,body);card.append(copy);return card;
 }
