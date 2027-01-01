@@ -199,7 +199,8 @@ function swapPhoto(host,src,name){
  if(!img){img=document.createElement("img");img.loading="lazy";img.alt=name;host.insertBefore(img,placeholder)}
  img.onerror=()=>{img.hidden=true;placeholder.hidden=false;hideFailedPackPhoto(img)};
  img.onload=()=>{img.hidden=false;placeholder.hidden=true};
- img.hidden=true;placeholder.hidden=false;img.removeAttribute("srcset");img.src=src;if(img.complete&&img.naturalWidth>0){img.hidden=false;placeholder.hidden=true;}
+ // A hidden lazy image may never load; this is an explicit pack selection, not a grid preload.
+ img.loading="eager";img.hidden=true;placeholder.hidden=false;img.removeAttribute("srcset");img.src=src;if(img.complete&&img.naturalWidth>0){img.hidden=false;placeholder.hidden=true;}
 }
 function bestRetailOffer(v){
  const subtotal=Math.round(v.price*100);let best=null;
