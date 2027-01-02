@@ -3,7 +3,7 @@
   "appName": "MVN Store Preview",
   "webDir": "www",
   "server": {
-    "url": "https://maxvolumenutriton.shop/mobile-app.html",
+    "url": "https://maxvolumenutriton.shop/",
     "cleartext": false
   }
 }
