@@ -1,6 +1,6 @@
 # MVN native app preview projects
 
-Android and iOS Capacitor projects have been generated and synced. These are development previews, not signed applications or store submissions. The installable browser app is separate, at `/mobile-app.html` on the storefront.
+Android and iOS Capacitor projects have been generated and synced. These are development previews, not signed applications or store submissions. The browser app installation entry remains at `/mobile-app.html`; installed sessions are routed to the live website rather than a separate catalogue.
 
 ## Run a preview
 
@@ -14,7 +14,7 @@ npm run android  # Android Studio: choose a device and Run
 npm run ios      # macOS/Xcode: choose your team, device and Run
 ```
 
-The internal debug preview deliberately opens the official HTTPS storefront mobile app on its own origin, keeping the current same-origin sessions, API checks and WhatsApp checkout. `server.url` is a development configuration, not a production architecture. It must not be submitted as-is to either store. It requires network access; available checkout features depend on the live storefront. Test without making real payments or booking shipments. The preview does not independently enable payments, shipping or push notifications.
+The internal debug preview deliberately opens the official HTTPS website homepage on its own origin (the same live product placement, photos and catalogue as the website), keeping the current same-origin sessions, API checks and WhatsApp checkout. `server.url` is a development configuration, not a production architecture. It must not be submitted as-is to either store. It requires network access; available checkout features depend on the live storefront. Test without making real payments or booking shipments. The preview does not independently enable payments, shipping or push notifications.
 
 ## Before a store release
 
@@ -23,7 +23,7 @@ The internal debug preview deliberately opens the official HTTPS storefront mobi
 - Test account/dealer flows, Android Back, external WhatsApp links, keyboard, safe areas, offline recovery and accessibility on real Android and iOS devices.
 - Complete website launch gates, account recovery and account-deletion support before inviting real customers.
 - Provide Google Play Console and Apple Developer accounts, signing credentials, support/privacy URLs, screenshots, store metadata and privacy disclosures. Keep signing keys out of Git.
-- Build and sign release artifacts using Android Studio and Xcode; complete internal testing/TestFlight and provider review. No signed APK/AAB/IPA or store link exists yet.
+- Build and sign release artifacts using Android Studio and Xcode; complete internal testing/TestFlight and provider review. No production-signed APK/AAB/IPA or store link exists yet.
 
 Capacitor reference: https://capacitorjs.com/docs/config
 
